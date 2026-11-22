@@ -1,11 +1,304 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ScratchCard from "./components/ScratchCard";
+
+const content = {
+  gu: {
+    langLabel: "ગુજરાતી",
+    skipIntro: "સ્કીપ ઇન્ટ્રો ✕",
+    towerTheme: "A Tale Written in Golden Light",
+    towerCouple: "Drashti & Keval",
+    shloka: "|| શ્રી ગણેશાય નમઃ ||  ✦  || શ્રીનાથજી બાવા પ્રસન્નોસ્તુ ||",
+    themeSubhead: "A Tale Written in Golden Light",
+    heroTitle: "માંગલિક પ્રસંગો",
+    couple: "Drashti & Keval",
+    vishnuShloka: "॥ મંગલમ્ ભગવાન વિષ્ણુઃ મંગલમ્ ગરુડધ્વજઃ ॥",
+    countdownLabel: "✨ માંગલિક કાઉન્ટડાઉન આરંભ ✨",
+    daysLabel: "દિવસ (Days)",
+    hoursLabel: "કલાક (Hours)",
+    minsLabel: "મિનિટ (Mins)",
+    secsLabel: "સેકન્ડ (Secs)",
+    countdownSub: "૨૬ જાન્યુઆરી ૨૦૨૭ • સંગીત સંધ્યા આરંભ",
+
+    // Families
+    famKicker: "Two families, one sacred promise",
+    famTitle: "પરિવાર પરિચય ও સ્નેહ આશીર્વાદ",
+    brideName: "Drashti",
+    brideBadge: "THE BRIDE • કન્યા 👑",
+    brideRel: "પુત્રી (Daughter of)",
+    brideParents: "શ્રીમતી રીનાબેન & શ્રી જે. કે. દૂબે",
+    brideParentsSub: "(Mrs. Reena Dubey & Mr. J.K. Dubey)",
+    brideQuote: "“સદા સ્મિત વેરતી, સંસ્કારોથી શોભતી • પ્રભુની પવિત્ર કૃપા”",
+    groomName: "Keval",
+    groomBadge: "THE GROOM • વરરાજા 👑",
+    groomRel: "પુત્ર (Son of)",
+    groomParents: "શ્રીમતી મમતાબેન & શ્રી આર. કે. શર્મા",
+    groomParentsSub: "(Mrs. Mamta Sharma & Mr. R.K. Sharma)",
+    groomQuote: "“ગંભીર, સ્નેહી અને કર્તવ્યનિષ્ઠ • સાચા પ્રેમનો સંકલ્પ”",
+    equationTitle: "બે હૈયા, એક પવિત્ર સંકલ્પ • Two Souls, One Sacred Bond",
+    equationDesc: "જ્યાં સ્નેહ, સમર્પણ અને સંસ્કારોનો સંગમ થાય છે, ત્યાં પ્રભુના દિવ્ય આશીર્વાદ સદાય વરસતા રહે છે.",
+    equationTags: "શુભ વિવાહ • ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ",
+
+    // Events
+    eventsHeaderTitle: "માંગલિક પ્રસંગોની રૂપરેખા",
+    eventsHeaderSub: "ત્રણ દિવસીય પવિત્ર મહોત્સવ • Three Days of Enchanted Celebrations",
+    cardsHint: "✨ કાર્ડ પર ટચ કરીને શુભ પ્રસંગોની વિગત જુઓ • Tap card to open ✨",
+    tapToOpenDetails: "👆 વિગત જુઓ • View Details",
+    viewMapBtn: "Google Maps પર જુઓ",
+    tapReturn: "કાર્ડ ફેરવીને ચિત્ર જુઓ • Flip to Artwork",
+
+    day1: {
+      badge: "DAY 1 • સંગીત સંધ્યા",
+      title: "પ્રથમ દિવસ — સંગીત સંધ્યા",
+      date: "તા. ૨૬ જાન્યુઆરી ૨૦૨૭, મંગળવાર",
+      venueLabel: "શુભ સ્થળ",
+      venueName: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
+      mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
+      timeline: [
+        { name: "પરફોર્મન્સ", time: "સાંજે ૬.૩૦ વાગ્યા થી", highlight: false },
+        { name: "ડીજે ડાન્સ", time: "૭.૦૦ વાગ્યા થી", highlight: true },
+        { name: "ભોજન સમારંભ", time: "૮.૦૦ વાગ્યા થી", highlight: false },
+      ],
+      quote: "આપ શ્રી/ આપ બંને/ આપ સર્વ ગરબા કરી ને છુટા પડીશું",
+      backTitle: "સંગીત સંધ્યા & દાંડિયા રાસ",
+      backDesc: "A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.",
+    },
+
+    day2: {
+      badge: "DAY 2 • માંગલિક પ્રસંગો",
+      title: "બીજો દિવસ — માંગલિક પ્રસંગો",
+      date: "૨૭ જાન્યુઆરી ૨૦૨૭, પોષ સુદ ૬ સંવત ૨૦૮૩, બુધવાર",
+      venueLabel: "શુભ સ્થળ",
+      venueName: "અમારા નિવાસસ્થાને સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
+      mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
+      timeline: [
+        { name: "ગણેશ સ્થાપના", time: "બપોરે ૩.૪૫ કલાકે", highlight: true },
+        { name: "મંડપ મુર્હૂત", time: "બપોરે ૪.૧૫ કલાકે", highlight: false },
+        { name: "ગણેશ માટલી", time: "સાંજે ૪.૪૫ કલાકે", highlight: false },
+        { name: "ભોજન સમારંભ", time: "સાંજે ૭.૦૦ કલાકે", highlight: true },
+      ],
+      quote: "વિઘ્નહર્તા શ્રી ગણેશજીના સ્થાપન સાથે મંગલ કાર્યોનો પવિત્ર પ્રારંભ.",
+      backTitle: "શ્રી ગણેશ સ્થાપના & પીઠી રસમ",
+      backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
+    },
+
+    day3: {
+      badge: "DAY 3 • શુભ લગ્ન પ્રસંગ",
+      title: "ત્રીજો દિવસ — શુભ લગ્ન પ્રસંગ",
+      date: "૨૮ જાન્યુઆરી ૨૦૨૭, ગુરુવાર, પોષ સુદ ૭, સંવત ૨૦૮૩",
+      venueLabel: "શુભ સ્થળ",
+      venueName: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ અમદાવાદ",
+      mapUrl: "https://maps.google.com/?q=Viva+2+Party+Plot+Hathijan+Circle+Ahmedabad",
+      timeline: [
+        { name: "જાન આગમન", time: "બપોરે ૩.૩૦ કલાકે", highlight: false },
+        { name: "જયમાળા", time: "બપોરે ૩.૪૫ કલાકે", highlight: true },
+        { name: "હસ્તમેળાપ", time: "સાંજે ૬.૦૦ કલાકે", highlight: true },
+        { name: "ભોજન સમારંભ", time: "સાંજે ૭.૦૦ કલાકે", highlight: false },
+        { name: "કન્યા વિદાય", time: "૮.૩૦ કલાકે", highlight: true },
+      ],
+      quote: "બે આત્માઓનું પવિત્ર મિલન • અગ્નિદેવની સાક્ષીએ સપ્તપદીના સાત ફેરા",
+      backTitle: "શુભ હસ્તમેળાપ & ફેરા મહોત્સવ",
+      backDesc: "Two souls united forever in a golden glow under a sky filled with thousands of floating lanterns.",
+    },
+
+    // Venues section
+    locTitle: "શુભ સ્થળ અને દિશાનિર્દેશ",
+    locSub: "Event Venues & Directions",
+    loc1Name: "સર્જક ફાર્મ",
+    loc1Addr: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
+    loc2Name: "અમારા નિવાસસ્થાને",
+    loc2Addr: "સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા, અમદાવાદ",
+    loc3Name: "વિવા-૨ ફાર્મ",
+    loc3Addr: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
+
+    // Lantern widget
+    lwTitle: "આકાશદીપ પ્રગટાવો • Release Your Golden Lantern",
+    lwDesc: "વર-વધુના સુખી દાંપત્યજીવન માટે આપનો શુભકામના સંદેશ લખીને આકાશમાં દિવ્ય ફાનસ પ્રગટાવો.",
+    lwPlaceholder: "તમારો શુભેચ્છા સંદેશ / Your warm wish...",
+    lwBtn: "✨ આકાશદીપ પ્રગટાવો • Release Lantern ✨",
+    lwBtnSuccess: "✨ આકાશદીપ પ્રગટાવવામાં આવ્યો! ✨",
+    lwCounterSuffix: "આકાશદીપ પ્રગટાવાયા છે (Lanterns Released)",
+
+    // RSVP
+    rsvpTitle: "R S V P",
+    rsvpSub: "આપની ઉપસ્થિતિની પુષ્ટિ કરો • Confirm Your Presence",
+    rsvpNameLabel: "આપનું પૂરું નામ (Full Name) *",
+    rsvpNamePlaceholder: "દા.ત. શ્રી હિતેશભાઈ પટેલ",
+    rsvpAttendLabel: "શું આપ ઉપસ્થિત રહેશો? (Will you attend?)",
+    rsvpAttendYes: "હર્ષપૂર્વક પધારીશું (Joyfully Accept)",
+    rsvpAttendNo: "દિલગીરીપૂર્વક (Decline)",
+    rsvpGuestsLabel: "આવનાર સભ્યોની સંખ્યા (Number of Guests)",
+    rsvpBlessingLabel: "નવદંપતી માટે શુભકામના સંદેશ (Your Blessing for the Couple)",
+    rsvpBlessingPlaceholder: "વર-વધુના સુખી લગ્નજીવન માટે આપના આશીર્વાદ અહીં લખો...",
+    rsvpSubmit: "શુભેચ્છા પાઠવો • Send RSVP & Blessing",
+    rsvpSubmitting: "સંદેશ મોકલી રહ્યા છીએ...",
+    rsvpSuccessTitle: "હાર્દિક આભાર! Thank You!",
+    rsvpSuccessDesc: "આપનો સંદેશ સ્નેહપૂર્વક નોંધાઈ ગયો છે. આપના આગમનની રાહ જોઈશું.",
+
+    // Footer
+    footShloka: "॥ સદા સર્વદા મંગલમ્ ॥",
+    footNames: "Drashti & Keval",
+    footCopy: "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત",
+    footTheme: "A Tale Written in Golden Light ✨",
+
+    // Music
+    musicPlaying: "Music Playing",
+    musicPaused: "Music Paused",
+    musicDefault: "Music",
+  },
+
+  en: {
+    langLabel: "English",
+    skipIntro: "Skip Intro ✕",
+    towerTheme: "A Tale Written in Golden Light",
+    towerCouple: "Drashti & Keval",
+    shloka: "|| Shree Ganeshay Namah ||  ✦  || Shreenathji Bawa Prasannostu ||",
+    themeSubhead: "A Tale Written in Golden Light",
+    heroTitle: "Auspicious Wedding Festivities",
+    couple: "Drashti & Keval",
+    vishnuShloka: "॥ Mangalam Bhagwan Vishnuh Mangalam Garudadhwajah ॥",
+    countdownLabel: "✨ THE AUSPICIOUS COUNTDOWN BEGINS ✨",
+    daysLabel: "Days",
+    hoursLabel: "Hours",
+    minsLabel: "Mins",
+    secsLabel: "Secs",
+    countdownSub: "January 26, 2027 • Sangeet Sandhya begins",
+
+    // Families
+    famKicker: "Two families, one sacred promise",
+    famTitle: "Family Introduction & Loving Blessings",
+    brideName: "Drashti",
+    brideBadge: "THE BRIDE 👑",
+    brideRel: "Daughter of",
+    brideParents: "Mrs. Reena Dubey & Mr. J.K. Dubey",
+    brideParentsSub: "(Mrs. Reena Dubey & Mr. J.K. Dubey)",
+    brideQuote: "“Ever radiant with a joyful smile and grace • A blessed divine gift”",
+    groomName: "Keval",
+    groomBadge: "THE GROOM 👑",
+    groomRel: "Son of",
+    groomParents: "Mrs. Mamta Sharma & Mr. R.K. Sharma",
+    groomParentsSub: "(Mrs. Mamta Sharma & Mr. R.K. Sharma)",
+    groomQuote: "“Dignified, caring, and devoted • A promise of enduring love”",
+    equationTitle: "Two Souls, One Sacred Bond",
+    equationDesc: "Where love, devotion, and cherished traditions meet, the divine blessings shower eternally.",
+    equationTags: "Shubh Vivah • 26 to 28 January 2027 • Ahmedabad",
+
+    // Events
+    eventsHeaderTitle: "Wedding Events Schedule",
+    eventsHeaderSub: "Three Days of Enchanted Celebrations",
+    cardsHint: "✨ Tap any fairytale card to reveal ceremony details ✨",
+    tapToOpenDetails: "👆 View Details",
+    viewMapBtn: "View on Google Maps",
+    tapReturn: "Flip to View Artwork",
+
+    day1: {
+      badge: "DAY 1 • SANGEET SANDHYA",
+      title: "Day 1 — Sangeet Sandhya",
+      date: "Tuesday, 26 January 2027",
+      venueLabel: "Auspicious Venue",
+      venueName: "Sarjak Farm, Hathijan Circle, Ahmedabad",
+      mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
+      timeline: [
+        { name: "Performances", time: "From 6:30 PM", highlight: false },
+        { name: "DJ & Dance", time: "From 7:00 PM", highlight: true },
+        { name: "Dinner Reception", time: "From 8:00 PM", highlight: false },
+      ],
+      quote: "We warmly welcome all of you to join in Garba & dance as we celebrate together!",
+      backTitle: "Sangeet Sandhya & Dandiya Raas",
+      backDesc: "A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.",
+    },
+
+    day2: {
+      badge: "DAY 2 • AUSPICIOUS CEREMONIES",
+      title: "Day 2 — Auspicious Ceremonies & Mandap",
+      date: "Wednesday, 27 January 2027 (Posh Sud 6, Samvat 2083)",
+      venueLabel: "Auspicious Venue",
+      venueName: "At Our Residence: Sarovar Landmark, Gordhanwadi Cross Road, Kankaria",
+      mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
+      timeline: [
+        { name: "Ganesh Sthapana", time: "3:45 PM", highlight: true },
+        { name: "Mandap Muhurat", time: "4:15 PM", highlight: false },
+        { name: "Ganesh Matli", time: "4:45 PM", highlight: false },
+        { name: "Dinner Reception", time: "7:00 PM", highlight: true },
+      ],
+      quote: "Commencing the sacred wedding rituals with the divine blessings of Lord Ganesha.",
+      backTitle: "Shree Ganesh Sthapana & Pithi Ceremony",
+      backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
+    },
+
+    day3: {
+      badge: "DAY 3 • WEDDING CEREMONY",
+      title: "Day 3 — Shubh Lagna Ceremony",
+      date: "Thursday, 28 January 2027 (Posh Sud 7, Samvat 2083)",
+      venueLabel: "Auspicious Venue",
+      venueName: "Viva-2 Farm, Hathijan Circle, Ahmedabad",
+      mapUrl: "https://maps.google.com/?q=Viva+2+Party+Plot+Hathijan+Circle+Ahmedabad",
+      timeline: [
+        { name: "Jaan Aagaman (Baraat)", time: "3:30 PM", highlight: false },
+        { name: "Jaymala (Varmala)", time: "3:45 PM", highlight: true },
+        { name: "Hastamelap (Sacred Knot)", time: "6:00 PM", highlight: true },
+        { name: "Dinner Reception", time: "7:00 PM", highlight: false },
+        { name: "Kanya Viday (Farewell)", time: "8:30 PM", highlight: true },
+      ],
+      quote: "Sacred union of two souls • Seven sacred pheras in the presence of Agni Dev.",
+      backTitle: "Shubh Hastamelap & Pheras",
+      backDesc: "Two souls united forever in a golden glow under a sky filled with thousands of floating lanterns.",
+    },
+
+    // Venues section
+    locTitle: "Event Venues & Directions",
+    locSub: "Easy Google Maps Navigation for all celebrations",
+    loc1Name: "Sarjak Farm",
+    loc1Addr: "Sarjak Farm, Hathijan Circle, Ahmedabad",
+    loc2Name: "At Our Residence",
+    loc2Addr: "Sarovar Landmark, Gordhanwadi Cross Road, Kankaria, Ahmedabad",
+    loc3Name: "Viva-2 Farm",
+    loc3Addr: "Viva-2 Farm, Hathijan Circle, Ahmedabad",
+
+    // Lantern widget
+    lwTitle: "Release Your Golden Lantern",
+    lwDesc: "Type your warm wish and launch an illuminated golden lantern into the starry twilight sky for Drashti & Keval.",
+    lwPlaceholder: "Write your heartfelt wish for the couple...",
+    lwBtn: "✨ Release Golden Lantern ✨",
+    lwBtnSuccess: "✨ Lantern Released into the Sky! ✨",
+    lwCounterSuffix: "Golden Lanterns Released",
+
+    // RSVP
+    rsvpTitle: "R S V P",
+    rsvpSub: "Confirm Your Presence & Warm Wishes",
+    rsvpNameLabel: "Your Full Name *",
+    rsvpNamePlaceholder: "e.g. Mr. Hiteshbhai Patel",
+    rsvpAttendLabel: "Will you attend?",
+    rsvpAttendYes: "Joyfully Accept",
+    rsvpAttendNo: "Regretfully Decline",
+    rsvpGuestsLabel: "Number of Guests",
+    rsvpBlessingLabel: "Your Warm Blessing for the Couple",
+    rsvpBlessingPlaceholder: "Write your heartfelt blessings & wishes for Drashti & Keval...",
+    rsvpSubmit: "Send RSVP & Blessing",
+    rsvpSubmitting: "Submitting RSVP...",
+    rsvpSuccessTitle: "Thank You! Heartfelt Gratitude!",
+    rsvpSuccessDesc: "Your warm response has been lovingly recorded. We look forward to celebrating together!",
+
+    // Footer
+    footShloka: "॥ Sada Sarvada Mangalam ॥",
+    footNames: "Drashti & Keval",
+    footCopy: "26 to 28 January 2027 • Ahmedabad, Gujarat",
+    footTheme: "A Tale Written in Golden Light ✨",
+
+    // Music
+    musicPlaying: "Music Playing",
+    musicPaused: "Music Paused",
+    musicDefault: "Music",
+  },
+};
 
 export default function Home() {
+  const [lang, setLang] = useState("gu");
   const [isOpened, setIsOpened] = useState(false);
   const [isZooming, setIsZooming] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasScrolledToEvents, setHasScrolledToEvents] = useState(false);
   const [countdown, setCountdown] = useState({
     days: "00",
     hours: "00",
@@ -16,7 +309,7 @@ export default function Home() {
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
   const [lanternCount, setLanternCount] = useState(142);
   const [lanternWish, setLanternWish] = useState("");
-  const [lanternButtonText, setLanternButtonText] = useState("✨ આકાશદીપ પ્રગટાવો • Release Lantern ✨");
+  const [lanternReleasedFeedback, setLanternReleasedFeedback] = useState(false);
   const [flippedCards, setFlippedCards] = useState({
     day1: false,
     day2: false,
@@ -27,8 +320,11 @@ export default function Home() {
   const confettiCanvasRef = useRef(null);
   const audioRef = useRef(null);
   const synthGenRef = useRef(null);
+  const eventsSectionRef = useRef(null);
   const lanternsRef = useRef([]);
   const sparklesRef = useRef([]);
+
+  const t = content[lang];
 
   // Convert number to Gujarati numerals
   const toGujaratiNum = (n) => {
@@ -221,7 +517,6 @@ export default function Home() {
   // Spawn lantern helper
   const spawnLanternAt = (x, y) => {
     if (!skyCanvasRef.current) return;
-    const isMobile = window.innerWidth < 768;
     lanternsRef.current.push({
       x,
       y,
@@ -260,14 +555,16 @@ export default function Home() {
     setTimeout(() => spawnLanternAt(startX + 50, window.innerHeight * 0.88), 450);
 
     setLanternWish("");
-    setLanternButtonText("✨ આકાશદીપ પ્રગટાવવામાં આવ્યો! ✨");
+    setLanternReleasedFeedback(true);
     setTimeout(() => {
-      setLanternButtonText("✨ આકાશદીપ પ્રગટાવો • Release Lantern ✨");
+      setLanternReleasedFeedback(false);
     }, 2800);
   };
 
   // Flip Card toggle
   const toggleFlip = (cardKey) => {
+    // Immediately clear tease animation so the card turns smoothly every time without interruption
+    setHasScrolledToEvents(false);
     setFlippedCards((prev) => ({
       ...prev,
       [cardKey]: !prev[cardKey],
@@ -286,7 +583,7 @@ export default function Home() {
     setRsvpSubmitted(true);
   };
 
-  // Effect: Sky Canvas (Stars & Tangled Lanterns) and Countdown
+  // Effect: Sky Canvas (Stars & Tangled Lanterns), Scroll Peek Observer and Countdown
   useEffect(() => {
     const canvas = skyCanvasRef.current;
     if (!canvas) return;
@@ -299,6 +596,28 @@ export default function Home() {
       height = canvas.height = window.innerHeight;
     };
     window.addEventListener("resize", handleResize);
+
+    // Scroll Observer for Cards 3D Peek Animation
+    let eventsObserver = null;
+    const eventsEl = eventsSectionRef.current || document.getElementById("events");
+    if (eventsEl && typeof IntersectionObserver !== "undefined") {
+      eventsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setHasScrolledToEvents(true);
+              eventsObserver.unobserve(entry.target);
+              // Cleanly clear peek tease after it completes once (2.2s) so flips are always clean transitions
+              setTimeout(() => {
+                setHasScrolledToEvents(false);
+              }, 2200);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      );
+      eventsObserver.observe(eventsEl);
+    }
 
     // Check URL param or hash for instant open
     const rawParams = window.location.search
@@ -385,7 +704,6 @@ export default function Home() {
 
       // Draw & Update Lanterns
       const currentLanterns = lanternsRef.current;
-      const isPageOpen = document.body.classList.contains("invitation-open");
       for (let i = currentLanterns.length - 1; i >= 0; i--) {
         const l = currentLanterns[i];
         l.y += l.speedY;
@@ -524,6 +842,7 @@ export default function Home() {
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("click", handleGlobalClick);
+      if (eventsObserver) eventsObserver.disconnect();
       cancelAnimationFrame(animId);
       clearInterval(cdInterval);
       if (synthGenRef.current) synthGenRef.current.stop();
@@ -536,6 +855,28 @@ export default function Home() {
       {/* Background Animated Canvas (Stars, Particles & Floating Golden Lanterns) */}
       <canvas id="skyCanvas" ref={skyCanvasRef} aria-hidden="true"></canvas>
       <canvas id="confetti" ref={confettiCanvasRef} aria-hidden="true"></canvas>
+
+      {/* =====================================================================
+           GLOBAL FLOATING LANGUAGE SWITCHER (Always accessible across the site)
+           ===================================================================== */}
+      <aside className="lang-pill-fixed" aria-label="Language Selector">
+        <button
+          type="button"
+          className={`lang-pill-btn ${lang === "gu" ? "active" : ""}`}
+          onClick={() => setLang("gu")}
+          aria-pressed={lang === "gu"}
+        >
+          ગુજરાતી
+        </button>
+        <button
+          type="button"
+          className={`lang-pill-btn ${lang === "en" ? "active" : ""}`}
+          onClick={() => setLang("en")}
+          aria-pressed={lang === "en"}
+        >
+          English
+        </button>
+      </aside>
 
       {/* =====================================================================
            1. HERO / ENTRANCE SCREEN (RAPUNZEL TOWER & PASCAL 1-STEP DIRECT OPENING)
@@ -557,7 +898,7 @@ export default function Home() {
             }}
             aria-label="Skip directly to invitation"
           >
-            Skip Intro ✕
+            {t.skipIntro}
           </button>
 
           {/* TOWER SCENE WRAPPER (Clicking anywhere or on Pascal zooms into window) */}
@@ -593,8 +934,8 @@ export default function Home() {
 
             {/* Top Inscription */}
             <div className="tower-header-title">
-              <div className="th-theme">A Tale Written in Golden Light</div>
-              <div className="th-couple">Drashti &amp; Keval</div>
+              <div className="th-theme">{t.towerTheme}</div>
+              <div className="th-couple">{t.towerCouple}</div>
             </div>
 
             {/* Foreground: Transparent Pascal the Chameleon */}
@@ -673,10 +1014,26 @@ export default function Home() {
           </div>
 
           <div className="rv hero-center-content in">
-            {/* Auspicious Invocations */}
-            <div className="hero-auspicious-shloka">
-              || શ્રી ગણેશાય નમઃ || &nbsp;✦&nbsp; || શ્રીનાથજી બાવા પ્રસન્નોસ્તુ ||
+            {/* Secondary In-Page Language Switcher */}
+            <div className="hero-lang-toggle" role="group" aria-label="Select Language">
+              <button
+                type="button"
+                className={`hero-lang-btn ${lang === "gu" ? "active" : ""}`}
+                onClick={() => setLang("gu")}
+              >
+                ગુજરાતી
+              </button>
+              <button
+                type="button"
+                className={`hero-lang-btn ${lang === "en" ? "active" : ""}`}
+                onClick={() => setLang("en")}
+              >
+                English
+              </button>
             </div>
+
+            {/* Auspicious Invocations */}
+            <div className="hero-auspicious-shloka">{t.shloka}</div>
             <div className="sun-ornament">
               <i></i>
               <svg className="sun-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -690,101 +1047,101 @@ export default function Home() {
               </svg>
               <i></i>
             </div>
-            <div className="hero-subhead">A Tale Written in Golden Light</div>
-            <h2 className="hero-title">માંગલિક પ્રસંગો</h2>
+            <div className="hero-subhead">{t.themeSubhead}</div>
+            <h2 className="hero-title">{t.heroTitle}</h2>
             <div className="hero-couple">
               Drashti <span>&amp;</span> Keval
             </div>
-            <p className="hero-auspicious-tag">॥ મંગલમ્ ભગવાન વિષ્ણુઃ મંગલમ્ ગરુડધ્વજઃ ॥</p>
+            <p className="hero-auspicious-tag">{t.vishnuShloka}</p>
           </div>
 
-          {/* Countdown to Day 1 Sangeet (Jan 26, 2027) */}
-          <div className="cd-wrap rv d1 in">
-            <div className="cd-label">✨ THE AUSPICIOUS COUNTDOWN BEGINS ✨</div>
-            <div className="cd-grid" id="cdGrid" role="timer" aria-label="Countdown to wedding">
-              <div className="cd-cell">
-                <b>{countdown.days}</b>
-                <span>દિવસ (Days)</span>
+          {/* Countdown & Wedding Date with Interactive Touch Scratch-to-Reveal */}
+          <div className="rv d1 in" style={{ width: "100%", maxWidth: "480px", margin: "0 auto" }}>
+            <ScratchCard lang={lang}>
+              <div className="cd-wrap">
+                <div className="cd-label">{t.countdownLabel}</div>
+                <div className="cd-grid" id="cdGrid" role="timer" aria-label="Countdown to wedding">
+                  <div className="cd-cell">
+                    <b>{countdown.days}</b>
+                    <span>{t.daysLabel}</span>
+                  </div>
+                  <div className="cd-cell">
+                    <b>{countdown.hours}</b>
+                    <span>{t.hoursLabel}</span>
+                  </div>
+                  <div className="cd-cell">
+                    <b>{countdown.mins}</b>
+                    <span>{t.minsLabel}</span>
+                  </div>
+                  <div className="cd-cell">
+                    <b>{countdown.secs}</b>
+                    <span>{t.secsLabel}</span>
+                  </div>
+                </div>
+                <p
+                  style={{
+                    fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
+                    fontSize: "0.95rem",
+                    color: "var(--royal-plum)",
+                    marginTop: "12px",
+                    fontWeight: 600,
+                  }}
+                >
+                  {t.countdownSub}
+                </p>
               </div>
-              <div className="cd-cell">
-                <b>{countdown.hours}</b>
-                <span>કલાક (Hours)</span>
-              </div>
-              <div className="cd-cell">
-                <b>{countdown.mins}</b>
-                <span>મિનિટ (Mins)</span>
-              </div>
-              <div className="cd-cell">
-                <b>{countdown.secs}</b>
-                <span>સેકન્ડ (Secs)</span>
-              </div>
-            </div>
-            <p
-              style={{
-                fontFamily: "var(--font-guj)",
-                fontSize: "0.92rem",
-                color: "var(--royal-plum)",
-                marginTop: "12px",
-                fontWeight: 600,
-              }}
-            >
-              ૨૬ જાન્યુઆરી ૨૦૨૭ • સંગીત સંધ્યા આરંભ
-            </p>
+            </ScratchCard>
           </div>
         </section>
 
         {/* COUPLE & FAMILIES SECTION */}
         <section className="fam-section" id="families">
           <div className="rv in">
-            <div className="fam-kicker">Two families, one sacred promise</div>
-            <h3 className="fam-title">પરિવાર પરિચય ও સ્નેહ આશીર્વાદ</h3>
+            <div className="fam-kicker">{t.famKicker}</div>
+            <h3 className="fam-title">{t.famTitle}</h3>
           </div>
 
           <div className="fam-grid rv d1 in">
             {/* Bride Card */}
             <div className="profile-card">
               <div className="prof-icon-crest">🪷</div>
-              <div className="prof-name">Drashti</div>
-              <div className="prof-badge">THE BRIDE • કન્યા 👑</div>
-              <div className="prof-rel">પુત્રી (Daughter of)</div>
+              <div className="prof-name">{t.brideName}</div>
+              <div className="prof-badge">{t.brideBadge}</div>
+              <div className="prof-rel">{t.brideRel}</div>
               <div className="prof-parents">
-                શ્રીમતી રીનાબેન &amp; શ્રી જે. કે. દૂબે
+                {t.brideParents}
                 <br />
                 <small style={{ fontWeight: 500, color: "var(--ink-light)" }}>
-                  (Mrs. Reena Dubey &amp; Mr. J.K. Dubey)
+                  {t.brideParentsSub}
                 </small>
               </div>
-              <div className="prof-quote">“સદા સ્મિત વેરતી, સંસ્કારોથી શોભતી • પ્રભુની પવિત્ર કૃપા”</div>
+              <div className="prof-quote">{t.brideQuote}</div>
             </div>
 
             {/* Groom Card */}
             <div className="profile-card">
               <div className="prof-icon-crest">⚜️</div>
-              <div className="prof-name">Keval</div>
-              <div className="prof-badge">THE GROOM • વરરાજા 👑</div>
-              <div className="prof-rel">પુત્ર (Son of)</div>
+              <div className="prof-name">{t.groomName}</div>
+              <div className="prof-badge">{t.groomBadge}</div>
+              <div className="prof-rel">{t.groomRel}</div>
               <div className="prof-parents">
-                શ્રીમતી મમતાબેન &amp; શ્રી આર. કે. શર્મા
+                {t.groomParents}
                 <br />
                 <small style={{ fontWeight: 500, color: "var(--ink-light)" }}>
-                  (Mrs. Mamta Sharma &amp; Mr. R.K. Sharma)
+                  {t.groomParentsSub}
                 </small>
               </div>
-              <div className="prof-quote">“ગંભીર, સ્નેહી અને કર્તવ્યનિષ્ઠ • સાચા પ્રેમનો સંકલ્પ”</div>
+              <div className="prof-quote">{t.groomQuote}</div>
             </div>
           </div>
 
-          {/* Sacred Traditional Gujarati Promise Banner */}
+          {/* Sacred Traditional Promise Banner */}
           <div className="couple-equation-card rv d2 in">
             <div className="eq-symbol">🪷</div>
             <div className="eq-text-wrap">
-              <div className="eq-title">બે હૈયા, એક પવિત્ર સંકલ્પ • Two Souls, One Sacred Bond</div>
-              <div className="eq-desc">
-                જ્યાં સ્નેહ, સમર્પણ અને સંસ્કારોનો સંગમ થાય છે, ત્યાં પ્રભુના દિવ્ય આશીર્વાદ સદાય વરસતા રહે છે.
-              </div>
-              <div className="eq-tags">
-                <span>શુભ વિવાહ</span> • <span>૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭</span> • <span>અમદાવાદ</span>
-              </div>
+              <div className="eq-title">{t.equationTitle}</div>
+              <div className="eq-desc">{t.equationDesc}</div>
+              <div className="eq-tags">{t.equationTags}</div>
             </div>
             <div className="eq-symbol">⚜️</div>
           </div>
@@ -792,9 +1149,12 @@ export default function Home() {
 
         {/* =====================================================================
              THREE INDIVIDUALLY DESIGNED EVENT SECTIONS
-             Exact Gujarati content
+             - Initially showing Fairytale Artwork
+             - Turns on touch to reveal details
+             - Map link placed at bottom of card
+             - 3D peek tease animation on scroll into view
              ===================================================================== */}
-        <section className="events-section" id="events">
+        <section className="events-section" id="events" ref={eventsSectionRef}>
           <div className="events-header rv in">
             <div className="sun-ornament">
               <i></i>
@@ -804,14 +1164,17 @@ export default function Home() {
               </svg>
               <i></i>
             </div>
-            <h3 className="events-main-title">માંગલિક પ્રસંગોની રૂપરેખા</h3>
-            <p className="events-main-sub">ત્રણ દિવસીય પવિત્ર મહોત્સવ • Three Days of Enchanted Celebrations</p>
+            <h3 className="events-main-title">{t.eventsHeaderTitle}</h3>
+            <p className="events-main-sub">{t.eventsHeaderSub}</p>
+            <div className="events-interactive-hint">
+              <span>{t.cardsHint}</span>
+            </div>
           </div>
 
           <div className="event-card-container">
             {/* DAY 1: SANGEET SANDHYA */}
             <article
-              className={`flip-card day1-card rv d1 in ${flippedCards.day1 ? "flipped" : ""}`}
+              className={`flip-card day1-card rv d1 in ${flippedCards.day1 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-1" : ""}`}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("day1")}
@@ -821,55 +1184,85 @@ export default function Home() {
                   toggleFlip("day1");
                 }
               }}
-              aria-label="Day 1 Sangeet Sandhya card. Tap to turn over."
+              aria-label={`${t.day1.title}. Tap to turn over.`}
             >
               <div className="flip-card-inner">
-                {/* Front Face */}
-                <div className="event-face front">
+                {/* FRONT FACE: Fairytale Artwork Cover (Initially visible) */}
+                <div
+                  className="event-face artwork-face"
+                  style={{ backgroundImage: "url('/assets/tangled_sangeet.jpg')" }}
+                >
+                  <div className="artwork-top-bar">
+                    <span className="ev-day-pill day1-badge">
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.day1.badge}
+                    </span>
+                    <span className="artwork-date-pill">{t.day1.date}</span>
+                  </div>
+
+                  <div className="artwork-center-caption">
+                    <div className="artwork-crest-icon">🪷</div>
+                    <h4 className="artwork-title">{t.day1.backTitle}</h4>
+                    <p className="artwork-desc">{t.day1.backDesc}</p>
+                  </div>
+
+                  <div className="artwork-bottom-bar">
+                    <div className="artwork-tap-pill">
+                      <span className="tap-finger-wave">👆</span>
+                      <span>{t.tapToOpenDetails}</span>
+                      <span className="tap-turn-arrow">↻</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* BACK FACE: Ceremony & Event Details (Revealed on tap) */}
+                <div className="event-face details-face">
                   <div className="ev-header-wrap">
                     <span className="ev-day-pill day1-badge">
-                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" /> DAY 1 • સંગીત
-                      સંધ્યા
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.day1.badge}
                     </span>
-                    <h4 className="ev-title">પ્રથમ દિવસ — સંગીત સંધ્યા</h4>
-                    <div className="ev-date-line">તા. ૨૬ જાન્યુઆરી ૨૦૨૭, મંગળવાર</div>
+                    <h4 className="ev-title">{t.day1.title}</h4>
+                    <div className="ev-date-line">{t.day1.date}</div>
                   </div>
 
                   <div className="ev-venue-box">
-                    <div className="ev-venue-label">શુભ સ્થળ</div>
-                    <div className="ev-venue-name">સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ</div>
+                    <div className="ev-venue-label">{t.day1.venueLabel}</div>
+                    <div className="ev-venue-name">{t.day1.venueName}</div>
                   </div>
 
                   {/* Timeline */}
                   <div className="ev-timeline">
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name">પરફોર્મન્સ</span>
-                      <span className="ev-item-time">સાંજે ૬.૩૦ વાગ્યા થી</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name highlight">ડીજે ડાન્સ</span>
-                      <span className="ev-item-time">૭.૦૦ વાગ્યા થી</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name">ભોજન સમારંભ</span>
-                      <span className="ev-item-time">૮.૦૦ વાગ્યા થી</span>
-                    </div>
+                    {t.day1.timeline.map((item, idx) => (
+                      <div className="ev-timeline-item" key={idx}>
+                        <span className={`ev-item-name ${item.highlight ? "highlight" : ""}`}>{item.name}</span>
+                        <span className="ev-item-time">{item.time}</span>
+                      </div>
+                    ))}
                   </div>
 
                   {/* Note / Quote */}
-                  <div className="ev-note-quote">આપ શ્રી/ આપ બંને/ આપ સર્વ ગરબા કરી ને છુટા પડીશું</div>
+                  <div className="ev-note-quote">{t.day1.quote}</div>
 
-                  <div className="ev-flip-prompt">
-                    <span>↻ Tap to view Fairytale Artwork</span>
-                  </div>
-                </div>
-
-                {/* Back Face */}
-                <div className="event-face back" style={{ backgroundImage: "url('/assets/tangled_sangeet.jpg')" }}>
-                  <div className="back-caption">
-                    <h4>સંગીત સંધ્યા &amp; દાંડિયા રાસ</h4>
-                    <p>A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.</p>
-                    <span className="tap-hint">↻ Tap to return</span>
+                  {/* Bottom Actions: Google Maps Button at bottom of card */}
+                  <div className="ev-card-bottom-actions">
+                    <a
+                      href={t.day1.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-card-map-bottom"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <svg viewBox="0 0 24 24" className="loc-pin-svg" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                        <circle cx="12" cy="9" r="2.5" />
+                      </svg>
+                      <span>{t.viewMapBtn}</span>
+                      <span className="ev-venue-arrow">↗</span>
+                    </a>
+                    <div className="ev-flip-prompt">
+                      <span>↻ {t.tapReturn}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -877,7 +1270,7 @@ export default function Home() {
 
             {/* DAY 2: GANESH STHAPANA & MANGALIK PRASANG */}
             <article
-              className={`flip-card day2-card rv d2 in ${flippedCards.day2 ? "flipped" : ""}`}
+              className={`flip-card day2-card rv d2 in ${flippedCards.day2 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-2" : ""}`}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("day2")}
@@ -887,60 +1280,84 @@ export default function Home() {
                   toggleFlip("day2");
                 }
               }}
-              aria-label="Day 2 Ganesh Sthapana card. Tap to turn over."
+              aria-label={`${t.day2.title}. Tap to turn over.`}
             >
               <div className="flip-card-inner">
-                {/* Front Face */}
-                <div className="event-face front">
+                {/* FRONT FACE: Fairytale Artwork Cover (Initially visible) */}
+                <div
+                  className="event-face artwork-face"
+                  style={{ backgroundImage: "url('/assets/tangled_ganesh.jpg')" }}
+                >
+                  <div className="artwork-top-bar">
+                    <span className="ev-day-pill day2-badge">
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.day2.badge}
+                    </span>
+                    <span className="artwork-date-pill">{t.day2.date}</span>
+                  </div>
+
+                  <div className="artwork-center-caption">
+                    <div className="artwork-crest-icon">🪷</div>
+                    <h4 className="artwork-title">{t.day2.backTitle}</h4>
+                    <p className="artwork-desc">{t.day2.backDesc}</p>
+                  </div>
+
+                  <div className="artwork-bottom-bar">
+                    <div className="artwork-tap-pill">
+                      <span className="tap-finger-wave">👆</span>
+                      <span>{t.tapToOpenDetails}</span>
+                      <span className="tap-turn-arrow">↻</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* BACK FACE: Ceremony & Event Details (Revealed on tap) */}
+                <div className="event-face details-face">
                   <div className="ev-header-wrap">
                     <span className="ev-day-pill day2-badge">
-                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" /> DAY 2 • માંગલિક
-                      પ્રસંગો
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.day2.badge}
                     </span>
-                    <h4 className="ev-title">બીજો દિવસ — માંગલિક પ્રસંગો</h4>
-                    <div className="ev-date-line">૨૭ જાન્યુઆરી ૨૦૨૭, પોષ સુદ ૬ સંવત ૨૦૮૩, બુધવાર</div>
+                    <h4 className="ev-title">{t.day2.title}</h4>
+                    <div className="ev-date-line">{t.day2.date}</div>
                   </div>
 
                   <div className="ev-venue-box">
-                    <div className="ev-venue-label">શુભ સ્થળ</div>
-                    <div className="ev-venue-name">
-                      અમારા નિવાસસ્થાને સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા
-                    </div>
+                    <div className="ev-venue-label">{t.day2.venueLabel}</div>
+                    <div className="ev-venue-name">{t.day2.venueName}</div>
                   </div>
 
                   {/* Timeline */}
                   <div className="ev-timeline">
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name highlight">ગણેશ સ્થાપના</span>
-                      <span className="ev-item-time">બપોરે ૩.૪૫ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name">મંડપ મુર્હૂત</span>
-                      <span className="ev-item-time">બપોરે ૪.૧૫ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name">ગણેશ માટલી</span>
-                      <span className="ev-item-time">સાંજે ૪.૪૫ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name highlight">ભોજન સમારંભ</span>
-                      <span className="ev-item-time">સાંજે ૭.૦૦ કલાકે</span>
-                    </div>
+                    {t.day2.timeline.map((item, idx) => (
+                      <div className="ev-timeline-item" key={idx}>
+                        <span className={`ev-item-name ${item.highlight ? "highlight" : ""}`}>{item.name}</span>
+                        <span className="ev-item-time">{item.time}</span>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="ev-note-quote">વિઘ્નહર્તા શ્રી ગણેશજીના સ્થાપન સાથે મંગલ કાર્યોનો પવિત્ર પ્રારંભ.</div>
+                  <div className="ev-note-quote">{t.day2.quote}</div>
 
-                  <div className="ev-flip-prompt">
-                    <span>↻ Tap to view Fairytale Artwork</span>
-                  </div>
-                </div>
-
-                {/* Back Face */}
-                <div className="event-face back" style={{ backgroundImage: "url('/assets/tangled_ganesh.jpg')" }}>
-                  <div className="back-caption">
-                    <h4>શ્રી ગણેશ સ્થાપના &amp; પીઠી રસમ</h4>
-                    <p>Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.</p>
-                    <span className="tap-hint">↻ Tap to return</span>
+                  {/* Bottom Actions: Google Maps Button at bottom of card */}
+                  <div className="ev-card-bottom-actions">
+                    <a
+                      href={t.day2.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-card-map-bottom"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <svg viewBox="0 0 24 24" className="loc-pin-svg" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                        <circle cx="12" cy="9" r="2.5" />
+                      </svg>
+                      <span>{t.viewMapBtn}</span>
+                      <span className="ev-venue-arrow">↗</span>
+                    </a>
+                    <div className="ev-flip-prompt">
+                      <span>↻ {t.tapReturn}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -948,7 +1365,7 @@ export default function Home() {
 
             {/* DAY 3: SHUBH LAGNA PRASANG */}
             <article
-              className={`flip-card day3-card rv d3 in ${flippedCards.day3 ? "flipped" : ""}`}
+              className={`flip-card day3-card rv d3 in ${flippedCards.day3 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-3" : ""}`}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("day3")}
@@ -958,64 +1375,84 @@ export default function Home() {
                   toggleFlip("day3");
                 }
               }}
-              aria-label="Day 3 Wedding Ceremony card. Tap to turn over."
+              aria-label={`${t.day3.title}. Tap to turn over.`}
             >
               <div className="flip-card-inner">
-                {/* Front Face */}
-                <div className="event-face front">
+                {/* FRONT FACE: Fairytale Artwork Cover (Initially visible) */}
+                <div
+                  className="event-face artwork-face"
+                  style={{ backgroundImage: "url('/assets/tangled_wedding.jpg')" }}
+                >
+                  <div className="artwork-top-bar">
+                    <span className="ev-day-pill day3-badge">
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.day3.badge}
+                    </span>
+                    <span className="artwork-date-pill">{t.day3.date}</span>
+                  </div>
+
+                  <div className="artwork-center-caption">
+                    <div className="artwork-crest-icon">⚜️</div>
+                    <h4 className="artwork-title">{t.day3.backTitle}</h4>
+                    <p className="artwork-desc">{t.day3.backDesc}</p>
+                  </div>
+
+                  <div className="artwork-bottom-bar">
+                    <div className="artwork-tap-pill">
+                      <span className="tap-finger-wave">👆</span>
+                      <span>{t.tapToOpenDetails}</span>
+                      <span className="tap-turn-arrow">↻</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* BACK FACE: Ceremony & Event Details (Revealed on tap) */}
+                <div className="event-face details-face">
                   <div className="ev-header-wrap">
                     <span className="ev-day-pill day3-badge">
-                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" /> DAY 3 • શુભ લગ્ન
-                      પ્રસંગ
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.day3.badge}
                     </span>
-                    <h4 className="ev-title">ત્રીજો દિવસ — શુભ લગ્ન પ્રસંગ</h4>
-                    <div className="ev-date-line">૨૮ જાન્યુઆરી ૨૦૨૭, ગુરુવાર, પોષ સુદ ૭, સંવત ૨૦૮૩</div>
+                    <h4 className="ev-title">{t.day3.title}</h4>
+                    <div className="ev-date-line">{t.day3.date}</div>
                   </div>
 
                   <div className="ev-venue-box">
-                    <div className="ev-venue-label">શુભ સ્થળ</div>
-                    <div className="ev-venue-name">વિવા-૨ ફાર્મ, હાથીજણ સર્કલ અમદાવાદ</div>
+                    <div className="ev-venue-label">{t.day3.venueLabel}</div>
+                    <div className="ev-venue-name">{t.day3.venueName}</div>
                   </div>
 
                   {/* Timeline */}
                   <div className="ev-timeline">
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name">જાન આગમન</span>
-                      <span className="ev-item-time">બપોરે ૩.૩૦ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name highlight">જયમાળા</span>
-                      <span className="ev-item-time">બપોરે ૩.૪૫ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name highlight">હસ્તમેળાપ</span>
-                      <span className="ev-item-time">સાંજે ૬.૦૦ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name">ભોજન સમારંભ</span>
-                      <span className="ev-item-time">સાંજે ૭.૦૦ કલાકે</span>
-                    </div>
-                    <div className="ev-timeline-item">
-                      <span className="ev-item-name highlight">કન્યા વિદાય</span>
-                      <span className="ev-item-time">૮.૩૦ કલાકે</span>
-                    </div>
+                    {t.day3.timeline.map((item, idx) => (
+                      <div className="ev-timeline-item" key={idx}>
+                        <span className={`ev-item-name ${item.highlight ? "highlight" : ""}`}>{item.name}</span>
+                        <span className="ev-item-time">{item.time}</span>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="ev-note-quote">
-                    બે આત્માઓનું પવિત્ર મિલન • અગ્નિદેવની સાક્ષીએ સપ્તપદીના સાત ફેરા
-                  </div>
+                  <div className="ev-note-quote">{t.day3.quote}</div>
 
-                  <div className="ev-flip-prompt">
-                    <span>↻ Tap to view Fairytale Artwork</span>
-                  </div>
-                </div>
-
-                {/* Back Face */}
-                <div className="event-face back" style={{ backgroundImage: "url('/assets/tangled_wedding.jpg')" }}>
-                  <div className="back-caption">
-                    <h4>શુભ હસ્તમેળાપ &amp; ફેરા મહોત્સવ</h4>
-                    <p>Two souls united forever in a golden glow under a sky filled with thousands of floating lanterns.</p>
-                    <span className="tap-hint">↻ Tap to return</span>
+                  {/* Bottom Actions: Google Maps Button at bottom of card */}
+                  <div className="ev-card-bottom-actions">
+                    <a
+                      href={t.day3.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-card-map-bottom"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <svg viewBox="0 0 24 24" className="loc-pin-svg" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                        <circle cx="12" cy="9" r="2.5" />
+                      </svg>
+                      <span>{t.viewMapBtn}</span>
+                      <span className="ev-venue-arrow">↗</span>
+                    </a>
+                    <div className="ev-flip-prompt">
+                      <span>↻ {t.tapReturn}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1036,20 +1473,20 @@ export default function Home() {
               </svg>
               <i></i>
             </div>
-            <h3 className="loc-title">શુભ સ્થળ અને દિશાનિર્દેશ</h3>
-            <p className="loc-sub">Event Venues &amp; Directions</p>
+            <h3 className="loc-title">{t.locTitle}</h3>
+            <p className="loc-sub">{t.locSub}</p>
           </div>
 
           <div className="loc-grid rv d1 in">
             {/* Day 1 Venue */}
             <div className="loc-card">
               <div>
-                <span className="loc-day-tag">DAY 1 • સંગીત સંધ્યા</span>
-                <h4 className="loc-name">સર્જક ફાર્મ</h4>
-                <p className="loc-addr">સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ</p>
+                <span className="loc-day-tag">{t.day1.badge}</span>
+                <h4 className="loc-name">{t.loc1Name}</h4>
+                <p className="loc-addr">{t.loc1Addr}</p>
               </div>
               <a
-                href="https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad"
+                href={t.day1.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-directions"
@@ -1064,19 +1501,19 @@ export default function Home() {
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
                   <circle cx="12" cy="9" r="2.5" />
                 </svg>
-                <span>Google Maps પર જુઓ</span>
+                <span>{t.viewMapBtn}</span>
               </a>
             </div>
 
             {/* Day 2 Venue */}
             <div className="loc-card">
               <div>
-                <span className="loc-day-tag">DAY 2 • માંગલિક પ્રસંગો</span>
-                <h4 className="loc-name">અમારા નિવાસસ્થાને</h4>
-                <p className="loc-addr">સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા, અમદાવાદ</p>
+                <span className="loc-day-tag">{t.day2.badge}</span>
+                <h4 className="loc-name">{t.loc2Name}</h4>
+                <p className="loc-addr">{t.loc2Addr}</p>
               </div>
               <a
-                href="https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad"
+                href={t.day2.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-directions"
@@ -1091,19 +1528,19 @@ export default function Home() {
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
                   <circle cx="12" cy="9" r="2.5" />
                 </svg>
-                <span>Google Maps પર જુઓ</span>
+                <span>{t.viewMapBtn}</span>
               </a>
             </div>
 
             {/* Day 3 Venue */}
             <div className="loc-card">
               <div>
-                <span className="loc-day-tag">DAY 3 • શુભ લગ્ન પ્રસંગ</span>
-                <h4 className="loc-name">વિવા-૨ ફાર્મ</h4>
-                <p className="loc-addr">વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ</p>
+                <span className="loc-day-tag">{t.day3.badge}</span>
+                <h4 className="loc-name">{t.loc3Name}</h4>
+                <p className="loc-addr">{t.loc3Addr}</p>
               </div>
               <a
-                href="https://maps.google.com/?q=Viva+2+Party+Plot+Hathijan+Circle+Ahmedabad"
+                href={t.day3.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-directions"
@@ -1118,7 +1555,7 @@ export default function Home() {
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
                   <circle cx="12" cy="9" r="2.5" />
                 </svg>
-                <span>Google Maps પર જુઓ</span>
+                <span>{t.viewMapBtn}</span>
               </a>
             </div>
           </div>
@@ -1142,11 +1579,8 @@ export default function Home() {
           <div className="lw-lantern-hero">
             <img src="/assets/tangled_lantern.png" alt="Tangled Sky Lantern with Sun Emblem" className="lw-hero-lantern-img" />
           </div>
-          <h3 className="lw-title">આકાશદીપ પ્રગટાવો • Release Your Golden Lantern</h3>
-          <p className="lw-desc">
-            વર-વધુના સુખી દાંપત્યજીવન માટે આપનો શુભકામના સંદેશ લખીને આકાશમાં દિવ્ય ફાનસ પ્રગટાવો. Type your wish and launch
-            an illuminated golden lantern into the starry twilight sky.
-          </p>
+          <h3 className="lw-title">{t.lwTitle}</h3>
+          <p className="lw-desc">{t.lwDesc}</p>
 
           <div className="lw-controls">
             <input
@@ -1155,7 +1589,7 @@ export default function Home() {
               className="lw-input"
               value={lanternWish}
               onChange={(e) => setLanternWish(e.target.value)}
-              placeholder="તમારો શુભેચ્છા સંદેશ / Your warm wish..."
+              placeholder={t.lwPlaceholder}
               maxLength={80}
             />
             <button
@@ -1165,13 +1599,13 @@ export default function Home() {
               onClick={handleReleaseLantern}
             >
               <img src="/assets/tangled_lantern.png" className="btn-lantern-img" alt="" />
-              <span>{lanternButtonText}</span>
+              <span>{lanternReleasedFeedback ? t.lwBtnSuccess : t.lwBtn}</span>
             </button>
           </div>
 
           <div className="lw-counter" id="lanternCountText">
             <img src="/assets/tangled_lantern.png" className="counter-lantern-icon" alt="" />
-            <span id="lanternCount">{toGujaratiNum(lanternCount)}</span> આકાશદીપ પ્રગટાવાયા છે (Lanterns Released)
+            <span id="lanternCount">{lang === "gu" ? toGujaratiNum(lanternCount) : lanternCount}</span> {t.lwCounterSuffix}
           </div>
         </section>
 
@@ -1189,41 +1623,41 @@ export default function Home() {
                 </svg>
                 <i></i>
               </div>
-              <h3 className="rsvp-title">R S V P</h3>
-              <p className="rsvp-sub">આપની ઉપસ્થિતિની પુષ્ટિ કરો • Confirm Your Presence</p>
+              <h3 className="rsvp-title">{t.rsvpTitle}</h3>
+              <p className="rsvp-sub">{t.rsvpSub}</p>
             </div>
 
             <form id="rsvpForm" onSubmit={handleRsvpSubmit} noValidate>
               <div className="form-group">
                 <label className="form-label" htmlFor="guestName">
-                  આપનું પૂરું નામ (Full Name) *
+                  {t.rsvpNameLabel}
                 </label>
                 <input
                   type="text"
                   id="guestName"
                   name="guestName"
                   className="form-input"
-                  placeholder="દા.ત. શ્રી હિતેશભાઈ પટેલ"
+                  placeholder={t.rsvpNamePlaceholder}
                   required
                 />
               </div>
 
               <div className="form-group">
-                <label className="form-label">શું આપ ઉપસ્થિત રહેશો? (Will you attend?)</label>
+                <label className="form-label">{t.rsvpAttendLabel}</label>
                 <div className="radio-segment">
                   <label className="radio-chip">
                     <input type="radio" name="attending" value="yes" defaultChecked />
-                    <span>હર્ષપૂર્વક પધારીશું (Joyfully Accept)</span>
+                    <span>{t.rsvpAttendYes}</span>
                   </label>
                   <label className="radio-chip">
                     <input type="radio" name="attending" value="no" />
-                    <span>દિલગીરીપૂર્વક (Decline)</span>
+                    <span>{t.rsvpAttendNo}</span>
                   </label>
                 </div>
               </div>
 
               <div className="form-group" id="guestCountGroup">
-                <label className="form-label">આવનાર સભ્યોની સંખ્યા (Number of Guests)</label>
+                <label className="form-label">{t.rsvpGuestsLabel}</label>
                 <div className="stepper-wrap">
                   <button
                     type="button"
@@ -1234,7 +1668,7 @@ export default function Home() {
                     −
                   </button>
                   <span className="guest-num" id="guestCountDisplay">
-                    {guestCount}
+                    {lang === "gu" ? toGujaratiNum(guestCount) : guestCount}
                   </span>
                   <button
                     type="button"
@@ -1249,25 +1683,25 @@ export default function Home() {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="guestBlessing">
-                  નવદંપતી માટે શુભકામના સંદેશ (Your Blessing for the Couple)
+                  {t.rsvpBlessingLabel}
                 </label>
                 <textarea
                   id="guestBlessing"
                   name="blessing"
                   className="form-input"
                   rows={3}
-                  placeholder="વર-વધુના સુખી લગ્નજીવન માટે આપના આશીર્વાદ અહીં લખો..."
+                  placeholder={t.rsvpBlessingPlaceholder}
                 ></textarea>
               </div>
 
               {!rsvpSubmitted ? (
                 <button type="submit" className="btn-submit-rsvp" id="btnSubmitRSVP">
-                  <span>શુભેચ્છા પાઠવો • Send RSVP &amp; Blessing</span>
+                  <span>{t.rsvpSubmit}</span>
                 </button>
               ) : (
                 <div className="rsvp-success-msg show" id="rsvpSuccess">
-                  <h4>હાર્દિક આભાર! Thank You!</h4>
-                  <p>આપનો સંદેશ સ્નેહપૂર્વક નોંધાઈ ગયો છે. આપના આગમનની રાહ જોઈશું.</p>
+                  <h4>{t.rsvpSuccessTitle}</h4>
+                  <p>{t.rsvpSuccessDesc}</p>
                 </div>
               )}
             </form>
@@ -1276,9 +1710,9 @@ export default function Home() {
 
         {/* FOOTER */}
         <footer className="site-footer">
-          <div className="foot-shloka">॥ સદા સર્વદા મંગલમ્ ॥</div>
-          <div className="foot-names">Drashti &amp; Keval</div>
-          <p className="foot-copy">૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત</p>
+          <div className="foot-shloka">{t.footShloka}</div>
+          <div className="foot-names">{t.footNames}</div>
+          <p className="foot-copy">{t.footCopy}</p>
           <p
             style={{
               fontFamily: "var(--font-sans)",
@@ -1287,7 +1721,7 @@ export default function Home() {
               marginTop: "8px",
             }}
           >
-            A Tale Written in Golden Light ✨
+            {t.footTheme}
           </p>
         </footer>
       </main>
@@ -1310,7 +1744,7 @@ export default function Home() {
           <span></span>
         </div>
         <span className="music-pill-label" id="musicLabel">
-          {isPlaying ? "Music Playing" : "Music"}
+          {isPlaying ? t.musicPlaying : t.musicDefault}
         </span>
       </button>
     </>
