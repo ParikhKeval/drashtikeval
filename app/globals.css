@@ -41,7 +41,7 @@ body {
   color: var(--ink);
   background: radial-gradient(130% 90% at 50% 10%, #49335F 0%, #2A1B3D 50%, #150B21 100%);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   position: relative;
 }
@@ -81,7 +81,7 @@ body.invitation-open #skyCanvas {
   max-width: 100%;
   margin: 0 auto;
   background: linear-gradient(180deg, #FAF5FD 0%, #F5ECFA 12%, #FDF9F4 28%, #F8F0FC 48%, #FDF8F3 70%, #F3E8FA 88%, #EDE0F7 100%);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .page::before {
@@ -553,20 +553,29 @@ body.invitation-open #skyCanvas {
 
 
 /* =====================================================================
-   HERO BANNER & SCENIC TANGLED PALACE BACKGROUND (Full-bleed + Parallax)
+   HERO BANNER & STICKY SCENIC TANGLED PALACE (Dravida-Darshan Choreography)
    ===================================================================== */
 .hero-section {
   position: relative;
   width: 100%;
+  height: 220vh;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: #f5ecfa;
+}
+
+.hero-sticky-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
   text-align: center;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 52px 20px 28px !important;
+  padding: 58px 20px 34px;
   overflow: hidden;
-  background: #f5ecfa;
 }
 
 .hero-palace-bg {
@@ -579,8 +588,8 @@ body.invitation-open #skyCanvas {
   z-index: 0;
   pointer-events: none;
   will-change: transform;
-  transform: translate3d(0, calc(var(--hero-scroll, 0) * 0.14px), 0)
-    scale(calc(1 + var(--hero-scroll, 0) * 0.00045));
+  transform: translate3d(0, calc(var(--palace-progress, 0) * -28px), 0)
+    scale(calc(1 + var(--palace-progress, 0) * 0.2));
 }
 
 .hero-palace-veil {
@@ -588,23 +597,83 @@ body.invitation-open #skyCanvas {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(250, 245, 255, 0.25) 0%,
-    rgba(250, 245, 255, 0.06) 35%,
+    rgba(250, 245, 255, 0.22) 0%,
+    rgba(250, 245, 255, 0.04) 36%,
     rgba(250, 245, 255, 0) 78%,
-    rgba(250, 245, 253, 0.92) 100%
+    rgba(250, 245, 253, 0.95) 100%
   );
   z-index: 1;
   pointer-events: none;
 }
 
+/* Foreground Palace layer so hero text sinks smoothly BEHIND the palace on scroll */
+.hero-palace-fg {
+  position: absolute;
+  inset: -2% 0 -4% 0;
+  background-image: url('/assets/tangled_palace_bg.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, calc(var(--palace-progress, 0) * -28px), 0)
+    scale(calc(1 + var(--palace-progress, 0) * 0.2));
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 44%,
+    rgba(0, 0, 0, 0.65) 54%,
+    #000 64%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 44%,
+    rgba(0, 0, 0, 0.65) 54%,
+    #000 64%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
 .hero-center-content {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   max-width: 740px;
-  margin: 18px auto 0;
-  transform: translate3d(0, calc(var(--hero-scroll, 0) * -0.24px), 0);
-  opacity: clamp(0, calc(1 - var(--hero-scroll, 0) / 360), 1);
+  margin: 14px auto 0;
+  transform: translate3d(0, calc(var(--text-move, 0) * 190px), 0)
+    scale(calc(1 - var(--text-move, 0) * 0.06));
+  opacity: calc(1 - var(--text-fade, 0));
   will-change: transform, opacity;
+}
+
+/* Dravida-Darshan style staggered airy title entrance */
+.hero-enter .hero-couple:first-of-type {
+  animation: heroTitleFadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.hero-enter .hero-weds-label {
+  animation: heroTitleFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.hero-enter .hero-couple:last-of-type {
+  animation: heroTitleFadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.hero-enter .hero-date-place {
+  animation: heroTitleFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+}
+
+@keyframes heroTitleFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    letter-spacing: 0.06em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .hero-weds-label {
@@ -630,7 +699,7 @@ body.invitation-open #skyCanvas {
 
 .hero-scroll-cue {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   margin-top: auto;
   padding-top: 24px;
   display: inline-flex;
@@ -643,12 +712,21 @@ body.invitation-open #skyCanvas {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: clamp(0, calc(0.9 - var(--hero-scroll, 0) / 180), 0.9);
-  background: rgba(255, 253, 249, 0.68);
+  opacity: calc(var(--cue-opacity, 0.9));
+  background: rgba(255, 253, 249, 0.74);
   padding: 6px 16px;
   border-radius: 20px;
   backdrop-filter: blur(6px);
   animation: scrollCueFloat 2.2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    height: 195vh;
+  }
+  .hero-sticky-viewport {
+    padding: 52px 16px 26px;
+  }
 }
 
 /* =====================================================================
@@ -2020,66 +2098,6 @@ body.invitation-open #skyCanvas {
   100% { transform: translateY(-13px) rotate(-0.5deg); }
 }
 
-/* Large Desktop Screens */
-@media (min-width: 1100px) {
-  .hero-section {
-    padding: 64px 32px 48px !important;
-  }
-  .char-bride-left {
-    left: 42px;
-    bottom: 16px;
-    width: 240px;
-  }
-  .char-groom-right {
-    right: 48px;
-    bottom: 16px;
-    width: 185px;
-  }
-}
-
-/* Tablet Screens (769px - 1099px) */
-@media (max-width: 1099px) and (min-width: 769px) {
-  .char-bride-left {
-    left: 10px;
-    bottom: 10px;
-    width: 180px;
-  }
-  .char-groom-right {
-    right: 14px;
-    bottom: 10px;
-    width: 140px;
-  }
-}
-
-/* Mobile Screens (< 768px) */
-@media (max-width: 768px) {
-  .hero-section {
-    padding: 32px 14px 28px !important;
-  }
-  .fairytale-couple-flank {
-    position: relative;
-    inset: auto;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-end;
-    margin: 8px auto 16px;
-    max-width: 320px;
-    pointer-events: auto;
-  }
-  .couple-char {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    right: auto;
-  }
-  .char-bride-left {
-    width: 130px;
-  }
-  .char-groom-right {
-    width: 105px;
-  }
-}
-
 /* =====================================================================
    RSVP & BLESSINGS SECTION
    ===================================================================== */
@@ -2243,32 +2261,175 @@ body.invitation-open #skyCanvas {
 }
 
 /* =====================================================================
-   FOOTER
+   THANK YOU & SHARE FOOTER (Dravida-Darshan inspired in Tangled Theme)
    ===================================================================== */
 .site-footer {
+  position: relative;
   text-align: center;
-  padding: 44px 20px 54px !important;
-  background: linear-gradient(180deg, transparent 0%, rgba(73, 51, 95, 0.08) 100%);
+  padding: 68px 20px 130px !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(244, 236, 248, 0.7) 40%, #efe4f7 100%);
+  overflow: hidden;
 }
-.foot-shloka {
-  font-family: var(--font-guj);
+
+.ty-monogram {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-champagne);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 253, 249, 0.85);
+  box-shadow: 0 6px 20px rgba(217, 173, 98, 0.22);
+}
+
+.ty-monogram-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 173, 98, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
   font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-antique);
+  letter-spacing: 0.08em;
+}
+
+.ty-heading {
+  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--twilight);
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.ty-sub {
+  font-family: var(--font-guj);
+  font-size: 1rem;
+  color: var(--ink-light);
+  max-width: 480px;
+  margin: 0 auto 14px;
+  line-height: 1.55;
+}
+
+.ty-couple-sig {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--royal-plum);
   margin-bottom: 10px;
 }
-.foot-names {
-  font-family: var(--font-serif);
-  font-size: 2.1rem;
-  font-weight: 800;
-  color: var(--twilight);
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
+
+.foot-shloka {
+  font-family: var(--font-guj);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--gold-antique);
+  margin-bottom: 4px;
 }
+
 .foot-copy {
   font-family: var(--font-guj);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--ink-light);
+}
+
+.ty-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 240px;
+  margin: 24px auto 22px;
+}
+.ty-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+}
+.ty-divider i {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--gold-champagne);
+}
+
+.ty-share-label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--royal-plum);
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.ty-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 580px;
+  margin: 0 auto 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.ty-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1.2px solid rgba(104, 71, 127, 0.35);
+  color: var(--twilight);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 24px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 10px rgba(73, 51, 95, 0.06);
+}
+.ty-share-pill:hover {
+  background: linear-gradient(135deg, var(--royal-plum), var(--twilight));
+  border-color: var(--gold-lantern);
+  color: #FFFDF9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(73, 51, 95, 0.2);
+}
+
+.ty-made-note {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-antique);
+  opacity: 0.85;
+  position: relative;
+  z-index: 2;
+}
+
+.ty-bottom-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 115px;
+  pointer-events: none;
+  z-index: 1;
+}
+.ty-bottom-hills svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* =====================================================================
@@ -2334,8 +2495,8 @@ body.invitation-open #skyCanvas {
    RESPONSIVE DESIGN (DESKTOP & MOBILE)
    ===================================================================== */
 @media (min-width: 992px) {
-  .hero-section {
-    padding: 58px 48px 120px !important;
+  .hero-sticky-viewport {
+    padding: 64px 48px 40px;
   }
   .hero-couple {
     font-size: 4.5rem;

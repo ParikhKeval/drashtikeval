@@ -312,6 +312,7 @@ export default function Home() {
   const [rsvpSubmitting, setRsvpSubmitting] = useState(false);
   const [rsvpError, setRsvpError] = useState("");
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const [lanternCount, setLanternCount] = useState(142);
   const [lanternWish, setLanternWish] = useState("");
   const [lanternReleasedFeedback, setLanternReleasedFeedback] = useState(false);
@@ -700,8 +701,8 @@ export default function Home() {
     const rawParams = window.location.search
       ? window.location.search
       : window.location.hash.startsWith("#?")
-      ? window.location.hash.substring(2)
-      : "";
+        ? window.location.hash.substring(2)
+        : "";
     const params = new URLSearchParams(rawParams);
     const hash = (window.location.hash || "").toLowerCase();
     if (params.has("open") || hash.includes("open")) {
@@ -937,8 +938,22 @@ export default function Home() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           if (heroEl) {
-            const y = Math.min(window.scrollY || 0, 700);
-            heroEl.style.setProperty("--hero-scroll", String(y));
+            const totalScrollable = Math.max(1, heroEl.offsetHeight - window.innerHeight);
+            const rawY = Math.max(0, window.scrollY || 0);
+            const progress = Math.min(1, rawY / totalScrollable);
+
+            // Phase 1a (0 -> 0.14): Hold full opacity briefly & begin gentle descent
+            const textMove = Math.min(1, Math.max(0, (progress - 0.05) / 0.45));
+            // Phase 1b (0.16 -> 0.52): Gradually decrease opacity as text slips behind the palace
+            const textFade = Math.min(1, Math.max(0, (progress - 0.16) / 0.36));
+            // Phase 2 & 3 (0.45 -> 1.0): Palace stays visible, then smoothly zooms & parallaxes
+            const palaceProgress = Math.min(1, Math.max(0, (progress - 0.45) / 0.55));
+            const cueOpacity = Math.max(0, 0.9 - progress * 5);
+
+            heroEl.style.setProperty("--text-move", textMove.toFixed(4));
+            heroEl.style.setProperty("--text-fade", textFade.toFixed(4));
+            heroEl.style.setProperty("--palace-progress", palaceProgress.toFixed(4));
+            heroEl.style.setProperty("--cue-opacity", cueOpacity.toFixed(4));
           }
           ticking = false;
         });
@@ -1007,47 +1022,50 @@ export default function Home() {
            ===================================================================== */}
       <main className="page" id="page">
 
-        {/* HERO BANNER SECTION (Pure Scenic Tangled Palace + Clean Sky Title) */}
+        {/* HERO BANNER SECTION (Sticky Scenic Tangled Palace Choreography) */}
         <section className="hero-section" id="hero">
-          <div className="hero-palace-bg" aria-hidden="true" />
-          <div className="hero-palace-veil" aria-hidden="true" />
+          <div className="hero-sticky-viewport">
+            <div className="hero-palace-bg" aria-hidden="true" />
+            <div className="hero-palace-veil" aria-hidden="true" />
+            <div className="hero-palace-fg" aria-hidden="true" />
 
-          <div className="rv hero-center-content in">
-            {/* Personalized Welcome Banner if opened via WhatsApp invite link */}
-            {invitedGuestName && (
-              <div
-                style={{
-                  display: "inline-block",
-                  background: "rgba(255, 253, 249, 0.85)",
-                  border: "1.5px solid var(--gold-champagne)",
-                  borderRadius: "25px",
-                  padding: "6px 20px",
-                  marginBottom: "14px",
-                  fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
-                  fontWeight: 700,
-                  fontSize: "0.95rem",
-                  color: "var(--royal-plum)",
-                  boxShadow: "0 4px 16px rgba(73, 51, 95, 0.12)",
-                  backdropFilter: "blur(6px)",
-                }}
-              >
-                {lang === "gu"
-                  ? `🙏 આદરણીય ${invitedGuestName}, આપનું હાર્દિક સ્વાગત છે!`
-                  : `✨ Warmest Welcome, ${invitedGuestName}! ✨`}
-              </div>
-            )}
+            <div className="hero-center-content hero-enter">
+              {/* Personalized Welcome Banner if opened via WhatsApp invite link */}
+              {invitedGuestName && (
+                <div
+                  style={{
+                    display: "inline-block",
+                    background: "rgba(255, 253, 249, 0.85)",
+                    border: "1.5px solid var(--gold-champagne)",
+                    borderRadius: "25px",
+                    padding: "6px 20px",
+                    marginBottom: "14px",
+                    fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
+                    fontWeight: 700,
+                    fontSize: "0.95rem",
+                    color: "var(--royal-plum)",
+                    boxShadow: "0 4px 16px rgba(73, 51, 95, 0.12)",
+                    backdropFilter: "blur(6px)",
+                  }}
+                >
+                  {lang === "gu"
+                    ? `🙏 આદરણીય ${invitedGuestName}, આપનું હાર્દિક સ્વાગત છે!`
+                    : `✨ Warmest Welcome, ${invitedGuestName}! ✨`}
+                </div>
+              )}
 
-            <div className="hero-couple">Drashti</div>
-            <div className="hero-weds-label">{lang === "gu" ? "શુભ વિવાહ" : "W E D S"}</div>
-            <div className="hero-couple">Keval</div>
-            <p className="hero-date-place">
-              {lang === "gu" ? "૨૬ – ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ" : "26 – 28 January 2027 • Ahmedabad"}
-            </p>
-          </div>
+              <div className="hero-couple">Drashti</div>
+              <div className="hero-weds-label">{lang === "gu" ? "શુભ વિવાહ" : "W E D S"}</div>
+              <div className="hero-couple">Keval</div>
+              <p className="hero-date-place">
+                {lang === "gu" ? "૨૬ – ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ" : "26 – 28 January 2027 • Ahmedabad"}
+              </p>
+            </div>
 
-          <div className="hero-scroll-cue" aria-hidden="true">
-            <span>{lang === "gu" ? "નીચે સ્ક્રોલ કરો" : "Scroll to Explore"}</span>
-            <span>⌄</span>
+            <div className="hero-scroll-cue" aria-hidden="true">
+              <span>{lang === "gu" ? "નીચે સ્ક્રોલ કરો" : "Scroll to Explore"}</span>
+              <span>⌄</span>
+            </div>
           </div>
         </section>
 
@@ -1758,21 +1776,128 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="site-footer">
-          <div className="foot-shloka">{t.footShloka}</div>
-          <div className="foot-names">{t.footNames}</div>
-          <p className="foot-copy">{t.footCopy}</p>
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: "0.8rem",
-              color: "var(--gold-antique)",
-              marginTop: "8px",
-            }}
-          >
-            {t.footTheme}
+        {/* THANK YOU & SHARE FOOTER (Dravida-Darshan inspired in Tangled Theme) */}
+        <footer className="site-footer rv">
+          <div className="ty-monogram" aria-hidden="true">
+            <div className="ty-monogram-inner">DK</div>
+          </div>
+
+          <h3 className="ty-heading">
+            {lang === "gu" ? "હાર્દિક આભાર" : "Thank You"}
+          </h3>
+          <p className="ty-sub">
+            {lang === "gu"
+              ? "આપના સ્નેહ અને આશીર્વાદ સાથે આ શુભ દિવસ ઉજવવા અમે આતુર છીએ."
+              : "We can't wait to celebrate this day with you."}
           </p>
+
+          <div className="ty-couple-sig">{t.footNames}</div>
+          <div className="foot-shloka">{t.footShloka}</div>
+          <p className="foot-copy">{t.footCopy}</p>
+
+          <div className="ty-divider" aria-hidden="true">
+            <span></span>
+            <i>◆</i>
+            <span></span>
+          </div>
+
+          <div className="ty-share-label">
+            {lang === "gu" ? "આ નિમંત્રણ શેર કરો • SHARE THIS INVITATION" : "SHARE THIS INVITATION"}
+          </div>
+
+          <div className="ty-share-row">
+            <button
+              type="button"
+              className="ty-share-pill"
+              onClick={() => {
+                const url = typeof window !== "undefined" ? window.location.origin : "";
+                navigator.clipboard?.writeText(url);
+                setCopiedLink(true);
+                setTimeout(() => setCopiedLink(false), 2200);
+              }}
+            >
+              <span>{copiedLink ? "✓" : "📋"}</span>
+              <span>{copiedLink ? (lang === "gu" ? "કોપી થયું!" : "Copied!") : lang === "gu" ? "લિંક કોપી કરો" : "Copy link"}</span>
+            </button>
+
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(
+                lang === "gu"
+                  ? `✨ દ્રષ્ટિ અને કેવલના શુભ લગ્નનું નિમંત્રણ (૨૬-૨૮ જાન્યુઆરી ૨૦૨૭) જોવા માટે લિંક ખોલો: ${
+                      typeof window !== "undefined" ? window.location.origin : ""
+                    }`
+                  : `✨ You're invited to the wedding of Drashti & Keval (Jan 26–28, 2027)! Open invitation: ${
+                      typeof window !== "undefined" ? window.location.origin : ""
+                    }`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ty-share-pill"
+            >
+              <span>💬</span>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href={`mailto:?subject=${encodeURIComponent(
+                "Wedding Invitation — Drashti & Keval"
+              )}&body=${encodeURIComponent(
+                `We warmly invite you to celebrate the wedding of Drashti & Keval (Jan 26–28, 2027, Ahmedabad).\n\nView invitation: ${
+                  typeof window !== "undefined" ? window.location.origin : ""
+                }`
+              )}`}
+              className="ty-share-pill"
+            >
+              <span>✉️</span>
+              <span>Email</span>
+            </a>
+
+            <button
+              type="button"
+              className="ty-share-pill"
+              onClick={async () => {
+                const url = typeof window !== "undefined" ? window.location.origin : "";
+                if (navigator.share) {
+                  try {
+                    await navigator.share({
+                      title: "Drashti & Keval — Wedding Invitation",
+                      text: "Join us in celebrating Drashti & Keval!",
+                      url,
+                    });
+                  } catch {
+                    // User cancelled share
+                  }
+                } else {
+                  navigator.clipboard?.writeText(url);
+                  setCopiedLink(true);
+                  setTimeout(() => setCopiedLink(false), 2200);
+                }
+              }}
+            >
+              <span>🔗</span>
+              <span>{lang === "gu" ? "શેર કરો" : "Share"}</span>
+            </button>
+          </div>
+
+          <p className="ty-made-note">{t.footTheme}</p>
+
+          {/* Soft Tangled Twilight Hills Bottom Silhouette */}
+          <div className="ty-bottom-hills" aria-hidden="true">
+            <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+              <path
+                d="M0,160 L0,110 Q180,35 360,95 T720,45 T1080,95 T1440,65 L1440,160 Z"
+                fill="rgba(182, 154, 205, 0.25)"
+              />
+              <path
+                d="M0,160 L0,130 Q240,65 480,115 T960,70 T1440,110 L1440,160 Z"
+                fill="rgba(217, 173, 98, 0.2)"
+              />
+              <path
+                d="M0,160 L0,145 Q320,95 680,135 T1440,120 L1440,160 Z"
+                fill="rgba(104, 71, 127, 0.16)"
+              />
+            </svg>
+          </div>
         </footer>
       </main>
 
