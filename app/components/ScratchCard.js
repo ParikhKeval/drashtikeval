@@ -184,100 +184,77 @@ export default function ScratchCard({ children, lang = "gu" }) {
     // Reset composite operation
     ctx.globalCompositeOperation = "source-over";
 
-    // 1. Luxurious Multi-stop Metallic Royal Gold & Plum Foil Gradient
+    // 1. Refined Royal Velvet Matte Foil Gradient (Deep Twilight Plum matching Tangled theme)
     const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, "#2F1944"); // Deep twilight violet
-    grad.addColorStop(0.22, "#522F70"); // Rich royal plum
-    grad.addColorStop(0.48, "#E6B758"); // Shining gold
-    grad.addColorStop(0.58, "#FFF0B3"); // Radiant gold highlight
-    grad.addColorStop(0.72, "#D49E3E"); // Warm amber gold
-    grad.addColorStop(0.88, "#5A3478"); // Deep purple
-    grad.addColorStop(1, "#261238"); // Night violet
+    grad.addColorStop(0, "#24173B");
+    grad.addColorStop(0.45, "#362254");
+    grad.addColorStop(0.75, "#2F1D4A");
+    grad.addColorStop(1, "#201334");
 
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.roundRect(0, 0, width, height, 16);
     ctx.fill();
 
-    // 2. Shimmering Gold Stardust Pattern
+    // Subtle soft radial highlight in center-right
+    const radial = ctx.createRadialGradient(width * 0.6, height * 0.45, 10, width * 0.6, height * 0.45, width * 0.65);
+    radial.addColorStop(0, "rgba(248, 201, 106, 0.08)");
+    radial.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = radial;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, width, height, 16);
+    ctx.fill();
+
+    // 2. Delicate Fine Gold Stardust Speckles
     ctx.save();
-    for (let i = 0; i < 90; i++) {
-      const px = (Math.sin(i * 997) * 0.5 + 0.5) * width;
-      const py = (Math.cos(i * 613) * 0.5 + 0.5) * height;
-      const psize = (Math.sin(i * 331) * 0.5 + 0.5) * 2.2 + 0.6;
-      ctx.fillStyle = i % 2 === 0 ? "rgba(255, 235, 170, 0.6)" : "rgba(255, 255, 255, 0.45)";
+    for (let i = 0; i < 65; i++) {
+      const px = (Math.sin(i * 997 + 13) * 0.5 + 0.5) * width;
+      const py = (Math.cos(i * 613 + 7) * 0.5 + 0.5) * height;
+      const psize = (Math.sin(i * 331) * 0.5 + 0.5) * 1.3 + 0.5;
+      ctx.fillStyle = i % 3 === 0 ? "rgba(248, 201, 106, 0.72)" : "rgba(255, 240, 200, 0.45)";
       ctx.beginPath();
       ctx.arc(px, py, psize, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
 
-    // 3. Elegant Gold Double-Line Inner Border
-    ctx.save();
-    ctx.strokeStyle = "rgba(255, 226, 146, 0.85)";
-    ctx.lineWidth = 1.6;
-    ctx.strokeRect(8, 8, width - 16, height - 16);
-
-    ctx.strokeStyle = "rgba(255, 240, 180, 0.4)";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 4]);
-    ctx.strokeRect(12, 12, width - 24, height - 24);
-    ctx.setLineDash([]);
-    ctx.restore();
-
-    // 4. Tangled Golden Sun Crest Emblem
+    // 3. Minimalist Centered Typography (matching reference card)
     const centerX = width / 2;
-    const centerY = height * 0.28;
-    const sunRadius = Math.min(width, height) * 0.12;
+    const centerY = height / 2;
 
-    ctx.save();
-    // Sun Center Disc with Radiant Glow
-    ctx.fillStyle = "#FFF2B2";
-    ctx.shadowColor = "rgba(248, 201, 106, 0.95)";
-    ctx.shadowBlur = 18;
-    ctx.beginPath();
-    ctx.arc(centerX, centerY, sunRadius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Radiating Curved Sun Rays
-    ctx.strokeStyle = "#F8C96A";
-    ctx.lineWidth = 2.4;
-    for (let r = 0; r < 14; r++) {
-      const angle = (r * Math.PI * 2) / 14;
-      const startX = centerX + Math.cos(angle) * (sunRadius + 3);
-      const startY = centerY + Math.sin(angle) * (sunRadius + 3);
-      const endX = centerX + Math.cos(angle) * (sunRadius + 14);
-      const endY = centerY + Math.sin(angle) * (sunRadius + 14);
-      ctx.beginPath();
-      ctx.moveTo(startX, startY);
-      ctx.lineTo(endX, endY);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // 5. Clean, Royal Foil Inscriptions
     ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Top Inscription
-    ctx.font = `600 ${Math.max(11, width * 0.026)}px 'Cinzel Decorative', 'Georgia', serif`;
-    ctx.fillStyle = "#FFE8A3";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
+    // Main title: ✦ SCRATCH TO REVEAL ✦
+    const mainFontSize = Math.max(13, Math.min(18, width * 0.036));
+    ctx.font = `600 ${mainFontSize}px ${
+      lang === "gu" ? "'Noto Sans Gujarati', sans-serif" : "'Cinzel', 'Georgia', serif"
+    }`;
+    ctx.fillStyle = "#F0CE82";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
     ctx.shadowBlur = 4;
-    const topText = lang === "gu" ? "✦ || શ્રી ગણેશાય નમઃ || ✦" : "✦ AUSPICIOUS WEDDING DATE ✦";
-    ctx.fillText(topText, centerX, height * 0.11);
+    if (ctx.letterSpacing !== undefined) {
+      ctx.letterSpacing = lang === "gu" ? "0.04em" : "0.14em";
+    }
 
-    // Bottom Inscription under guide pill
-    ctx.font = `600 ${Math.max(12, width * 0.028)}px 'Noto Sans Gujarati', 'Gujarati Sangam MN', 'Shruti', 'Outfit', sans-serif`;
-    ctx.fillStyle = "#FFE8A3";
-    ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
-    ctx.shadowBlur = 5;
-    const bottomText =
-      lang === "gu"
-        ? "✨ માંગલિક વિવાહ તારીખ & કાઉન્ટડાઉન જોવા ઘસો ✨"
-        : "✨ Scratch to Unveil Auspicious Wedding Dates ✨";
-    ctx.fillText(bottomText, centerX, height * 0.86);
+    const mainText =
+      lang === "gu" ? "✦  શુભ તારીખ જોવા સ્ક્રેચ કરો  ✦" : "✦  SCRATCH TO REVEAL  ✦";
+    ctx.fillText(mainText, centerX, centerY - 12);
+
+    // Subtitle: our special day
+    const subFontSize = Math.max(13, Math.min(16, width * 0.032));
+    ctx.font = `italic 500 ${subFontSize}px ${
+      lang === "gu" ? "'Noto Serif Gujarati', serif" : "'Cormorant Garamond', 'Georgia', serif"
+    }`;
+    ctx.fillStyle = "rgba(245, 228, 198, 0.88)";
+    ctx.shadowBlur = 2;
+    if (ctx.letterSpacing !== undefined) {
+      ctx.letterSpacing = "0.03em";
+    }
+
+    const subText = lang === "gu" ? "અમારો શુભ દિવસ" : "our special day";
+    ctx.fillText(subText, centerX, centerY + 14);
 
     ctx.restore();
   }, [lang]);
@@ -507,40 +484,11 @@ export default function ScratchCard({ children, lang = "gu" }) {
 
         {/* Confetti & Sparkles Canvas Overlay */}
         <canvas ref={particlesCanvasRef} className="scratch-particles-canvas" />
-
-        {/* Floating Animated Guide Hand (Disappears once user touches/scratches) */}
-        {!hasScratched && !isRevealed && (
-          <div className="scratch-guide-hint" aria-hidden="true" onClick={handleMouseDown}>
-            <div className="guide-coin-pill">
-              <span className="guide-hand-icon">👆</span>
-              <span className="guide-text">
-                {lang === "gu" ? "સ્પર્શ કરીને અહીં સ્ક્રેચ કરો" : "Touch & Scratch Here"}
-              </span>
-              <span className="guide-sparkle">✨</span>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Bottom Interactive Controls */}
-      <div className="scratch-bottom-actions">
-        {!isRevealed ? (
-          <div className="sc-unrevealed-bar">
-            {scratchPercent > 0 && (
-              <span className="sc-percent-pill">
-                {lang === "gu" ? `${scratchPercent}% સ્ક્રેચ થયું` : `${scratchPercent}% Scratched`}
-              </span>
-            )}
-            <button
-              type="button"
-              className="btn-sc-reveal-all"
-              onClick={revealCard}
-              title={lang === "gu" ? "સીધું ખોલો" : "Reveal all directly"}
-            >
-              <span>{lang === "gu" ? "✨ આપોઆપ ખોલો (Reveal All) ✨" : "✨ Reveal All Directly ✨"}</span>
-            </button>
-          </div>
-        ) : (
+      {/* Subtle Bottom Action */}
+      {isRevealed && (
+        <div className="scratch-bottom-actions">
           <div className="sc-revealed-bar">
             <button
               type="button"
@@ -548,11 +496,11 @@ export default function ScratchCard({ children, lang = "gu" }) {
               onClick={handleReset}
               title={lang === "gu" ? "ફરીથી સ્ક્રેચ કરો" : "Scratch again"}
             >
-              <span>↻ {lang === "gu" ? "ફરીથી સ્ક્રેચ કરો (Scratch Again)" : "Scratch Again"}</span>
+              <span>↻ {lang === "gu" ? "ફરીથી સ્ક્રેચ કરો" : "Scratch Again"}</span>
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
