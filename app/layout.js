@@ -1,7 +1,11 @@
 import "./globals.css";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://drashtikeval.vercel.app");
+
 export const metadata = {
-  metadataBase: new URL("https://drashtikeval.wedding"),
+  metadataBase: new URL(siteUrl),
   title: "Drashti & Keval — A Tale Written in Golden Light | માંગલિક પ્રસંગો",
   description: "|| શ્રી ગણેશાય નમઃ || || શ્રીનાથજી બાવા પ્રસન્નોસ્તુ || Drashti & Keval - A Tale Written in Golden Light. ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
   icons: {
@@ -13,9 +17,21 @@ export const metadata = {
     apple: "/favicon.png",
   },
   openGraph: {
+    type: "website",
     title: "Drashti & Keval — A Tale Written in Golden Light",
     description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
-    images: ["/assets/tangled_hero.jpg"],
+    images: [
+      {
+        url: "/assets/dkimage.jpeg",
+        alt: "Drashti & Keval — Wedding Invitation",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Drashti & Keval — A Tale Written in Golden Light",
+    description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
+    images: ["/assets/dkimage.jpeg"],
   },
 };
 
