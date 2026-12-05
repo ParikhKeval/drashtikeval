@@ -2,7 +2,11 @@ import "./globals.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://drashtikeval.vercel.app");
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://drashtikeval.vercel.app");
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,11 +22,17 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
+    url: siteUrl,
+    siteName: "Drashti & Keval Wedding Invitation",
     title: "Drashti & Keval — A Tale Written in Golden Light",
     description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
     images: [
       {
         url: "/assets/dkimage.jpeg",
+        secureUrl: `${siteUrl}/assets/dkimage.jpeg`,
+        width: 1200,
+        height: 1600,
+        type: "image/jpeg",
         alt: "Drashti & Keval — Wedding Invitation",
       },
     ],
