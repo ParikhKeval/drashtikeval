@@ -179,7 +179,7 @@ export default function ScratchCard({ children, lang = "gu" }) {
     canvas.style.height = `${height}px`;
 
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Reset composite operation
     ctx.globalCompositeOperation = "source-over";
@@ -327,22 +327,21 @@ export default function ScratchCard({ children, lang = "gu" }) {
     }
   }, [revealCard]);
 
-  // Scratch action handler
+  // Scratch action handler (uses CSS pixel coordinates directly since ctx is already scaled by dpr)
   const scratchAt = useCallback(
     (clientX, clientY) => {
       const canvas = canvasRef.current;
       if (!canvas || isRevealedRef.current) return;
 
       const rect = canvas.getBoundingClientRect();
-      const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
-      const x = (clientX - rect.left) * dpr;
-      const y = (clientY - rect.top) * dpr;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
 
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      ctx.lineWidth = Math.max(34, rect.width * 0.1) * dpr;
+      ctx.lineWidth = Math.max(40, rect.width * 0.11);
 
       if (!lastPointRef.current) {
         ctx.beginPath();
@@ -358,61 +357,17 @@ export default function ScratchCard({ children, lang = "gu" }) {
       lastPointRef.current = { x, y };
 
       moveCountRef.current++;
-      if (moveCountRef.current % 10 === 0) {
+      if (moveCountRef.current % 8 === 0) {
         checkScratchPercentage();
       }
     },
     [checkScratchPercentage]
   );
 
-  // Setup native non-passive touch listeners directly on canvas so touch scratch prevents page scroll smoothly
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const onTouchStart = (e) => {
-      if (isRevealedRef.current || e.touches.length === 0) return;
-      isScratchingRef.current = true;
-      setIsScratching(true);
-      setHasScratched(true);
-      lastPointRef.current = null;
-      const touch = e.touches[0];
-      scratchAt(touch.clientX, touch.clientY);
-    };
-
-    const onTouchMove = (e) => {
-      if (!isScratchingRef.current || isRevealedRef.current || e.touches.length === 0) return;
-      // Prevent browser viewport scrolling while scratching
-      if (e.cancelable) {
-        e.preventDefault();
-      }
-      const touch = e.touches[0];
-      scratchAt(touch.clientX, touch.clientY);
-    };
-
-    const onTouchEnd = () => {
-      isScratchingRef.current = false;
-      setIsScratching(false);
-      lastPointRef.current = null;
-      checkScratchPercentage();
-    };
-
-    canvas.addEventListener("touchstart", onTouchStart, { passive: false });
-    canvas.addEventListener("touchmove", onTouchMove, { passive: false });
-    canvas.addEventListener("touchend", onTouchEnd, { passive: false });
-    canvas.addEventListener("touchcancel", onTouchEnd, { passive: false });
-
-    return () => {
-      canvas.removeEventListener("touchstart", onTouchStart);
-      canvas.removeEventListener("touchmove", onTouchMove);
-      canvas.removeEventListener("touchend", onTouchEnd);
-      canvas.removeEventListener("touchcancel", onTouchEnd);
-    };
-  }, [scratchAt, checkScratchPercentage]);
-
-  // Mouse Scratch Events
-  const handleMouseDown = (e) => {
-    if (isRevealed) return;
+  // Unified Pointer Events for ultra-smooth Mouse & Touch scratching without coordinate drift
+  const handlePointerDown = (e) => {
+    if (isRevealedRef.current) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     isScratchingRef.current = true;
     setIsScratching(true);
     setHasScratched(true);
@@ -420,12 +375,14 @@ export default function ScratchCard({ children, lang = "gu" }) {
     scratchAt(e.clientX, e.clientY);
   };
 
-  const handleMouseMove = (e) => {
-    if (!isScratchingRef.current || isRevealed) return;
+  const handlePointerMove = (e) => {
+    if (!isScratchingRef.current || isRevealedRef.current) return;
     scratchAt(e.clientX, e.clientY);
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = (e) => {
+    if (!isScratchingRef.current) return;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
     isScratchingRef.current = false;
     setIsScratching(false);
     lastPointRef.current = null;
@@ -475,10 +432,10 @@ export default function ScratchCard({ children, lang = "gu" }) {
         <canvas
           ref={canvasRef}
           className={`scratch-canvas ${isScratching ? "is-scratching" : ""}`}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           aria-label="Scratch card overlay. Touch and drag to scratch and reveal wedding date."
         />
 

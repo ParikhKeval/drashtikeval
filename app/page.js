@@ -80,8 +80,25 @@ const content = {
         { name: "ભોજન સમારંભ", time: "સાંજે ૭.૦૦ કલાકે", highlight: true },
       ],
       quote: "વિઘ્નહર્તા શ્રી ગણેશજીના સ્થાપન સાથે મંગલ કાર્યોનો પવિત્ર પ્રારંભ.",
-      backTitle: "શ્રી ગણેશ સ્થાપના & પીઠી રસમ",
+      backTitle: "માંગલિક પ્રસંગો & પીઠી રસમ",
       backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
+    },
+
+    carnival: {
+      badge: "DAY 2 • રોયલ કાર્નિવલ",
+      title: "બીજો દિવસ — રોયલ કાર્નિવલ",
+      date: "૨૭ જાન્યુઆરી ૨૦૨૭, બુધવાર",
+      venueLabel: "શુભ સ્થળ",
+      venueName: "અમારા નિવાસસ્થાને સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
+      mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
+      timeline: [
+        { name: "કાર્નિવલ ગેમ્સ & મેળાની મોજ", time: "બપોરે ૧૨.૦૦ વાગ્યા થી", highlight: true },
+        { name: "ફોટો બૂથ & લાઈવ મ્યુઝિક", time: "બપોરે ૧.૦૦ વાગ્યા થી", highlight: false },
+        { name: "ચાટ, સ્નેક્સ & રિફ્રેશમેન્ટ", time: "બપોરે ૧.૩૦ વાગ્યા થી", highlight: true },
+      ],
+      quote: "પરિવાર અને મિત્રો સાથે આનંદ, રમતો અને યાદગાર ક્ષણોનો ઉત્સવ!",
+      backTitle: "ધ રોયલ વેડિંગ કાર્નિવલ",
+      backDesc: "An afternoon of playful games, music, vibrant stalls, and joyful family memories.",
     },
 
     day3: {
@@ -223,9 +240,26 @@ const content = {
         { name: "Ganesh Matli", time: "4:45 PM", highlight: false },
         { name: "Dinner Reception", time: "7:00 PM", highlight: true },
       ],
-      quote: "Commencing the sacred wedding rituals with the divine blessings of Lord Ganesha.",
-      backTitle: "Shree Ganesh Sthapana & Pithi Ceremony",
+      quote: "Commencing the sacred wedding rituals with auspicious prayers and golden turmeric blessings.",
+      backTitle: "Mangalik Prasango & Pithi Ceremony",
       backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
+    },
+
+    carnival: {
+      badge: "DAY 2 • ROYAL CARNIVAL",
+      title: "Day 2 — The Royal Carnival",
+      date: "Wednesday, 27 January 2027",
+      venueLabel: "Celebration Venue",
+      venueName: "At Our Residence: Sarovar Landmark, Gordhanwadi Cross Road, Kankaria",
+      mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
+      timeline: [
+        { name: "Carnival Games & Fun Stalls", time: "From 12:00 PM", highlight: true },
+        { name: "Photo Booth & Live Music", time: "From 1:00 PM", highlight: false },
+        { name: "Chaat, Snacks & Refreshments", time: "From 1:30 PM", highlight: true },
+      ],
+      quote: "An afternoon of laughter, playful games, and joyful memories with family & friends!",
+      backTitle: "The Royal Wedding Carnival",
+      backDesc: "An afternoon of playful games, music, vibrant stalls, and joyful family memories.",
     },
 
     day3: {
@@ -296,7 +330,8 @@ const content = {
 
 export default function Home() {
   const [lang, setLang] = useState("gu");
-  const [isOpened, setIsOpened] = useState(true);
+  const [isOpened, setIsOpened] = useState(false);
+  const [showEnvelopeModal, setShowEnvelopeModal] = useState(true);
   const [isZooming, setIsZooming] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasScrolledToEvents, setHasScrolledToEvents] = useState(false);
@@ -319,6 +354,7 @@ export default function Home() {
   const [flippedCards, setFlippedCards] = useState({
     day1: false,
     day2: false,
+    carnival: false,
     day3: false,
   });
 
@@ -499,13 +535,16 @@ export default function Home() {
     requestAnimationFrame(frame);
   };
 
-  // Direct Opening Controller
+  // Direct Opening Controller (smooth fade-out before unmount)
   const openFullInvitationDirect = () => {
     if (isOpened) return;
     setIsOpened(true);
     document.body.classList.add("invitation-open");
     celebrateOpen();
     playMusic();
+    setTimeout(() => {
+      setShowEnvelopeModal(false);
+    }, 920);
   };
 
   // Trigger Envelope Opening (Clicking anywhere on envelope or seal)
@@ -517,7 +556,7 @@ export default function Home() {
 
     setTimeout(() => {
       openFullInvitationDirect();
-    }, 1050);
+    }, 850);
   };
 
   // Spawn lantern helper
@@ -673,8 +712,6 @@ export default function Home() {
     };
     window.addEventListener("resize", handleResize);
 
-    document.body.classList.add("invitation-open");
-
     // Scroll Observer for Cards 3D Peek Animation
     let eventsObserver = null;
     const eventsEl = eventsSectionRef.current || document.getElementById("events");
@@ -707,6 +744,7 @@ export default function Home() {
     const hash = (window.location.hash || "").toLowerCase();
     if (params.has("open") || hash.includes("open")) {
       setIsOpened(true);
+      setShowEnvelopeModal(false);
       document.body.classList.add("invitation-open");
     }
 
@@ -1018,60 +1056,167 @@ export default function Home() {
       </aside>
 
       {/* =====================================================================
-           FULL INVITATION PAGE SCROLL (Direct Scenic Palace Opening)
+           1. RESPONSIVE ROYAL ENVELOPE ENTRANCE (Smooth Fade-out on Open)
+           ===================================================================== */}
+      {showEnvelopeModal && (
+        <div
+          className={`entrance-modal ${isOpened ? "opened" : ""}`}
+          id="entranceModal"
+          role="dialog"
+          aria-label="Royal Wedding Envelope Entrance"
+        >
+          {/* SKIP INTRO BUTTON */}
+          <button
+            type="button"
+            className="btn-skip-intro"
+            onClick={(e) => {
+              e.stopPropagation();
+              openFullInvitationDirect();
+            }}
+            aria-label="Skip directly to invitation"
+          >
+            {t.skipIntro}
+          </button>
+
+          {/* VERTICAL POCKET-FOLD ENVELOPE */}
+          <div
+            className={`envelope-scene-wrap ${isZooming ? "opening" : ""}`}
+            id="towerSceneWrap"
+            role="button"
+            tabIndex={0}
+            onClick={() => triggerTowerZoom()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") triggerTowerZoom();
+            }}
+            aria-label="Tap the seal to open wedding invitation"
+          >
+            {invitedGuestName && (
+              <div
+                style={{
+                  display: "inline-block",
+                  background: "rgba(255, 253, 249, 0.9)",
+                  border: "1px solid rgba(184, 135, 58, 0.5)",
+                  borderRadius: "25px",
+                  padding: "5px 16px",
+                  marginBottom: "10px",
+                  fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
+                  fontWeight: 600,
+                  fontSize: "0.88rem",
+                  color: "#49335F",
+                }}
+              >
+                {lang === "gu"
+                  ? `🙏 આદરણીય ${invitedGuestName}, આપનું હાર્દિક સ્વાગત છે!`
+                  : `✨ Warmest Welcome, ${invitedGuestName}! ✨`}
+              </div>
+            )}
+
+            <div className="env-tap-top">
+              {lang === "gu" ? "નિમંત્રણ ખોલવા સીલ પર ટચ કરો" : "tap the seal to open"}
+            </div>
+
+            <div className="royal-envelope">
+              {/* Inner Cream Card + Tangled Royal Plum Arch */}
+              <div className="env-letter-card">
+                <div className="env-arch-inner">
+                  <div className="env-arch-kicker">
+                    {lang === "gu" ? (
+                      <>
+                        શુભ લગ્ન
+                        <br />
+                        નિમંત્રણ
+                      </>
+                    ) : (
+                      <>
+                        YOU ARE INVITED TO THE
+                        <br />
+                        WEDDING OF
+                      </>
+                    )}
+                  </div>
+                  <div className="env-arch-names">
+                    Drashti &amp;
+                    <br />
+                    Keval
+                  </div>
+                </div>
+              </div>
+
+              {/* V-Folded Royal Plum Pocket */}
+              <div className="env-front-pocket" />
+
+              {/* Crisp Diagonal Gold Fold Seam Lines */}
+              <div className="env-fold-lines" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <line x1="0" y1="28" x2="100" y2="100" stroke="rgba(248, 201, 106, 0.25)" strokeWidth="0.4" />
+                  <line x1="100" y1="28" x2="0" y2="100" stroke="rgba(248, 201, 106, 0.25)" strokeWidth="0.4" />
+                </svg>
+              </div>
+
+              {/* Lower Pocket Text */}
+              <div className="env-pocket-footer">
+                <div className="env-pocket-sub">
+                  {lang === "gu" ? "અમારો સંગાથ • સદા માટે" : "OUR FOREVER BEGINS"}
+                </div>
+                <div className="env-pocket-script">together</div>
+              </div>
+
+              {/* Sculpted Rose-Gold Wax Seal with D | K Monogram */}
+              <div className="env-wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <defs>
+                    <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stopColor="#F4B6C2" />
+                      <stop offset="55%" stopColor="#D67C8E" />
+                      <stop offset="100%" stopColor="#A64B5E" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M50,4 C60,4 66,9 75,11 C84,13 88,21 93,29 C98,37 95,46 96,55 C97,64 91,72 86,80 C81,88 71,91 62,94 C53,97 44,94 35,93 C26,92 18,86 12,78 C6,70 7,60 5,50 C3,40 8,30 14,22 C20,14 29,11 38,7 C43,5 47,4 50,4 Z"
+                    fill="url(#waxGrad)"
+                    stroke="#FDE2E7"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,244,246,0.45)" strokeWidth="1.4" />
+                </svg>
+                <span className="env-wax-monogram">D | K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+           FULL INVITATION PAGE SCROLL
            ===================================================================== */}
       <main className="page" id="page">
 
-        {/* HERO BANNER SECTION (Sticky Scenic Tangled Palace Choreography) */}
-        <section className="hero-section" id="hero">
-          <div className="hero-sticky-viewport">
-            <div className="hero-palace-bg" aria-hidden="true" />
-            <div className="hero-palace-veil" aria-hidden="true" />
-            <div className="hero-palace-fg" aria-hidden="true" />
-
-            <div className="hero-center-content hero-enter">
-              {/* Personalized Welcome Banner if opened via WhatsApp invite link */}
-              {invitedGuestName && (
-                <div
-                  style={{
-                    display: "inline-block",
-                    background: "rgba(255, 253, 249, 0.85)",
-                    border: "1.5px solid var(--gold-champagne)",
-                    borderRadius: "25px",
-                    padding: "6px 20px",
-                    marginBottom: "14px",
-                    fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
-                    fontWeight: 700,
-                    fontSize: "0.95rem",
-                    color: "var(--royal-plum)",
-                    boxShadow: "0 4px 16px rgba(73, 51, 95, 0.12)",
-                    backdropFilter: "blur(6px)",
-                  }}
-                >
-                  {lang === "gu"
-                    ? `🙏 આદરણીય ${invitedGuestName}, આપનું હાર્દિક સ્વાગત છે!`
-                    : `✨ Warmest Welcome, ${invitedGuestName}! ✨`}
-                </div>
-              )}
-
-              <div className="hero-couple">Drashti</div>
-              <div className="hero-weds-label">{lang === "gu" ? "શુભ વિવાહ" : "W E D S"}</div>
-              <div className="hero-couple">Keval</div>
-              <p className="hero-date-place">
-                {lang === "gu" ? "૨૬ – ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ" : "26 – 28 January 2027 • Ahmedabad"}
-              </p>
-            </div>
-
-            <div className="hero-scroll-cue" aria-hidden="true">
-              <span>{lang === "gu" ? "નીચે સ્ક્રોલ કરો" : "Scroll to Explore"}</span>
-              <span>⌄</span>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2: ROYAL INVITATION, BLESSINGS & SCRATCH TO REVEAL */}
+        {/* SECTION 1: ROYAL INVITATION, BLESSINGS & SCRATCH TO REVEAL */}
         <section className="invite-details-section" id="invitation">
-          <div className="invite-royal-frame rv">
+          <div className="invite-royal-frame rv in">
+            {/* Personalized Welcome Banner if opened via WhatsApp invite link */}
+            {invitedGuestName && (
+              <div
+                style={{
+                  display: "inline-block",
+                  background: "linear-gradient(135deg, rgba(248, 201, 106, 0.22), rgba(73, 51, 95, 0.1))",
+                  border: "1.5px solid var(--gold-champagne)",
+                  borderRadius: "25px",
+                  padding: "6px 20px",
+                  marginBottom: "14px",
+                  fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
+                  fontWeight: 700,
+                  fontSize: "0.95rem",
+                  color: "var(--royal-plum)",
+                  boxShadow: "0 4px 14px rgba(73, 51, 95, 0.1)",
+                }}
+              >
+                {lang === "gu"
+                  ? `🙏 આદરણીય ${invitedGuestName}, આપનું હાર્દિક સ્વાગત છે!`
+                  : `✨ Warmest Welcome, ${invitedGuestName}! ✨`}
+              </div>
+            )}
+
             <div className="inv-top-shloka">{t.shloka}</div>
             <div className="sun-ornament">
               <i></i>
@@ -1090,7 +1235,7 @@ export default function Home() {
             <div className="inv-theme-script">{t.themeSubhead}</div>
             <h2 className="inv-festivities-title">{t.heroTitle}</h2>
 
-            <div className="inv-couple-block rv d1">
+            <div className="inv-couple-block rv d1 in">
               <div className="inv-person-name">{t.brideName}</div>
               <div className="inv-person-parents">
                 {t.brideRel} {t.brideParents}
@@ -1104,94 +1249,42 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="inv-blessing-box rv d2">
+            <div className="inv-blessing-box rv d2 in">
               <div className="inv-vishnu-shloka">{t.vishnuShloka}</div>
               <p className="inv-prose">{t.equationDesc}</p>
             </div>
 
-            {/* Countdown & Wedding Date with Interactive Touch Scratch-to-Reveal */}
-            <div className="rv d3 hero-scratch-wrap">
+            {/* Scratch-to-Reveal Wedding Date inside Opening Card */}
+            <div className="rv d3 in hero-scratch-wrap" style={{ marginTop: "22px" }}>
               <ScratchCard lang={lang}>
-                <div className="cd-wrap">
-                  <div className="cd-label">{t.countdownLabel}</div>
-                  <div className="cd-grid" id="cdGrid" role="timer" aria-label="Countdown to wedding">
-                    <div className="cd-cell">
-                      <b>{countdown.days}</b>
-                      <span>{t.daysLabel}</span>
-                    </div>
-                    <div className="cd-cell">
-                      <b>{countdown.hours}</b>
-                      <span>{t.hoursLabel}</span>
-                    </div>
-                    <div className="cd-cell">
-                      <b>{countdown.mins}</b>
-                      <span>{t.minsLabel}</span>
-                    </div>
-                    <div className="cd-cell">
-                      <b>{countdown.secs}</b>
-                      <span>{t.secsLabel}</span>
-                    </div>
+                <div className="cd-wrap date-reveal-card">
+                  <div className="cd-label">
+                    {lang === "gu"
+                      ? "✨ શુભ વિવાહ મહોત્સવ ✨"
+                      : "✨ AUSPICIOUS WEDDING DATE ✨"}
                   </div>
-                  <p
-                    style={{
-                      fontFamily: lang === "gu" ? "var(--font-guj)" : "var(--font-sans)",
-                      fontSize: "0.95rem",
-                      color: "var(--royal-plum)",
-                      marginTop: "12px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {t.countdownSub}
-                  </p>
+                  <div className="date-reveal-main">
+                    {lang === "gu" ? "૨૮ જાન્યુઆરી ૨૦૨૭" : "28 January 2027"}
+                  </div>
+                  <div className="date-reveal-day">
+                    {lang === "gu"
+                      ? "ગુરુવાર • પોષ સુદ ૭, સંવત ૨૦૮૩"
+                      : "Thursday • Shubh Lagna Ceremony"}
+                  </div>
+                  <div className="date-reveal-meta">
+                    {lang === "gu"
+                      ? "૨૬ – ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત"
+                      : "Three Days of Celebrations: Jan 26 – 28, 2027 • Ahmedabad"}
+                  </div>
                 </div>
               </ScratchCard>
             </div>
           </div>
         </section>
 
-        {/* COUPLE & FAMILIES SECTION */}
-        <section className="fam-section" id="families">
-          <div className="rv">
-            <div className="fam-kicker">{t.famKicker}</div>
-            <h3 className="fam-title">{t.famTitle}</h3>
-          </div>
-
-          <div className="fam-grid rv d1">
-            {/* Bride Card */}
-            <div className="profile-card">
-              <div className="prof-icon-crest">🪷</div>
-              <div className="prof-name">{t.brideName}</div>
-              <div className="prof-badge">{t.brideBadge}</div>
-              <div className="prof-rel">{t.brideRel}</div>
-              <div className="prof-parents">
-                {t.brideParents}
-                <br />
-                <small style={{ fontWeight: 500, color: "var(--ink-light)" }}>
-                  {t.brideParentsSub}
-                </small>
-              </div>
-              <div className="prof-quote">{t.brideQuote}</div>
-            </div>
-
-            {/* Groom Card */}
-            <div className="profile-card">
-              <div className="prof-icon-crest">⚜️</div>
-              <div className="prof-name">{t.groomName}</div>
-              <div className="prof-badge">{t.groomBadge}</div>
-              <div className="prof-rel">{t.groomRel}</div>
-              <div className="prof-parents">
-                {t.groomParents}
-                <br />
-                <small style={{ fontWeight: 500, color: "var(--ink-light)" }}>
-                  {t.groomParentsSub}
-                </small>
-              </div>
-              <div className="prof-quote">{t.groomQuote}</div>
-            </div>
-          </div>
-
-          {/* Sacred Traditional Promise Banner */}
-          <div className="couple-equation-card rv d2">
+        {/* SACRED TRADITIONAL PROMISE BANNER (Two Souls, One Sacred Bond) */}
+        <section className="sacred-bond-section" style={{ paddingTop: "14px", paddingBottom: "14px" }}>
+          <div className="couple-equation-card rv d1">
             <div className="eq-symbol">🪷</div>
             <div className="eq-text-wrap">
               <div className="eq-title">{t.equationTitle}</div>
@@ -1245,7 +1338,7 @@ export default function Home() {
                 {/* FRONT FACE: Fairytale Artwork Cover (Initially visible) */}
                 <div
                   className="event-face artwork-face"
-                  style={{ backgroundImage: "url('/assets/tangled_sangeet.jpg')" }}
+                  style={{ backgroundImage: "url('/assets/card_day1_sangeet.jpg')" }}
                 >
                   <div className="artwork-top-bar">
                     <span className="ev-day-pill day1-badge">
@@ -1341,7 +1434,7 @@ export default function Home() {
                 {/* FRONT FACE: Fairytale Artwork Cover (Initially visible) */}
                 <div
                   className="event-face artwork-face"
-                  style={{ backgroundImage: "url('/assets/tangled_ganesh.jpg')" }}
+                  style={{ backgroundImage: "url('/assets/card_day2_haldi.jpg')" }}
                 >
                   <div className="artwork-top-bar">
                     <span className="ev-day-pill day2-badge">
@@ -1418,6 +1511,99 @@ export default function Home() {
               </div>
             </article>
 
+            {/* DAY 2 (PART 2): THE ROYAL CARNIVAL */}
+            <article
+              className={`flip-card carnival-card rv d1 ${flippedCards.carnival ? "flipped" : ""}`}
+              tabIndex={0}
+              role="button"
+              onClick={() => toggleFlip("carnival")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  toggleFlip("carnival");
+                }
+              }}
+              aria-label={`${t.carnival.title}. Tap to turn over.`}
+            >
+              <div className="flip-card-inner">
+                {/* FRONT FACE: Fairytale Artwork Cover */}
+                <div
+                  className="event-face artwork-face"
+                  style={{ backgroundImage: "url('/assets/card_day2_carnival.jpg')" }}
+                >
+                  <div className="artwork-top-bar">
+                    <span className="ev-day-pill carnival-badge">
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.carnival.badge}
+                    </span>
+                    <span className="artwork-date-pill">{t.carnival.date}</span>
+                  </div>
+
+                  <div className="artwork-center-caption">
+                    <div className="artwork-crest-icon">🎡</div>
+                    <h4 className="artwork-title">{t.carnival.backTitle}</h4>
+                    <p className="artwork-desc">{t.carnival.backDesc}</p>
+                  </div>
+
+                  <div className="artwork-bottom-bar">
+                    <div className="artwork-tap-pill">
+                      <span className="tap-finger-wave">👆</span>
+                      <span>{t.tapToOpenDetails}</span>
+                      <span className="tap-turn-arrow">↻</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* BACK FACE: Carnival Details */}
+                <div className="event-face details-face">
+                  <div className="ev-header-wrap">
+                    <span className="ev-day-pill carnival-badge">
+                      <img src="/assets/tangled_lantern.png" className="pill-lantern-icon" alt="" />
+                      {t.carnival.badge}
+                    </span>
+                    <h4 className="ev-title">{t.carnival.title}</h4>
+                    <div className="ev-date-line">{t.carnival.date}</div>
+                  </div>
+
+                  <div className="ev-venue-box">
+                    <div className="ev-venue-label">{t.carnival.venueLabel}</div>
+                    <div className="ev-venue-name">{t.carnival.venueName}</div>
+                  </div>
+
+                  <div className="ev-timeline">
+                    {t.carnival.timeline.map((item, idx) => (
+                      <div className="ev-timeline-item" key={idx}>
+                        <span className={`ev-item-name ${item.highlight ? "highlight" : ""}`}>{item.name}</span>
+                        <span className="ev-item-time">{item.time}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="ev-note-quote">{t.carnival.quote}</div>
+
+                  <div className="ev-card-bottom-actions">
+                    <a
+                      href={t.carnival.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-card-map-bottom"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <svg viewBox="0 0 24 24" className="loc-pin-svg" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                        <circle cx="12" cy="9" r="2.5" />
+                      </svg>
+                      <span>{t.viewMapBtn}</span>
+                      <span className="ev-venue-arrow">↗</span>
+                    </a>
+                    <div className="ev-flip-prompt">
+                      <span>↻ {t.tapReturn}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
             {/* DAY 3: SHUBH LAGNA PRASANG */}
             <article
               className={`flip-card day3-card rv d3 in ${flippedCards.day3 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-3" : ""}`}
@@ -1436,7 +1622,7 @@ export default function Home() {
                 {/* FRONT FACE: Fairytale Artwork Cover (Initially visible) */}
                 <div
                   className="event-face artwork-face"
-                  style={{ backgroundImage: "url('/assets/tangled_wedding.jpg')" }}
+                  style={{ backgroundImage: "url('/assets/card_day3_wedding.jpg')" }}
                 >
                   <div className="artwork-top-bar">
                     <span className="ev-day-pill day3-badge">
@@ -1624,6 +1810,50 @@ export default function Home() {
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             ></iframe>
+          </div>
+        </section>
+
+        {/* =====================================================================
+             DEDICATED FULL-WIDTH LIVE COUNTDOWN SECTION (Bas-Relief Editorial Style)
+             ===================================================================== */}
+        <section className="countdown-section" id="countdown">
+          <div className="cd-section-inner rv">
+            <div className="cd-save-kicker">
+              {lang === "gu" ? "શુભ ઘડીની પ્રતીક્ષા • SAVE THE DATE" : "SAVE THE DATE"}
+            </div>
+            <h3 className="cd-section-heading">
+              {lang === "gu" ? "માંગલિક કાઉન્ટડાઉન" : "Counting down"}
+            </h3>
+
+            <div className="ty-divider" aria-hidden="true">
+              <span></span>
+              <i>◆</i>
+              <span></span>
+            </div>
+
+            <div className="cd-editorial-row rv d1" id="cdGrid" role="timer" aria-label="Countdown to wedding">
+              <div className="cd-tile-col">
+                <div className="cd-tile">{countdown.days}</div>
+                <span className="cd-tile-label">{t.daysLabel}</span>
+              </div>
+              <span className="cd-colon" aria-hidden="true">:</span>
+              <div className="cd-tile-col">
+                <div className="cd-tile">{countdown.hours}</div>
+                <span className="cd-tile-label">{t.hoursLabel}</span>
+              </div>
+              <span className="cd-colon" aria-hidden="true">:</span>
+              <div className="cd-tile-col">
+                <div className="cd-tile">{countdown.mins}</div>
+                <span className="cd-tile-label">{t.minsLabel}</span>
+              </div>
+              <span className="cd-colon" aria-hidden="true">:</span>
+              <div className="cd-tile-col">
+                <div className="cd-tile">{countdown.secs}</div>
+                <span className="cd-tile-label">{t.secsLabel}</span>
+              </div>
+            </div>
+
+            <p className="cd-sub-caption">{t.countdownSub}</p>
           </div>
         </section>
 
