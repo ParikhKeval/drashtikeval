@@ -89,16 +89,16 @@ const content = {
       title: "બીજો દિવસ — રોયલ કાર્નિવલ",
       date: "૨૭ જાન્યુઆરી ૨૦૨૭, બુધવાર",
       venueLabel: "શુભ સ્થળ",
-      venueName: "અમારા નિવાસસ્થાને સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
-      mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
+      venueName: "પૃથ્વી હોટેલ લોન, મણિનગર, અમદાવાદ",
+      mapUrl: "https://maps.google.com/?q=Prithvi+Hotel+Maninagar+Ahmedabad",
       timeline: [
-        { name: "કાર્નિવલ ગેમ્સ & મેળાની મોજ", time: "બપોરે ૧૨.૦૦ વાગ્યા થી", highlight: true },
-        { name: "ફોટો બૂથ & લાઈવ મ્યુઝિક", time: "બપોરે ૧.૦૦ વાગ્યા થી", highlight: false },
-        { name: "ચાટ, સ્નેક્સ & રિફ્રેશમેન્ટ", time: "બપોરે ૧.૩૦ વાગ્યા થી", highlight: true },
+        { name: "કાર્નિવલ ગેમ્સ & મેળાની મોજ", time: "સવારે ૯.૩૦ વાગ્યા થી", highlight: true },
+        { name: "ફોટો બૂથ & લાઈવ મ્યુઝિક", time: "સવારે ૧૦.૩૦ વાગ્યા થી", highlight: false },
+        { name: "ચાટ, સ્નેક્સ & રિફ્રેશમેન્ટ", time: "સવારે ૧૧.૦૦ વાગ્યા થી", highlight: true },
       ],
       quote: "પરિવાર અને મિત્રો સાથે આનંદ, રમતો અને યાદગાર ક્ષણોનો ઉત્સવ!",
       backTitle: "ધ રોયલ વેડિંગ કાર્નિવલ",
-      backDesc: "An afternoon of playful games, music, vibrant stalls, and joyful family memories.",
+      backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories from 9:30 AM onwards.",
     },
 
     day3: {
@@ -127,6 +127,8 @@ const content = {
     loc1Addr: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
     loc2Name: "અમારા નિવાસસ્થાને",
     loc2Addr: "સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા, અમદાવાદ",
+    locCarnivalName: "પૃથ્વી હોટેલ લોન",
+    locCarnivalAddr: "પૃથ્વી હોટેલ લોન, મણિનગર, અમદાવાદ",
     loc3Name: "વિવા-૨ ફાર્મ",
     loc3Addr: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
 
@@ -250,16 +252,16 @@ const content = {
       title: "Day 2 — The Royal Carnival",
       date: "Wednesday, 27 January 2027",
       venueLabel: "Celebration Venue",
-      venueName: "At Our Residence: Sarovar Landmark, Gordhanwadi Cross Road, Kankaria",
-      mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
+      venueName: "Prithvi Hotel Lawn, Maninagar, Ahmedabad",
+      mapUrl: "https://maps.google.com/?q=Prithvi+Hotel+Maninagar+Ahmedabad",
       timeline: [
-        { name: "Carnival Games & Fun Stalls", time: "From 12:00 PM", highlight: true },
-        { name: "Photo Booth & Live Music", time: "From 1:00 PM", highlight: false },
-        { name: "Chaat, Snacks & Refreshments", time: "From 1:30 PM", highlight: true },
+        { name: "Carnival Games & Fun Stalls", time: "9:30 AM onwards", highlight: true },
+        { name: "Photo Booth & Live Music", time: "10:30 AM onwards", highlight: false },
+        { name: "Chaat, Snacks & Refreshments", time: "11:00 AM onwards", highlight: true },
       ],
-      quote: "An afternoon of laughter, playful games, and joyful memories with family & friends!",
+      quote: "A joyful morning of laughter, playful games, and vibrant memories with family & friends!",
       backTitle: "The Royal Wedding Carnival",
-      backDesc: "An afternoon of playful games, music, vibrant stalls, and joyful family memories.",
+      backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories from 9:30 AM onwards.",
     },
 
     day3: {
@@ -288,6 +290,8 @@ const content = {
     loc1Addr: "Sarjak Farm, Hathijan Circle, Ahmedabad",
     loc2Name: "At Our Residence",
     loc2Addr: "Sarovar Landmark, Gordhanwadi Cross Road, Kankaria, Ahmedabad",
+    locCarnivalName: "Prithvi Hotel Lawn",
+    locCarnivalAddr: "Prithvi Hotel Lawn, Maninagar, Ahmedabad",
     loc3Name: "Viva-2 Farm",
     loc3Addr: "Viva-2 Farm, Hathijan Circle, Ahmedabad",
 
@@ -1755,6 +1759,33 @@ export default function Home() {
               </div>
               <a
                 href={t.day2.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-directions"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  style={{ width: "18px", height: "18px" }}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+                <span>{t.viewMapBtn}</span>
+              </a>
+            </div>
+
+            {/* Day 2 Carnival Venue */}
+            <div className="loc-card">
+              <div>
+                <span className="loc-day-tag">{t.carnival.badge}</span>
+                <h4 className="loc-name">{t.locCarnivalName}</h4>
+                <p className="loc-addr">{t.locCarnivalAddr}</p>
+              </div>
+              <a
+                href={t.carnival.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-directions"
