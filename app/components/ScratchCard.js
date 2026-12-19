@@ -259,23 +259,14 @@ export default function ScratchCard({ children, lang = "gu" }) {
     ctx.restore();
   }, [lang]);
 
-  // Initialize or re-init canvas
+  // Initialize or redraw foil when language/size changes (without resetting if already revealed)
   useEffect(() => {
-    isRevealedRef.current = false;
-    setIsRevealed(false);
-    setHasScratched(false);
-    setScratchPercent(0);
-
-    const canvas = canvasRef.current;
-    if (canvas) {
-      canvas.style.display = "block";
-      canvas.style.opacity = "1";
-      canvas.style.transform = "none";
-      canvas.style.transition = "none";
-    }
+    if (isRevealedRef.current) return;
 
     const timer = setTimeout(() => {
-      drawFoil();
+      if (!isRevealedRef.current) {
+        drawFoil();
+      }
     }, 100);
 
     const handleResize = () => {
@@ -408,19 +399,6 @@ export default function ScratchCard({ children, lang = "gu" }) {
 
   return (
     <div className="scratch-card-wrapper">
-      {/* Revealed Celebration Header */}
-      {isRevealed && (
-        <div className="scratch-celebrate-badge" role="status">
-          <span className="sc-badge-sparkle">✨</span>
-          <span>
-            {lang === "gu"
-              ? "🎉 શુભ તારીખ જાહેર! ૨૬ જાન્યુઆરી ૨૦૨૭ • શુભ વિવાહ આરંભ 🎉"
-              : "🎉 Auspicious Wedding Dates Revealed! Jan 26, 2027 🎉"}
-          </span>
-          <span className="sc-badge-sparkle">✨</span>
-        </div>
-      )}
-
       {/* The Interactive Scratch Card Area */}
       <div className="scratch-card-box" ref={cardBoxRef}>
         {/* The Actual Content (Countdown + Date) Underneath */}

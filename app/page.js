@@ -15,7 +15,7 @@ const content = {
     heroTitle: "માંગલિક પ્રસંગો",
     couple: "Drashti & Keval",
     vishnuShloka: "॥ મંગલમ્ ભગવાન વિષ્ણુઃ મંગલમ્ ગરુડધ્વજઃ ॥",
-    countdownLabel: "✨ માંગલિક કાઉન્ટડાઉન આરંભ ✨",
+    countdownLabel: "✨ કાઉન્ટડાઉન આરંભ ✨",
     daysLabel: "દિવસ (Days)",
     hoursLabel: "કલાક (Hours)",
     minsLabel: "મિનિટ (Mins)",
@@ -42,7 +42,7 @@ const content = {
     equationTags: "શુભ વિવાહ • ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ",
 
     // Events
-    eventsHeaderTitle: "માંગલિક પ્રસંગોની રૂપરેખા",
+    eventsHeaderTitle: "માંગલિક પ્રસંગો",
     eventsHeaderSub: "ત્રણ દિવસીય પવિત્ર મહોત્સવ • Three Days of Enchanted Celebrations",
     cardsHint: "✨ કાર્ડ પર ટચ કરીને શુભ પ્રસંગોની વિગત જુઓ • Tap card to open ✨",
     tapToOpenDetails: "👆 વિગત જુઓ • View Details",
@@ -1517,7 +1517,7 @@ export default function Home() {
 
             {/* DAY 2 (PART 2): THE ROYAL CARNIVAL */}
             <article
-              className={`flip-card carnival-card rv d1 ${flippedCards.carnival ? "flipped" : ""}`}
+              className={`flip-card carnival-card rv d1 in ${flippedCards.carnival ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-2" : ""}`}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("carnival")}
@@ -1831,17 +1831,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-
-          {/* Embedded Map */}
-          <div className="embedded-map-wrap rv d2">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14691.565860292723!2d72.63678036235882!3d22.990993510688037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e87a2283a04ad%3A0xe54e5bfa780d6f28!2sHathijan%20Circle%2C%20Ahmedabad!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-              title="Map of Hathijan Circle Ahmedabad Wedding Venues"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            ></iframe>
-          </div>
         </section>
 
         {/* =====================================================================
@@ -1853,7 +1842,7 @@ export default function Home() {
               {lang === "gu" ? "શુભ ઘડીની પ્રતીક્ષા • SAVE THE DATE" : "SAVE THE DATE"}
             </div>
             <h3 className="cd-section-heading">
-              {lang === "gu" ? "માંગલિક કાઉન્ટડાઉન" : "Counting down"}
+              {lang === "gu" ? "કાઉન્ટડાઉન" : "Counting down"}
             </h3>
 
             <div className="ty-divider" aria-hidden="true">
@@ -1889,14 +1878,14 @@ export default function Home() {
         </section>
 
         {/* =====================================================================
-             INTERACTIVE SKY LANTERN WIDGET (Tangled Interaction)
+             INTERACTIVE SKY LANTERN WIDGET (Tangled Interaction - English)
              ===================================================================== */}
         <section className="lantern-widget-section rv">
           <div className="lw-lantern-hero">
             <img src="/assets/tangled_lantern.png" alt="Tangled Sky Lantern with Sun Emblem" className="lw-hero-lantern-img" />
           </div>
-          <h3 className="lw-title">{t.lwTitle}</h3>
-          <p className="lw-desc">{t.lwDesc}</p>
+          <h3 className="lw-title">{content.en.lwTitle}</h3>
+          <p className="lw-desc">{content.en.lwDesc}</p>
 
           <div className="lw-controls">
             <input
@@ -1905,7 +1894,7 @@ export default function Home() {
               className="lw-input"
               value={lanternWish}
               onChange={(e) => setLanternWish(e.target.value)}
-              placeholder={t.lwPlaceholder}
+              placeholder={content.en.lwPlaceholder}
               maxLength={80}
             />
             <button
@@ -1915,18 +1904,18 @@ export default function Home() {
               onClick={handleReleaseLantern}
             >
               <img src="/assets/tangled_lantern.png" className="btn-lantern-img" alt="" />
-              <span>{lanternReleasedFeedback ? t.lwBtnSuccess : t.lwBtn}</span>
+              <span>{lanternReleasedFeedback ? content.en.lwBtnSuccess : content.en.lwBtn}</span>
             </button>
           </div>
 
           <div className="lw-counter" id="lanternCountText">
             <img src="/assets/tangled_lantern.png" className="counter-lantern-icon" alt="" />
-            <span id="lanternCount">{lang === "gu" ? toGujaratiNum(lanternCount) : lanternCount}</span> {t.lwCounterSuffix}
+            <span id="lanternCount">{lanternCount}</span> {content.en.lwCounterSuffix}
           </div>
         </section>
 
         {/* =====================================================================
-             RSVP & BLESSINGS FORM
+             RSVP & BLESSINGS FORM (English)
              ===================================================================== */}
         <section className="rsvp-section" id="rsvp">
           <div className="rsvp-card rv">
@@ -1939,14 +1928,14 @@ export default function Home() {
                 </svg>
                 <i></i>
               </div>
-              <h3 className="rsvp-title">{t.rsvpTitle}</h3>
-              <p className="rsvp-sub">{t.rsvpSub}</p>
+              <h3 className="rsvp-title">{content.en.rsvpTitle}</h3>
+              <p className="rsvp-sub">{content.en.rsvpSub}</p>
             </div>
 
             <form id="rsvpForm" onSubmit={handleRsvpSubmit} noValidate>
               <div className="form-group">
                 <label className="form-label" htmlFor="guestName">
-                  {t.rsvpNameLabel}
+                  {content.en.rsvpNameLabel}
                 </label>
                 <input
                   type="text"
@@ -1955,27 +1944,27 @@ export default function Home() {
                   className="form-input"
                   value={rsvpName}
                   onChange={(e) => setRsvpName(e.target.value)}
-                  placeholder={t.rsvpNamePlaceholder}
+                  placeholder={content.en.rsvpNamePlaceholder}
                   required
                 />
               </div>
 
               <div className="form-group">
-                <label className="form-label">{t.rsvpAttendLabel}</label>
+                <label className="form-label">{content.en.rsvpAttendLabel}</label>
                 <div className="radio-segment">
                   <label className="radio-chip">
                     <input type="radio" name="attending" value="yes" defaultChecked />
-                    <span>{t.rsvpAttendYes}</span>
+                    <span>{content.en.rsvpAttendYes}</span>
                   </label>
                   <label className="radio-chip">
                     <input type="radio" name="attending" value="no" />
-                    <span>{t.rsvpAttendNo}</span>
+                    <span>{content.en.rsvpAttendNo}</span>
                   </label>
                 </div>
               </div>
 
               <div className="form-group" id="guestCountGroup">
-                <label className="form-label">{t.rsvpGuestsLabel}</label>
+                <label className="form-label">{content.en.rsvpGuestsLabel}</label>
                 <div className="stepper-wrap">
                   <button
                     type="button"
@@ -1986,7 +1975,7 @@ export default function Home() {
                     −
                   </button>
                   <span className="guest-num" id="guestCountDisplay">
-                    {lang === "gu" ? toGujaratiNum(guestCount) : guestCount}
+                    {guestCount}
                   </span>
                   <button
                     type="button"
@@ -2001,14 +1990,14 @@ export default function Home() {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="guestBlessing">
-                  {t.rsvpBlessingLabel}
+                  {content.en.rsvpBlessingLabel}
                 </label>
                 <textarea
                   id="guestBlessing"
                   name="blessing"
                   className="form-input"
                   rows={3}
-                  placeholder={t.rsvpBlessingPlaceholder}
+                  placeholder={content.en.rsvpBlessingPlaceholder}
                 ></textarea>
               </div>
 
@@ -2025,12 +2014,12 @@ export default function Home() {
                   id="btnSubmitRSVP"
                   disabled={rsvpSubmitting}
                 >
-                  <span>{rsvpSubmitting ? t.rsvpSubmitting : t.rsvpSubmit}</span>
+                  <span>{rsvpSubmitting ? content.en.rsvpSubmitting : content.en.rsvpSubmit}</span>
                 </button>
               ) : (
                 <div className="rsvp-success-msg show" id="rsvpSuccess">
-                  <h4>{t.rsvpSuccessTitle}</h4>
-                  <p>{t.rsvpSuccessDesc}</p>
+                  <h4>{content.en.rsvpSuccessTitle}</h4>
+                  <p>{content.en.rsvpSuccessDesc}</p>
                 </div>
               )}
             </form>
