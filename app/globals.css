@@ -193,6 +193,53 @@ body.invitation-open #skyCanvas {
   pointer-events: none;
 }
 
+/* Lock scrolling while the envelope entrance is active */
+html.envelope-locked,
+body.envelope-locked {
+  overflow: hidden !important;
+  height: 100% !important;
+  overscroll-behavior: none !important;
+}
+
+/* Rising golden sky lanterns burst when envelope opens */
+.envelope-lantern-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 185;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.burst-lantern {
+  position: absolute;
+  bottom: -180px;
+  height: auto;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  animation-name: riseBurstLantern;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes riseBurstLantern {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: var(--target-op, 0.95);
+  }
+  88% {
+    opacity: var(--target-op, 0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx3, 18px), -148vh, 0) rotate(var(--rot, 4deg));
+  }
+}
+
 .env-floral-corner {
   position: absolute;
   width: clamp(210px, 38vw, 480px);
