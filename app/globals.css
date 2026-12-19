@@ -178,8 +178,8 @@ body.invitation-open #skyCanvas {
   z-index: 150;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 253, 249, 0.12) 0%, rgba(255, 253, 249, 0.04) 60%, rgba(246, 239, 250, 0.18) 100%),
-    url('/assets/royal_palace_floral_desktop.jpg') center center / cover no-repeat;
+    linear-gradient(180deg, rgba(255, 250, 244, 0.14) 0%, rgba(255, 248, 240, 0.06) 55%, rgba(45, 28, 66, 0.12) 100%),
+    url('/assets/royal_twilight_palace_backdrop_landscape.jpg') center center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -229,11 +229,11 @@ body.invitation-open #skyCanvas {
   font-family: var(--font-body);
   font-style: italic;
   font-size: clamp(1.05rem, 3vw, 1.22rem);
-  color: var(--twilight);
-  text-shadow: 0 1px 10px rgba(255, 253, 249, 0.85);
+  color: #FFF8EB;
+  text-shadow: 0 2px 10px rgba(45, 28, 66, 0.55);
   letter-spacing: 0.04em;
   margin-bottom: 16px;
-  opacity: 0.92;
+  opacity: 0.96;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 .envelope-scene-wrap.opening .env-tap-top {
@@ -899,8 +899,8 @@ body.invitation-open #skyCanvas {
   justify-content: center;
   padding: 72px 20px 64px !important;
   background:
-    linear-gradient(180deg, rgba(255, 253, 249, 0.08) 0%, rgba(255, 253, 249, 0.04) 68%, rgba(253, 251, 247, 0.52) 88%, rgba(253, 251, 247, 0.95) 100%),
-    url('/assets/royal_palace_floral_desktop.jpg') center center / cover no-repeat;
+    linear-gradient(180deg, rgba(255, 250, 244, 0.1) 0%, rgba(255, 248, 240, 0.04) 66%, rgba(253, 251, 247, 0.52) 88%, rgba(253, 251, 247, 0.95) 100%),
+    url('/assets/royal_twilight_palace_backdrop_landscape.jpg') center center / cover no-repeat;
   border-bottom: 1px solid rgba(217, 173, 98, 0.22);
   text-align: center;
 }
@@ -908,13 +908,13 @@ body.invitation-open #skyCanvas {
 @media (max-width: 768px), (orientation: portrait) {
   .entrance-modal {
     background:
-      linear-gradient(180deg, rgba(255, 253, 249, 0.12) 0%, rgba(255, 253, 249, 0.04) 60%, rgba(246, 239, 250, 0.18) 100%),
-      url('/assets/royal_palace_floral_mobile.jpg') center center / cover no-repeat;
+      linear-gradient(180deg, rgba(255, 250, 244, 0.14) 0%, rgba(255, 248, 240, 0.06) 55%, rgba(45, 28, 66, 0.12) 100%),
+      url('/assets/royal_twilight_palace_backdrop.jpg') center center / cover no-repeat;
   }
   .invite-details-section {
     background:
-      linear-gradient(180deg, rgba(255, 253, 249, 0.08) 0%, rgba(255, 253, 249, 0.04) 68%, rgba(253, 251, 247, 0.52) 88%, rgba(253, 251, 247, 0.95) 100%),
-      url('/assets/royal_palace_floral_mobile.jpg') center center / cover no-repeat;
+      linear-gradient(180deg, rgba(255, 250, 244, 0.1) 0%, rgba(255, 248, 240, 0.04) 66%, rgba(253, 251, 247, 0.52) 88%, rgba(253, 251, 247, 0.95) 100%),
+      url('/assets/royal_twilight_palace_backdrop.jpg') center center / cover no-repeat;
   }
 }
 
