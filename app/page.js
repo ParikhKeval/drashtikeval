@@ -548,7 +548,7 @@ export default function Home() {
     setShowLanternBurst(true);
     setTimeout(() => {
       setShowLanternBurst(false);
-    }, 11000);
+    }, 5200);
   };
 
   // Lock page scrolling while the envelope modal is displayed & always start at top (hero section)
@@ -576,7 +576,7 @@ export default function Home() {
     };
   }, [showEnvelopeModal]);
 
-  // Direct Opening Controller (smooth fade-out before unmount)
+  // Direct Opening Controller (soft bottom-to-top reveal synced 1:1 with rising lanterns)
   const openFullInvitationDirect = () => {
     if (isOpened) return;
     setIsOpened(true);
@@ -587,7 +587,7 @@ export default function Home() {
     playMusic();
     setTimeout(() => {
       setShowEnvelopeModal(false);
-    }, 920);
+    }, 3700);
   };
 
   // Trigger Envelope Opening (Clicking anywhere on envelope or seal)
@@ -599,9 +599,10 @@ export default function Home() {
     playPascalChime();
     playMusic();
 
+    // Open in exact lockstep with the rising wave of lanterns
     setTimeout(() => {
       openFullInvitationDirect();
-    }, 850);
+    }, 120);
   };
 
   // Spawn lantern helper
@@ -1235,43 +1236,43 @@ export default function Home() {
       {showLanternBurst && (
         <div className="envelope-lantern-burst" aria-hidden="true">
           {[
-            // Depth: far (smaller, softer, slower), mid, near (larger, glowing, faster)
-            { left: "-2%", size: 54, delay: "0.18s", dur: "6.4s", dx1: "14px", dx2: "-18px", dx3: "22px", rot: "5deg", op: 0.92, blur: "0px" },
-            { left: "3%", size: 32, delay: "0.95s", dur: "7.4s", dx1: "-10px", dx2: "16px", dx3: "-8px", rot: "-4deg", op: 0.72, blur: "1px" },
-            { left: "7%", size: 78, delay: "0.02s", dur: "5.2s", dx1: "22px", dx2: "-12px", dx3: "28px", rot: "6deg", op: 1, blur: "0px" },
-            { left: "10%", size: 42, delay: "1.45s", dur: "7.1s", dx1: "-18px", dx2: "12px", dx3: "-20px", rot: "-5deg", op: 0.8, blur: "0.6px" },
-            { left: "14%", size: 28, delay: "0.52s", dur: "7.8s", dx1: "12px", dx2: "-14px", dx3: "10px", rot: "3deg", op: 0.62, blur: "1.2px" },
-            { left: "17%", size: 62, delay: "0.38s", dur: "5.8s", dx1: "-24px", dx2: "20px", dx3: "-16px", rot: "-6deg", op: 0.95, blur: "0px" },
-            { left: "21%", size: 90, delay: "0.78s", dur: "4.9s", dx1: "18px", dx2: "-26px", dx3: "20px", rot: "4deg", op: 1, blur: "0px" },
-            { left: "25%", size: 36, delay: "1.82s", dur: "7.3s", dx1: "-12px", dx2: "18px", dx3: "-14px", rot: "-3deg", op: 0.74, blur: "0.8px" },
-            { left: "28%", size: 50, delay: "0.12s", dur: "6.1s", dx1: "26px", dx2: "-18px", dx3: "14px", rot: "5deg", op: 0.88, blur: "0px" },
-            { left: "32%", size: 70, delay: "1.18s", dur: "5.5s", dx1: "-20px", dx2: "24px", dx3: "-12px", rot: "-4deg", op: 0.96, blur: "0px" },
-            { left: "35%", size: 26, delay: "2.15s", dur: "7.6s", dx1: "10px", dx2: "-12px", dx3: "16px", rot: "3deg", op: 0.58, blur: "1.3px" },
-            { left: "38%", size: 58, delay: "0.64s", dur: "5.9s", dx1: "-16px", dx2: "28px", dx3: "-22px", rot: "-5deg", op: 0.94, blur: "0px" },
-            { left: "41%", size: 84, delay: "0.06s", dur: "4.8s", dx1: "24px", dx2: "-20px", dx3: "16px", rot: "6deg", op: 1, blur: "0px" },
-            { left: "45%", size: 40, delay: "1.62s", dur: "6.9s", dx1: "-22px", dx2: "14px", dx3: "-18px", rot: "-4deg", op: 0.78, blur: "0.7px" },
-            { left: "48%", size: 66, delay: "0.28s", dur: "5.6s", dx1: "18px", dx2: "-24px", dx3: "26px", rot: "4deg", op: 0.96, blur: "0px" },
-            { left: "51%", size: 30, delay: "2.35s", dur: "7.7s", dx1: "-14px", dx2: "12px", dx3: "-10px", rot: "-3deg", op: 0.65, blur: "1.1px" },
-            { left: "54%", size: 94, delay: "0.48s", dur: "4.7s", dx1: "-28px", dx2: "18px", dx3: "-24px", rot: "-6deg", op: 1, blur: "0px" },
-            { left: "57%", size: 46, delay: "1.28s", dur: "6.6s", dx1: "20px", dx2: "-16px", dx3: "22px", rot: "5deg", op: 0.86, blur: "0px" },
-            { left: "60%", size: 34, delay: "0.88s", dur: "7.2s", dx1: "-16px", dx2: "20px", dx3: "-12px", rot: "-4deg", op: 0.72, blur: "0.9px" },
-            { left: "63%", size: 74, delay: "0.15s", dur: "5.3s", dx1: "24px", dx2: "-22px", dx3: "18px", rot: "5deg", op: 0.98, blur: "0px" },
-            { left: "67%", size: 52, delay: "1.92s", dur: "6.3s", dx1: "-18px", dx2: "24px", dx3: "-20px", rot: "-5deg", op: 0.9, blur: "0px" },
-            { left: "70%", size: 28, delay: "0.72s", dur: "7.9s", dx1: "12px", dx2: "-14px", dx3: "12px", rot: "3deg", op: 0.6, blur: "1.2px" },
-            { left: "73%", size: 82, delay: "0.34s", dur: "5.0s", dx1: "-22px", dx2: "16px", dx3: "-26px", rot: "-4deg", op: 1, blur: "0px" },
-            { left: "76%", size: 44, delay: "1.52s", dur: "6.8s", dx1: "18px", dx2: "-20px", dx3: "14px", rot: "4deg", op: 0.82, blur: "0.5px" },
-            { left: "80%", size: 60, delay: "0.56s", dur: "5.7s", dx1: "-24px", dx2: "18px", dx3: "-16px", rot: "-6deg", op: 0.94, blur: "0px" },
-            { left: "83%", size: 36, delay: "2.05s", dur: "7.4s", dx1: "14px", dx2: "-18px", dx3: "20px", rot: "3deg", op: 0.72, blur: "0.9px" },
-            { left: "86%", size: 88, delay: "0.22s", dur: "4.9s", dx1: "26px", dx2: "-14px", dx3: "22px", rot: "5deg", op: 1, blur: "0px" },
-            { left: "90%", size: 48, delay: "1.12s", dur: "6.5s", dx1: "-20px", dx2: "22px", dx3: "-18px", rot: "-4deg", op: 0.88, blur: "0px" },
-            { left: "93%", size: 32, delay: "1.74s", dur: "7.5s", dx1: "12px", dx2: "-16px", dx3: "10px", rot: "4deg", op: 0.68, blur: "1px" },
-            { left: "96%", size: 68, delay: "0.44s", dur: "5.4s", dx1: "-22px", dx2: "14px", dx3: "-20px", rot: "-5deg", op: 0.96, blur: "0px" },
-            { left: "101%", size: 50, delay: "0.82s", dur: "6.2s", dx1: "-24px", dx2: "-8px", dx3: "-30px", rot: "-3deg", op: 0.86, blur: "0px" },
-            { left: "19%", size: 40, delay: "2.48s", dur: "6.9s", dx1: "16px", dx2: "-20px", dx3: "18px", rot: "4deg", op: 0.76, blur: "0.6px" },
-            { left: "43%", size: 56, delay: "2.22s", dur: "6.0s", dx1: "-18px", dx2: "22px", dx3: "-14px", rot: "-5deg", op: 0.9, blur: "0px" },
-            { left: "65%", size: 62, delay: "2.55s", dur: "5.8s", dx1: "20px", dx2: "-18px", dx3: "24px", rot: "4deg", op: 0.92, blur: "0px" },
-            { left: "88%", size: 42, delay: "2.4s", dur: "6.7s", dx1: "-16px", dx2: "18px", dx3: "-12px", rot: "-3deg", op: 0.8, blur: "0.5px" },
-            { left: "6%", size: 46, delay: "1.36s", dur: "6.4s", dx1: "22px", dx2: "-16px", dx3: "18px", rot: "5deg", op: 0.84, blur: "0px" },
+            // Cohesive rising wave synced with the 3.4s linear bottom-to-top hero reveal
+            { left: "-2%", size: 54, delay: "0.06s", dur: "3.5s", dx1: "14px", dx2: "-18px", dx3: "22px", rot: "5deg", op: 0.92, blur: "0px" },
+            { left: "3%", size: 32, delay: "0.28s", dur: "3.8s", dx1: "-10px", dx2: "16px", dx3: "-8px", rot: "-4deg", op: 0.72, blur: "1px" },
+            { left: "7%", size: 78, delay: "0s", dur: "3.3s", dx1: "22px", dx2: "-12px", dx3: "28px", rot: "6deg", op: 1, blur: "0px" },
+            { left: "10%", size: 42, delay: "0.38s", dur: "3.6s", dx1: "-18px", dx2: "12px", dx3: "-20px", rot: "-5deg", op: 0.8, blur: "0.6px" },
+            { left: "14%", size: 28, delay: "0.14s", dur: "3.9s", dx1: "12px", dx2: "-14px", dx3: "10px", rot: "3deg", op: 0.62, blur: "1.2px" },
+            { left: "17%", size: 62, delay: "0.10s", dur: "3.4s", dx1: "-24px", dx2: "20px", dx3: "-16px", rot: "-6deg", op: 0.95, blur: "0px" },
+            { left: "21%", size: 90, delay: "0.22s", dur: "3.2s", dx1: "18px", dx2: "-26px", dx3: "20px", rot: "4deg", op: 1, blur: "0px" },
+            { left: "25%", size: 36, delay: "0.48s", dur: "3.7s", dx1: "-12px", dx2: "18px", dx3: "-14px", rot: "-3deg", op: 0.74, blur: "0.8px" },
+            { left: "28%", size: 50, delay: "0.04s", dur: "3.5s", dx1: "26px", dx2: "-18px", dx3: "14px", rot: "5deg", op: 0.88, blur: "0px" },
+            { left: "32%", size: 70, delay: "0.32s", dur: "3.3s", dx1: "-20px", dx2: "24px", dx3: "-12px", rot: "-4deg", op: 0.96, blur: "0px" },
+            { left: "35%", size: 26, delay: "0.56s", dur: "3.9s", dx1: "10px", dx2: "-12px", dx3: "16px", rot: "3deg", op: 0.58, blur: "1.3px" },
+            { left: "38%", size: 58, delay: "0.18s", dur: "3.4s", dx1: "-16px", dx2: "28px", dx3: "-22px", rot: "-5deg", op: 0.94, blur: "0px" },
+            { left: "41%", size: 84, delay: "0.02s", dur: "3.2s", dx1: "24px", dx2: "-20px", dx3: "16px", rot: "6deg", op: 1, blur: "0px" },
+            { left: "45%", size: 40, delay: "0.42s", dur: "3.6s", dx1: "-22px", dx2: "14px", dx3: "-18px", rot: "-4deg", op: 0.78, blur: "0.7px" },
+            { left: "48%", size: 66, delay: "0.08s", dur: "3.4s", dx1: "18px", dx2: "-24px", dx3: "26px", rot: "4deg", op: 0.96, blur: "0px" },
+            { left: "51%", size: 30, delay: "0.60s", dur: "3.8s", dx1: "-14px", dx2: "12px", dx3: "-10px", rot: "-3deg", op: 0.65, blur: "1.1px" },
+            { left: "54%", size: 94, delay: "0.12s", dur: "3.1s", dx1: "-28px", dx2: "18px", dx3: "-24px", rot: "-6deg", op: 1, blur: "0px" },
+            { left: "57%", size: 46, delay: "0.34s", dur: "3.6s", dx1: "20px", dx2: "-16px", dx3: "22px", rot: "5deg", op: 0.86, blur: "0px" },
+            { left: "60%", size: 34, delay: "0.24s", dur: "3.7s", dx1: "-16px", dx2: "20px", dx3: "-12px", rot: "-4deg", op: 0.72, blur: "0.9px" },
+            { left: "63%", size: 74, delay: "0.04s", dur: "3.3s", dx1: "24px", dx2: "-22px", dx3: "18px", rot: "5deg", op: 0.98, blur: "0px" },
+            { left: "67%", size: 52, delay: "0.50s", dur: "3.5s", dx1: "-18px", dx2: "24px", dx3: "-20px", rot: "-5deg", op: 0.9, blur: "0px" },
+            { left: "70%", size: 28, delay: "0.20s", dur: "3.9s", dx1: "12px", dx2: "-14px", dx3: "12px", rot: "3deg", op: 0.6, blur: "1.2px" },
+            { left: "73%", size: 82, delay: "0.09s", dur: "3.2s", dx1: "-22px", dx2: "16px", dx3: "-26px", rot: "-4deg", op: 1, blur: "0px" },
+            { left: "76%", size: 44, delay: "0.40s", dur: "3.6s", dx1: "18px", dx2: "-20px", dx3: "14px", rot: "4deg", op: 0.82, blur: "0.5px" },
+            { left: "80%", size: 60, delay: "0.16s", dur: "3.4s", dx1: "-24px", dx2: "18px", dx3: "-16px", rot: "-6deg", op: 0.94, blur: "0px" },
+            { left: "83%", size: 36, delay: "0.52s", dur: "3.7s", dx1: "14px", dx2: "-18px", dx3: "20px", rot: "3deg", op: 0.72, blur: "0.9px" },
+            { left: "86%", size: 88, delay: "0.06s", dur: "3.2s", dx1: "26px", dx2: "-14px", dx3: "22px", rot: "5deg", op: 1, blur: "0px" },
+            { left: "90%", size: 48, delay: "0.30s", dur: "3.5s", dx1: "-20px", dx2: "22px", dx3: "-18px", rot: "-4deg", op: 0.88, blur: "0px" },
+            { left: "93%", size: 32, delay: "0.44s", dur: "3.8s", dx1: "12px", dx2: "-16px", dx3: "10px", rot: "4deg", op: 0.68, blur: "1px" },
+            { left: "96%", size: 68, delay: "0.12s", dur: "3.3s", dx1: "-22px", dx2: "14px", dx3: "-20px", rot: "-5deg", op: 0.96, blur: "0px" },
+            { left: "101%", size: 50, delay: "0.22s", dur: "3.5s", dx1: "-24px", dx2: "-8px", dx3: "-30px", rot: "-3deg", op: 0.86, blur: "0px" },
+            { left: "19%", size: 40, delay: "0.62s", dur: "3.7s", dx1: "16px", dx2: "-20px", dx3: "18px", rot: "4deg", op: 0.76, blur: "0.6px" },
+            { left: "43%", size: 56, delay: "0.58s", dur: "3.5s", dx1: "-18px", dx2: "22px", dx3: "-14px", rot: "-5deg", op: 0.9, blur: "0px" },
+            { left: "65%", size: 62, delay: "0.64s", dur: "3.4s", dx1: "20px", dx2: "-18px", dx3: "24px", rot: "4deg", op: 0.92, blur: "0px" },
+            { left: "88%", size: 42, delay: "0.60s", dur: "3.6s", dx1: "-16px", dx2: "18px", dx3: "-12px", rot: "-3deg", op: 0.8, blur: "0.5px" },
+            { left: "6%", size: 46, delay: "0.36s", dur: "3.6s", dx1: "22px", dx2: "-16px", dx3: "18px", rot: "5deg", op: 0.84, blur: "0px" },
           ].map((l, idx) => (
             <img
               key={idx}
