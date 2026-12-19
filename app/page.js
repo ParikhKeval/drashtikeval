@@ -28,15 +28,15 @@ const content = {
     famTitle: "પરિવાર પરિચય ও સ્નેહ આશીર્વાદ",
     brideName: "Drashti",
     brideBadge: "THE BRIDE • કન્યા 👑",
-    brideRel: "પુત્રી (Daughter of)",
-    brideParents: "શ્રીમતી રીનાબેન & શ્રી જે. કે. દૂબે",
-    brideParentsSub: "(Mrs. Reena Dubey & Mr. J.K. Dubey)",
+    brideRel: "",
+    brideParents: "અ.સૌ. પ્રાપ્તિ તથા ચિ. નિમિષ રજનિકાંત શાહની લાડકી દિકરી",
+    brideParentsSub: "(Mrs. Prapti & Mr. Nimish Rajnikant Shah)",
     brideQuote: "“સદા સ્મિત વેરતી, સંસ્કારોથી શોભતી • પ્રભુની પવિત્ર કૃપા”",
     groomName: "Keval",
     groomBadge: "THE GROOM • વરરાજા 👑",
-    groomRel: "પુત્ર (Son of)",
-    groomParents: "શ્રીમતી મમતાબેન & શ્રી આર. કે. શર્મા",
-    groomParentsSub: "(Mrs. Mamta Sharma & Mr. R.K. Sharma)",
+    groomRel: "",
+    groomParents: "અ.સૌ. સ્મિતા તથા શ્રી કેતન બિપિનચંદ્ર પરીખના સુપુત્ર",
+    groomParentsSub: "(Mrs. Smita & Mr. Ketan Bipinbhai Parikh)",
     groomQuote: "“ગંભીર, સ્નેહી અને કર્તવ્યનિષ્ઠ • સાચા પ્રેમનો સંકલ્પ”",
     equationTitle: "Two Souls, One Sacred Bond",
     equationDesc: "લગ્ન એ બે દિલના પવિત્ર બંધનનો પ્રસંગ છે જે સ્વર્ગમાં નક્કી થાય છે અને પૃથ્વી પર ઉજવાય છે.\nઆ પવિત્ર સુવર્ણ સંધિને આપના સાંનિધ્યથી સ્મરણીય બનાવવા અને\nઅક્ષત પુષ્પથી વધાવવા આપને પધારવા અમારું સ્નેહ ભર્યું આમંત્રણ છે.",
@@ -176,7 +176,7 @@ const content = {
     rsvpSuccessDesc: "આપનો સંદેશ સ્નેહપૂર્વક નોંધાઈ ગયો છે. આપના આગમનની રાહ જોઈશું.",
 
     // Footer
-    footShloka: "॥ કુર્યાત્ સદા મંગલમ્ ॥",
+    footShloka: "॥ कुर्यात् सदा मङ्गलम् ॥",
     footNames: "Drashti & Keval",
     footCopy: "૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત",
     footTheme: "A Tale Written in Golden Light ✨",
@@ -211,14 +211,14 @@ const content = {
     brideName: "Drashti",
     brideBadge: "THE BRIDE 👑",
     brideRel: "Daughter of",
-    brideParents: "Mrs. Reena Dubey & Mr. J.K. Dubey",
-    brideParentsSub: "(Mrs. Reena Dubey & Mr. J.K. Dubey)",
+    brideParents: "Mrs. Prapti & Mr. Nimish Rajnikant Shah",
+    brideParentsSub: "(Mrs. Prapti & Mr. Nimish Rajnikant Shah)",
     brideQuote: "“Ever radiant with a joyful smile and grace • A blessed divine gift”",
     groomName: "Keval",
     groomBadge: "THE GROOM 👑",
     groomRel: "Son of",
-    groomParents: "Mrs. Mamta Sharma & Mr. R.K. Sharma",
-    groomParentsSub: "(Mrs. Mamta Sharma & Mr. R.K. Sharma)",
+    groomParents: "Mrs. Smita & Mr. Ketan Bipinbhai Parikh",
+    groomParentsSub: "(Mrs. Smita & Mr. Ketan Bipinbhai Parikh)",
     groomQuote: "“Dignified, caring, and devoted • A promise of enduring love”",
     equationTitle: "Two Souls, One Sacred Bond",
     equationDesc: "Marriage is the sacred bond of two hearts, made in heaven and celebrated on earth.\nWe warmly invite you to grace this golden occasion with your presence\nand shower the couple with your blessings and flowers.",
@@ -358,7 +358,7 @@ const content = {
     rsvpSuccessDesc: "Your warm response has been lovingly recorded. We look forward to celebrating together!",
 
     // Footer
-    footShloka: "॥ કુર્યાત્ સદા મંગલમ્ ॥",
+    footShloka: "॥ कुर्यात् सदा मङ्गलम् ॥",
     footNames: "Drashti & Keval",
     footCopy: "26 to 29 January 2027 • Ahmedabad, Gujarat",
     footTheme: "A Tale Written in Golden Light ✨",
@@ -1465,17 +1465,17 @@ export default function Home() {
             <h2 className="inv-festivities-title">{t.heroTitle}</h2>
 
             <div className="inv-couple-block rv d1 in">
-              <div className="inv-person-name">{t.brideName}</div>
-              <div className="inv-person-parents">
-                {t.brideRel} {t.brideParents}
+              <div className="inv-person-parents" style={{ marginBottom: "6px" }}>
+                {t.brideRel ? `${t.brideRel} ${t.brideParents}` : t.brideParents}
               </div>
+              <div className="inv-person-name">{t.brideName}</div>
 
               <div className="inv-amp">&amp;</div>
 
-              <div className="inv-person-name">{t.groomName}</div>
-              <div className="inv-person-parents">
-                {t.groomRel} {t.groomParents}
+              <div className="inv-person-parents" style={{ marginBottom: "6px" }}>
+                {t.groomRel ? `${t.groomRel} ${t.groomParents}` : t.groomParents}
               </div>
+              <div className="inv-person-name">{t.groomName}</div>
             </div>
 
             <div className="inv-blessing-box rv d2 in">
