@@ -11,7 +11,7 @@ const siteUrl =
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: "Drashti & Keval — A Tale Written in Golden Light | માંગલિક પ્રસંગો",
-  description: "|| શ્રી ગણેશાય નમઃ || || શ્રીનાથજી બાવા પ્રસન્નોસ્તુ || Drashti & Keval - A Tale Written in Golden Light. ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
+  description: "|| શ્રી ગણેશાય નમઃ || || શ્રીનાથજી બાવા પ્રસન્નોસ્તુ || Drashti & Keval - A Tale Written in Golden Light. ૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },
@@ -25,7 +25,7 @@ export const metadata = {
     url: siteUrl,
     siteName: "Drashti & Keval Wedding Invitation",
     title: "Drashti & Keval — A Tale Written in Golden Light",
-    description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
+    description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
     images: [
       {
         url: "/assets/dkimage.jpeg",
@@ -40,7 +40,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Drashti & Keval — A Tale Written in Golden Light",
-    description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
+    description: "|| શ્રી ગણેશાય નમઃ || ૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭, અમદાવાદ. શુભ લગ્ન નિમંત્રણ.",
     images: ["/assets/dkimage.jpeg"],
   },
 };
