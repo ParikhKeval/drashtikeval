@@ -58,7 +58,7 @@ const content = {
       venueName: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
       mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
       timeline: [
-        { name: "પરફોર્મન્સ", time: "સાંજે ૬.૩૦ વાગ્યા થી", highlight: false },
+        { name: "પરફોર્મન્સ", time: "સાંજે ૬.૦૦ વાગ્યા થી", highlight: false },
         { name: "ડીજે ડાન્સ", time: "૭.૦૦ વાગ્યા થી", highlight: true },
         { name: "ભોજન સમારંભ", time: "૮.૦૦ વાગ્યા થી", highlight: false },
       ],
@@ -240,7 +240,7 @@ const content = {
       venueName: "Sarjak Farm, Hathijan Circle, Ahmedabad",
       mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
       timeline: [
-        { name: "Performances", time: "From 6:30 PM", highlight: false },
+        { name: "Performances", time: "From 6:00 PM", highlight: false },
         { name: "DJ & Dance", time: "From 7:00 PM", highlight: true },
         { name: "Dinner Reception", time: "From 8:00 PM", highlight: false },
       ],
