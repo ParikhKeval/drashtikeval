@@ -45,10 +45,10 @@ const content = {
     // Events
     eventsHeaderTitle: "માંગલિક પ્રસંગો",
     eventsHeaderSub: "ચાર દિવસીય પવિત્ર મહોત્સવ • Four Days of Enchanted Celebrations",
-    cardsHint: "✨ કાર્ડ પર ટચ કરીને શુભ પ્રસંગોની વિગત જુઓ • Tap card to open ✨",
-    tapToOpenDetails: "👆 વિગત જુઓ • View Details",
+    cardsHint: "વધુ વિગતો માટે કાર્ડ ખોલો • Tap card to open",
+    tapToOpenDetails: "View Details",
     viewMapBtn: "Google Maps પર જુઓ",
-    tapReturn: "કાર્ડ ફેરવીને ચિત્ર જુઓ • Flip to Artwork",
+    tapReturn: "Flip to Artwork",
 
     day1: {
       badge: "DAY 1",
@@ -59,11 +59,11 @@ const content = {
       mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
       timeline: [
         { name: "પ્રસંગનો પ્રારંભ", time: "સાંજે ૬.૦૦ વાગ્યે", highlight: false },
-        { name: "રાત્રિભોજન", time: "રાત્રે ૮.૦૦ વાગ્યાથી", highlight: false },
+        { name: "ભોજન સમારંભ", time: "રાત્રે ૮.૦૦ વાગ્યાથી", highlight: false },
       ],
       quote: "આપ શ્રી/ આપ બંને/ આપ સર્વ ગરબા કરી ને છુટા પડીશું",
       backTitle: "શામ શાનદાર",
-      backDesc: "A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.",
+      backDesc: "સંધ્યાકાળના આકાશ નીચે સુવર્ણ તારલાઓની ઝગમગાહટ, સંગીત, ગરબા અને આકાશમાં તરતા ફાનસોથી સજેલી એક રાત.",
     },
 
     day2: {
@@ -93,7 +93,7 @@ const content = {
       mapUrl: "https://maps.google.com/?q=Prithvi+Hotel+Maninagar+Ahmedabad",
       timeline: [
         { name: "પ્રસંગનો પ્રારંભ", time: "સવારે ૯.૩૦ વાગ્યે", highlight: false },
-        { name: "બપોરનું ભોજન", time: "સવારે ૧૧.૩૦ વાગ્યાથી", highlight: false },
+        { name: "ભોજન સમારંભ", time: "સવારે ૧૧.૩૦ વાગ્યાથી", highlight: false },
       ],
       quote: "પરિવાર અને મિત્રો સાથે આનંદ, રમતો અને યાદગાર ક્ષણોનો ઉત્સવ!",
       backTitle: "ફૂલ, ફન અને ફેસ્ટિવિટીઝ",
@@ -126,7 +126,7 @@ const content = {
       mapUrl: "https://maps.google.com/?q=Shreekunj+Mandapam+Shreyas+Tekra+Ambawadi+Ahmedabad",
       timeline: [
         { name: "પ્રસંગનો પ્રારંભ", time: "સાંજે ૭.૦૦ વાગ્યે", highlight: false },
-        { name: "રાત્રિભોજન", time: "સાંજે ૭.૩૦ વાગ્યાથી", highlight: false },
+        { name: "ભોજન સમારંભ", time: "સાંજે ૭.૩૦ વાગ્યાથી", highlight: false },
       ],
       quote: "નવદંપતીને આપના આશીર્વાદ આપવા તથા પ્રેમ અને યાદગાર સાંજમાં સહભાગી થવા આપનું સ્વાગત છે.",
       backTitle: "ધ ફાઇનલ બો",
@@ -223,8 +223,8 @@ const content = {
     // Events
     eventsHeaderTitle: "Wedding Events Schedule",
     eventsHeaderSub: "Four Days of Enchanted Celebrations",
-    cardsHint: "✨ Tap any fairytale card to reveal ceremony details ✨",
-    tapToOpenDetails: "👆 View Details",
+    cardsHint: "Tap any fairytale card to reveal ceremony details",
+    tapToOpenDetails: "View Details",
     viewMapBtn: "View on Google Maps",
     tapReturn: "Flip to View Artwork",
 
@@ -363,7 +363,7 @@ const content = {
 };
 
 export default function Home() {
-  const [lang, setLang] = useState("gu");
+  const [lang, setLang] = useState("en");
   const [assetsReady, setAssetsReady] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [isOpened, setIsOpened] = useState(false);
@@ -1572,14 +1572,12 @@ export default function Home() {
                   </div>
 
                   <div className="artwork-center-caption">
-                    <div className="artwork-crest-icon">🪷</div>
                     <h4 className="artwork-title">{t.day1.backTitle}</h4>
                     <p className="artwork-desc">{t.day1.backDesc}</p>
                   </div>
 
                   <div className="artwork-bottom-bar">
                     <div className="artwork-tap-pill">
-                      <span className="tap-finger-wave">👆</span>
                       <span>{t.tapToOpenDetails}</span>
                       <span className="tap-turn-arrow">↻</span>
                     </div>
@@ -1668,14 +1666,12 @@ export default function Home() {
                   </div>
 
                   <div className="artwork-center-caption">
-                    <div className="artwork-crest-icon">🎡</div>
                     <h4 className="artwork-title">{t.carnival.backTitle}</h4>
                     <p className="artwork-desc">{t.carnival.backDesc}</p>
                   </div>
 
                   <div className="artwork-bottom-bar">
                     <div className="artwork-tap-pill">
-                      <span className="tap-finger-wave">👆</span>
                       <span>{t.tapToOpenDetails}</span>
                       <span className="tap-turn-arrow">↻</span>
                     </div>
@@ -1761,14 +1757,12 @@ export default function Home() {
                   </div>
 
                   <div className="artwork-center-caption">
-                    <div className="artwork-crest-icon">🪷</div>
                     <h4 className="artwork-title">{t.day2.backTitle}</h4>
                     <p className="artwork-desc">{t.day2.backDesc}</p>
                   </div>
 
                   <div className="artwork-bottom-bar">
                     <div className="artwork-tap-pill">
-                      <span className="tap-finger-wave">👆</span>
                       <span>{t.tapToOpenDetails}</span>
                       <span className="tap-turn-arrow">↻</span>
                     </div>
@@ -1856,14 +1850,12 @@ export default function Home() {
                   </div>
 
                   <div className="artwork-center-caption">
-                    <div className="artwork-crest-icon">⚜️</div>
                     <h4 className="artwork-title">{t.day3.backTitle}</h4>
                     <p className="artwork-desc">{t.day3.backDesc}</p>
                   </div>
 
                   <div className="artwork-bottom-bar">
                     <div className="artwork-tap-pill">
-                      <span className="tap-finger-wave">👆</span>
                       <span>{t.tapToOpenDetails}</span>
                       <span className="tap-turn-arrow">↻</span>
                     </div>
@@ -1951,14 +1943,12 @@ export default function Home() {
                   </div>
 
                   <div className="artwork-center-caption">
-                    <div className="artwork-crest-icon">✨</div>
                     <h4 className="artwork-title">{t.reception.backTitle}</h4>
                     <p className="artwork-desc">{t.reception.backDesc}</p>
                   </div>
 
                   <div className="artwork-bottom-bar">
                     <div className="artwork-tap-pill">
-                      <span className="tap-finger-wave">👆</span>
                       <span>{t.tapToOpenDetails}</span>
                       <span className="tap-turn-arrow">↻</span>
                     </div>
