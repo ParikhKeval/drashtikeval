@@ -1585,6 +1585,21 @@ body.envelope-locked {
   color: var(--gold-antique);
   margin-bottom: 14px;
 }
+.date-reveal-card .cd-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.date-reveal-card .cd-label::before,
+.date-reveal-card .cd-label::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  flex: 0 0 22px;
+  background: currentColor;
+  opacity: 0.7;
+}
 .cd-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2343,15 +2358,17 @@ body.envelope-locked {
 
 .loc-day-tag {
   display: inline-block;
-  background: var(--pale-lilac);
+  background: rgba(104, 71, 127, 0.14);
+  border: 1px solid rgba(104, 71, 127, 0.45);
   color: var(--royal-plum);
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  padding: 3px 12px;
+  padding: 3px 10px;
   border-radius: 14px;
   margin-bottom: 6px;
+  vertical-align: middle;
 }
 .loc-name {
   font-family: var(--font-guj);

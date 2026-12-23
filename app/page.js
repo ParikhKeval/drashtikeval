@@ -1502,7 +1502,7 @@ export default function Home() {
                   <div className="date-reveal-day">
                     {lang === "gu"
                       ? "ગુરુવાર • પોષ સુદ ૭, સંવત ૨૦૮૩"
-                      : "Thursday • Shubh Lagna Ceremony"}
+                      : "Thursday • Posh Sud 7, Samvat 2083"}
                   </div>
                   <div className="date-reveal-meta">
                     {lang === "gu"
