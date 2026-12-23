@@ -61,9 +61,9 @@ const content = {
         { name: "પ્રસંગનો પ્રારંભ", time: "સાંજે ૬.૦૦ વાગ્યે", highlight: false },
         { name: "ભોજન સમારંભ", time: "રાત્રે ૮.૦૦ વાગ્યાથી", highlight: false },
       ],
-      quote: "આપ શ્રી/ આપ બંને/ આપ સર્વ ગરબા કરી ને છુટા પડીશું",
+      quote: "આપ સૌને અમારી સાથે આ ઉજવણીમાં ગરબા અને નૃત્યમાં જોડાવા હાર્દિક આમંત્રણ છે!",
       backTitle: "શામ શાનદાર",
-      backDesc: "સંધ્યાકાળના આકાશ નીચે સુવર્ણ તારલાઓની ઝગમગાહટ, સંગીત, ગરબા અને આકાશમાં તરતા ફાનસોથી સજેલી એક રાત.",
+      backDesc: "A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.",
     },
 
     day2: {
@@ -71,7 +71,7 @@ const content = {
       title: "બ્લેસિંગ્સ & બિગિનિંગ્સ",
       date: "૨૭ જાન્યુઆરી ૨૦૨૭, બુધવાર",
       venueLabel: "શુભ સ્થળ",
-      venueName: "અમારા નિવાસસ્થાને સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
+      venueName: "અમારા નિવાસસ્થાન: સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
       mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
       timeline: [
         { name: "ગણેશ સ્થાપના", time: "બપોરે ૩.૪૫ કલાકે", highlight: true },
@@ -137,14 +137,19 @@ const content = {
     locTitle: "શુભ સ્થળ",
     locSub: "Event Venues & Directions",
     loc1Name: "સર્જક ફાર્મ",
+    loc1Event: "પ્રસંગ: સંગીત",
     loc1Addr: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
     loc2Name: "અમારા નિવાસસ્થાને",
+    loc2Event: "પ્રસંગ: ગણેશ મુહૂર્ત",
     loc2Addr: "સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા, અમદાવાદ",
     locCarnivalName: "પૃથ્વી હોટેલ લોન",
+    locCarnivalEvent: "પ્રસંગ: કાર્નિવલ",
     locCarnivalAddr: "પૃથ્વી હોટેલ લોન, મણિનગર, અમદાવાદ",
     loc3Name: "વિવા-૨ ફાર્મ",
+    loc3Event: "પ્રસંગ: લગ્ન",
     loc3Addr: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
     locReceptionName: "શ્રીકુંજ મંડપમ",
+    locReceptionEvent: "પ્રસંગ: રિસેપ્શન",
     locReceptionAddr: "શ્રીકુંજ મંડપમ, ઇન્દ્રપ્રસ્થ-૨ ની સામે, શ્રેયસ ટેકરા, આંબાવાડી, અમદાવાદ-૩૮૦૦૧૫",
 
     // Lantern widget
@@ -315,14 +320,19 @@ const content = {
     locTitle: "Event Venues & Directions",
     locSub: "Easy Google Maps Navigation for all celebrations",
     loc1Name: "Sarjak Farm",
+    loc1Event: "Event: Sangeet",
     loc1Addr: "Sarjak Farm, Hathijan Circle, Ahmedabad",
     loc2Name: "At Our Residence",
+    loc2Event: "Event: Ganesh Muhurat",
     loc2Addr: "Sarovar Landmark, Gordhanwadi Cross Road, Kankaria, Ahmedabad",
     locCarnivalName: "Prithvi Hotel Lawn",
+    locCarnivalEvent: "Event: Carnival",
     locCarnivalAddr: "Prithvi Hotel Lawn, Maninagar, Ahmedabad",
     loc3Name: "Viva-2 Farm",
+    loc3Event: "Event: Wedding",
     loc3Addr: "Viva-2 Farm, Hathijan Circle, Ahmedabad",
     locReceptionName: "Shreekunj Mandapam",
+    locReceptionEvent: "Event: Reception",
     locReceptionAddr: "Shreekunj Mandapam, Opp. Indraprastha-2, Shreyas Tekra, Ambawadi, Ahmedabad-380015",
 
     // Lantern widget
@@ -2030,37 +2040,11 @@ export default function Home() {
               <div>
                 <span className="loc-day-tag">{t.day1.badge}</span>
                 <h4 className="loc-name">{t.loc1Name}</h4>
+                <p className="loc-event">{t.loc1Event}</p>
                 <p className="loc-addr">{t.loc1Addr}</p>
               </div>
               <a
                 href={t.day1.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-directions"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  style={{ width: "18px", height: "18px" }}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                <span>{t.viewMapBtn}</span>
-              </a>
-            </div>
-
-            {/* Day 2 Venue */}
-            <div className="loc-card">
-              <div>
-                <span className="loc-day-tag">{t.day2.badge}</span>
-                <h4 className="loc-name">{t.loc2Name}</h4>
-                <p className="loc-addr">{t.loc2Addr}</p>
-              </div>
-              <a
-                href={t.day2.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-directions"
@@ -2084,10 +2068,39 @@ export default function Home() {
               <div>
                 <span className="loc-day-tag">{t.carnival.badge}</span>
                 <h4 className="loc-name">{t.locCarnivalName}</h4>
+                <p className="loc-event">{t.locCarnivalEvent}</p>
                 <p className="loc-addr">{t.locCarnivalAddr}</p>
               </div>
               <a
                 href={t.carnival.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-directions"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  style={{ width: "18px", height: "18px" }}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+                <span>{t.viewMapBtn}</span>
+              </a>
+            </div>
+
+            {/* Day 2 Venue */}
+            <div className="loc-card">
+              <div>
+                <span className="loc-day-tag">{t.day2.badge}</span>
+                <h4 className="loc-name">{t.loc2Name}</h4>
+                <p className="loc-event">{t.loc2Event}</p>
+                <p className="loc-addr">{t.loc2Addr}</p>
+              </div>
+              <a
+                href={t.day2.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-directions"
@@ -2111,6 +2124,7 @@ export default function Home() {
               <div>
                 <span className="loc-day-tag">{t.day3.badge}</span>
                 <h4 className="loc-name">{t.loc3Name}</h4>
+                <p className="loc-event">{t.loc3Event}</p>
                 <p className="loc-addr">{t.loc3Addr}</p>
               </div>
               <a
@@ -2138,6 +2152,7 @@ export default function Home() {
               <div>
                 <span className="loc-day-tag">{t.reception.badge}</span>
                 <h4 className="loc-name">{t.locReceptionName}</h4>
+                <p className="loc-event">{t.locReceptionEvent}</p>
                 <p className="loc-addr">{t.locReceptionAddr}</p>
               </div>
               <a

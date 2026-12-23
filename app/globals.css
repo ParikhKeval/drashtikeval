@@ -2345,6 +2345,13 @@ body.envelope-locked {
   color: var(--twilight);
   margin-bottom: 4px;
 }
+.loc-event {
+  font-family: var(--font-guj);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--royal-plum);
+  margin-bottom: 4px;
+}
 .loc-addr {
   font-family: var(--font-guj);
   font-size: 0.98rem;
