@@ -137,19 +137,19 @@ const content = {
     locTitle: "શુભ સ્થળ",
     locSub: "Event Venues & Directions",
     loc1Name: "સર્જક ફાર્મ",
-    loc1Event: "પ્રસંગ: સંગીત",
+    loc1Event: "સંગીત",
     loc1Addr: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
     loc2Name: "અમારા નિવાસસ્થાને",
-    loc2Event: "પ્રસંગ: ગણેશ મુહૂર્ત",
+    loc2Event: "ગણેશ મુહૂર્ત",
     loc2Addr: "સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા, અમદાવાદ",
     locCarnivalName: "પૃથ્વી હોટેલ લોન",
-    locCarnivalEvent: "પ્રસંગ: કાર્નિવલ",
+    locCarnivalEvent: "કાર્નિવલ",
     locCarnivalAddr: "પૃથ્વી હોટેલ લોન, મણિનગર, અમદાવાદ",
     loc3Name: "વિવા-૨ ફાર્મ",
-    loc3Event: "પ્રસંગ: લગ્ન",
+    loc3Event: "લગ્ન",
     loc3Addr: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
     locReceptionName: "શ્રીકુંજ મંડપમ",
-    locReceptionEvent: "પ્રસંગ: રિસેપ્શન",
+    locReceptionEvent: "રિસેપ્શન",
     locReceptionAddr: "શ્રીકુંજ મંડપમ, ઇન્દ્રપ્રસ્થ-૨ ની સામે, શ્રેયસ ટેકરા, આંબાવાડી, અમદાવાદ-૩૮૦૦૧૫",
 
     // Lantern widget
@@ -320,19 +320,19 @@ const content = {
     locTitle: "Event Venues & Directions",
     locSub: "Easy Google Maps Navigation for all celebrations",
     loc1Name: "Sarjak Farm",
-    loc1Event: "Event: Sangeet",
+    loc1Event: "Sangeet",
     loc1Addr: "Sarjak Farm, Hathijan Circle, Ahmedabad",
     loc2Name: "At Our Residence",
-    loc2Event: "Event: Ganesh Muhurat",
+    loc2Event: "Ganesh Muhurat",
     loc2Addr: "Sarovar Landmark, Gordhanwadi Cross Road, Kankaria, Ahmedabad",
     locCarnivalName: "Prithvi Hotel Lawn",
-    locCarnivalEvent: "Event: Carnival",
+    locCarnivalEvent: "Carnival",
     locCarnivalAddr: "Prithvi Hotel Lawn, Maninagar, Ahmedabad",
     loc3Name: "Viva-2 Farm",
-    loc3Event: "Event: Wedding",
+    loc3Event: "Wedding",
     loc3Addr: "Viva-2 Farm, Hathijan Circle, Ahmedabad",
     locReceptionName: "Shreekunj Mandapam",
-    locReceptionEvent: "Event: Reception",
+    locReceptionEvent: "Reception",
     locReceptionAddr: "Shreekunj Mandapam, Opp. Indraprastha-2, Shreyas Tekra, Ambawadi, Ahmedabad-380015",
 
     // Lantern widget
@@ -1481,7 +1481,7 @@ export default function Home() {
             </div>
 
             <div className="inv-blessing-box rv d2 in">
-              <div className="inv-vishnu-shloka" style={{ whiteSpace: "pre-line", lineHeight: 1.75 }}>
+              <div className="inv-vishnu-shloka">
                 {t.vishnuShloka}
               </div>
               <p className="inv-prose">{t.vishnuMeaning}</p>
