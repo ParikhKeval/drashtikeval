@@ -2250,12 +2250,7 @@ body.envelope-locked {
   color: var(--twilight);
 }
 .ev-item-name.highlight {
-  color: var(--royal-plum);
   font-weight: 800;
-}
-.ev-item-name.highlight::after {
-  content: " ★";
-  color: var(--gold-lantern);
 }
 .ev-item-time {
   font-family: var(--font-guj);
@@ -2345,12 +2340,19 @@ body.envelope-locked {
   color: var(--twilight);
   margin-bottom: 4px;
 }
-.loc-event {
+.loc-event-tag {
+  display: inline-block;
+  background: rgba(217, 173, 98, 0.16);
+  border: 1px solid rgba(217, 173, 98, 0.4);
+  border-radius: 14px;
   font-family: var(--font-guj);
-  font-size: 0.9rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--royal-plum);
-  margin-bottom: 4px;
+  color: var(--twilight);
+  padding: 3px 10px;
+  margin-left: 6px;
+  margin-bottom: 6px;
+  vertical-align: middle;
 }
 .loc-addr {
   font-family: var(--font-guj);

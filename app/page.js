@@ -40,7 +40,7 @@ const content = {
     groomQuote: "“ગંભીર, સ્નેહી અને કર્તવ્યનિષ્ઠ • સાચા પ્રેમનો સંકલ્પ”",
     equationTitle: "Two Souls, One Sacred Bond",
     equationDesc: "લગ્ન એ બે દિલના પવિત્ર બંધનનો પ્રસંગ છે જે સ્વર્ગમાં નક્કી થાય છે અને પૃથ્વી પર ઉજવાય છે.\nઆ પવિત્ર સુવર્ણ સંધિને આપના સાંનિધ્યથી સ્મરણીય બનાવવા અને\nઅક્ષત પુષ્પથી વધાવવા આપને પધારવા અમારું સ્નેહ ભર્યું આમંત્રણ છે.",
-    equationTags: "શુભ વિવાહ • ૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ",
+    equationTags: "૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ",
 
     // Events
     eventsHeaderTitle: "માંગલિક પ્રસંગો",
@@ -97,7 +97,7 @@ const content = {
       ],
       quote: "પરિવાર અને મિત્રો સાથે આનંદ, રમતો અને યાદગાર ક્ષણોનો ઉત્સવ!",
       backTitle: "ફૂલ, ફન અને ફેસ્ટિવિટીઝ",
-      backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories from 9:30 AM onwards.",
+      backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories.",
     },
 
     day3: {
@@ -223,7 +223,7 @@ const content = {
     groomQuote: "“Dignified, caring, and devoted • A promise of enduring love”",
     equationTitle: "Two Souls, One Sacred Bond",
     equationDesc: "Marriage is the sacred bond of two hearts, made in heaven and celebrated on earth.\nWe warmly invite you to grace this golden occasion with your presence\nand shower the couple with your blessings and flowers.",
-    equationTags: "Shubh Vivah • 26 to 29 January 2027 • Ahmedabad",
+    equationTags: "26 to 29 January 2027 • Ahmedabad",
 
     // Events
     eventsHeaderTitle: "Wedding Events Schedule",
@@ -237,7 +237,7 @@ const content = {
       badge: "DAY 1",
       title: "Shaam Shaandar",
       date: "Tuesday, 26 January 2027",
-      venueLabel: "Auspicious Venue",
+      venueLabel: "Celebration Venue",
       venueName: "Sarjak Farm, Hathijan Circle, Ahmedabad",
       mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
       timeline: [
@@ -280,7 +280,7 @@ const content = {
       ],
       quote: "A joyful morning of laughter, playful games, and vibrant memories with family & friends!",
       backTitle: "Phool, Fun and Festivities",
-      backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories from 9:30 AM onwards.",
+      backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories.",
     },
 
     day3: {
@@ -347,7 +347,7 @@ const content = {
     rsvpTitle: "R S V P",
     rsvpSub: "Confirm Your Presence & Warm Wishes",
     rsvpNameLabel: "Your Full Name *",
-    rsvpNamePlaceholder: "e.g. Mr. Hiteshbhai Patel",
+    rsvpNamePlaceholder: "e.g. Mr. Nimish Shah",
     rsvpAttendLabel: "Will you attend?",
     rsvpAttendYes: "Joyfully Accept",
     rsvpAttendNo: "Regretfully Decline",
@@ -1493,8 +1493,8 @@ export default function Home() {
                 <div className="cd-wrap date-reveal-card">
                   <div className="cd-label">
                     {lang === "gu"
-                      ? "✨ શુભ વિવાહ મહોત્સવ ✨"
-                      : "✨ AUSPICIOUS WEDDING DATE ✨"}
+                      ? "લગ્નની તારીખ"
+                      : "WEDDING DATE"}
                   </div>
                   <div className="date-reveal-main">
                     {lang === "gu" ? "૨૮ જાન્યુઆરી ૨૦૨૭" : "28 January 2027"}
@@ -2039,8 +2039,8 @@ export default function Home() {
             <div className="loc-card">
               <div>
                 <span className="loc-day-tag">{t.day1.badge}</span>
+                <span className="loc-event-tag">{t.loc1Event}</span>
                 <h4 className="loc-name">{t.loc1Name}</h4>
-                <p className="loc-event">{t.loc1Event}</p>
                 <p className="loc-addr">{t.loc1Addr}</p>
               </div>
               <a
@@ -2067,8 +2067,8 @@ export default function Home() {
             <div className="loc-card">
               <div>
                 <span className="loc-day-tag">{t.carnival.badge}</span>
+                <span className="loc-event-tag">{t.locCarnivalEvent}</span>
                 <h4 className="loc-name">{t.locCarnivalName}</h4>
-                <p className="loc-event">{t.locCarnivalEvent}</p>
                 <p className="loc-addr">{t.locCarnivalAddr}</p>
               </div>
               <a
@@ -2095,8 +2095,8 @@ export default function Home() {
             <div className="loc-card">
               <div>
                 <span className="loc-day-tag">{t.day2.badge}</span>
+                <span className="loc-event-tag">{t.loc2Event}</span>
                 <h4 className="loc-name">{t.loc2Name}</h4>
-                <p className="loc-event">{t.loc2Event}</p>
                 <p className="loc-addr">{t.loc2Addr}</p>
               </div>
               <a
@@ -2123,8 +2123,8 @@ export default function Home() {
             <div className="loc-card">
               <div>
                 <span className="loc-day-tag">{t.day3.badge}</span>
+                <span className="loc-event-tag">{t.loc3Event}</span>
                 <h4 className="loc-name">{t.loc3Name}</h4>
-                <p className="loc-event">{t.loc3Event}</p>
                 <p className="loc-addr">{t.loc3Addr}</p>
               </div>
               <a
@@ -2151,8 +2151,8 @@ export default function Home() {
             <div className="loc-card loc-card-reception">
               <div>
                 <span className="loc-day-tag">{t.reception.badge}</span>
+                <span className="loc-event-tag">{t.locReceptionEvent}</span>
                 <h4 className="loc-name">{t.locReceptionName}</h4>
-                <p className="loc-event">{t.locReceptionEvent}</p>
                 <p className="loc-addr">{t.locReceptionAddr}</p>
               </div>
               <a
