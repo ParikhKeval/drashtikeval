@@ -56,7 +56,7 @@ const content = {
       title: "શામ શાનદાર",
       date: "તા. ૨૬ જાન્યુઆરી ૨૦૨૭, મંગળવાર",
       venueLabel: "શુભ સ્થળ",
-      venueName: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
+      venueName: "સર્જક ફાર્મ (નીલકંઠ ફાર્મની અંદર), હાથીજણ સર્કલ, અમદાવાદ",
       mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
       timeline: [
         { name: "પ્રસંગનો પ્રારંભ", time: "સાંજે ૬.૦૦ વાગ્યે", highlight: false },
@@ -134,7 +134,7 @@ const content = {
     locSub: "Event Venues & Directions",
     loc1Name: "સર્જક ફાર્મ",
     loc1Event: "સંગીત",
-    loc1Addr: "સર્જક ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
+    loc1Addr: "સર્જક ફાર્મ (નીલકંઠ ફાર્મની અંદર), હાથીજણ સર્કલ, અમદાવાદ",
     loc2Name: "અમારા નિવાસસ્થાને",
     loc2Event: "ગણેશ મુહૂર્ત",
     loc2Addr: "સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા, અમદાવાદ",
@@ -232,7 +232,7 @@ const content = {
       title: "Shaam Shaandar",
       date: "Tuesday, 26 January 2027",
       venueLabel: "Celebration Venue",
-      venueName: "Sarjak Farm, Hathijan Circle, Ahmedabad",
+      venueName: "Sarjak Farm (inside Nilkanth Farm), Hathijan Circle, Ahmedabad",
       mapUrl: "https://maps.google.com/?q=Sarjak+Farm+Hathijan+Circle+Ahmedabad",
       timeline: [
         { name: "Event Commences", time: "6:00 PM", highlight: false },
@@ -310,7 +310,7 @@ const content = {
     locSub: "Easy Google Maps Navigation for all celebrations",
     loc1Name: "Sarjak Farm",
     loc1Event: "Sangeet",
-    loc1Addr: "Sarjak Farm, Hathijan Circle, Ahmedabad",
+    loc1Addr: "Sarjak Farm (inside Nilkanth Farm), Hathijan Circle, Ahmedabad",
     loc2Name: "At Our Residence",
     loc2Event: "Ganesh Muhurat",
     loc2Addr: "Sarovar Landmark, Gordhanwadi Cross Road, Kankaria, Ahmedabad",
@@ -1236,6 +1236,12 @@ export default function Home() {
           English
         </button>
       </aside>
+
+      {!showEnvelopeModal && (
+        <div className="brand-logo-fixed" aria-hidden="true">
+          <img src="/assets/drashti-keval-logo.png" alt="" />
+        </div>
+      )}
 
       {/* =====================================================================
            1. RESPONSIVE ROYAL ENVELOPE ENTRANCE (Smooth Fade-out on Open)
