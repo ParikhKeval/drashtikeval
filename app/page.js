@@ -753,6 +753,8 @@ export default function Home() {
   );
   const visibleEventIds = eventGroup ? eventPresets[eventGroup] || [] : [];
   const isEventVisible = (eventId) => visibleEventIds.includes(eventId);
+  const isSangeetOnly = eventGroup === "sangeet";
+  const sangeetDateLabel = lang === "gu" ? "૨૬ જાન્યુઆરી" : "26th of January";
 
   useEffect(() => {
     const requestedToken = new URLSearchParams(window.location.search).get("invite");
@@ -1505,31 +1507,33 @@ export default function Home() {
               <p className="inv-prose">{t.vishnuMeaning}</p>
             </div>
 
-            {/* Scratch-to-Reveal Wedding Date inside Opening Card */}
-            <div className="rv d3 in hero-scratch-wrap" style={{ marginTop: "22px" }}>
-              <ScratchCard lang={lang}>
-                <div className="cd-wrap date-reveal-card">
-                  <div className="cd-label">
-                    {lang === "gu"
-                      ? "લગ્નની તારીખ"
-                      : "WEDDING DATE"}
-                  </div>
-                  <div className="date-reveal-main">
-                    {lang === "gu" ? "૨૮ જાન્યુઆરી ૨૦૨૭" : "28 January 2027"}
-                  </div>
-                  <div className="date-reveal-day">
-                    {lang === "gu"
-                      ? "ગુરુવાર • પોષ સુદ ૭, સંવત ૨૦૮૩"
-                      : "Thursday • Posh Sud 7, Samvat 2083"}
-                  </div>
-                  <div className="date-reveal-meta">
-                    {lang === "gu"
-                      ? "૨૬ – ૨૯ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત"
-                      : "Four Days of Celebrations: Jan 26 – 29, 2027 • Ahmedabad"}
-                  </div>
+            {eventGroup !== null && !isSangeetOnly && (
+              <>
+                {/* Scratch-to-Reveal Wedding Date inside Opening Card */}
+                <div className="rv d3 in hero-scratch-wrap" style={{ marginTop: "22px" }}>
+                  <ScratchCard lang={lang}>
+                    <div className="cd-wrap date-reveal-card">
+                      <div className="cd-label">
+                        {lang === "gu" ? "લગ્નની તારીખ" : "WEDDING DATE"}
+                      </div>
+                      <div className="date-reveal-main">
+                        {lang === "gu" ? "૨૮ જાન્યુઆરી ૨૦૨૭" : "28 January 2027"}
+                      </div>
+                      <div className="date-reveal-day">
+                        {lang === "gu"
+                          ? "ગુરુવાર • પોષ સુદ ૭, સંવત ૨૦૮૩"
+                          : "Thursday • Posh Sud 7, Samvat 2083"}
+                      </div>
+                      <div className="date-reveal-meta">
+                        {lang === "gu"
+                          ? "૨૬ – ૨૯ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત"
+                          : "Four Days of Celebrations: Jan 26 – 29, 2027 • Ahmedabad"}
+                      </div>
+                    </div>
+                  </ScratchCard>
                 </div>
-              </ScratchCard>
-            </div>
+              </>
+            )}
           </div>
         </section>
 
@@ -1540,7 +1544,11 @@ export default function Home() {
             <div className="eq-text-wrap">
               <div className="eq-title">{t.equationTitle}</div>
               <div className="eq-desc">{t.equationDesc}</div>
-              <div className="eq-tags">{t.equationTags}</div>
+              <div className="eq-tags">
+                {isSangeetOnly
+                  ? `${sangeetDateLabel} • ${lang === "gu" ? "અમદાવાદ" : "Ahmedabad"}`
+                  : t.equationTags}
+              </div>
             </div>
             <div className="eq-symbol">⚜️</div>
           </div>
@@ -1564,7 +1572,13 @@ export default function Home() {
               <i></i>
             </div>
             <h3 className="events-main-title">{t.eventsHeaderTitle}</h3>
-            <p className="events-main-sub">{t.eventsHeaderSub}</p>
+            <p className="events-main-sub">
+              {isSangeetOnly
+                ? lang === "gu"
+                  ? "સંગીત અને ગરબાની યાદગાર સાંજ"
+                  : "A Night of Music, Garba & Celebration"
+                : t.eventsHeaderSub}
+            </p>
             <div className="events-interactive-hint">
               <span>{t.cardsHint}</span>
             </div>
@@ -1599,11 +1613,15 @@ export default function Home() {
                   style={{ backgroundImage: "url('/assets/card_day1_sangeet.webp')" }}
                 >
                   <div className="artwork-top-bar">
-                    <span className="ev-day-pill day1-badge">
-                      <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                      {t.day1.badge}
+                    {!isSangeetOnly && (
+                      <span className="ev-day-pill day1-badge">
+                        <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
+                        {t.day1.badge}
+                      </span>
+                    )}
+                    <span className="artwork-date-pill">
+                      {isSangeetOnly ? sangeetDateLabel : t.day1.date}
                     </span>
-                    <span className="artwork-date-pill">{t.day1.date}</span>
                   </div>
 
                   <div className="artwork-center-caption">
@@ -1622,12 +1640,16 @@ export default function Home() {
                 {/* BACK FACE: Ceremony & Event Details (Revealed on tap) */}
                 <div className="event-face details-face">
                   <div className="ev-header-wrap">
-                    <span className="ev-day-pill day1-badge">
-                      <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                      {t.day1.badge}
-                    </span>
+                    {!isSangeetOnly && (
+                      <span className="ev-day-pill day1-badge">
+                        <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
+                        {t.day1.badge}
+                      </span>
+                    )}
                     <h4 className="ev-title">{t.day1.title}</h4>
-                    <div className="ev-date-line">{t.day1.date}</div>
+                    <div className="ev-date-line">
+                      {isSangeetOnly ? sangeetDateLabel : t.day1.date}
+                    </div>
                   </div>
 
                   <div className="ev-venue-box">
@@ -2060,7 +2082,7 @@ export default function Home() {
             {/* Day 1 Venue */}
             <div className="loc-card" style={{ display: isEventVisible("sangeet") ? undefined : "none" }}>
               <div>
-                <span className="loc-day-tag">{t.day1.badge}</span>
+                {!isSangeetOnly && <span className="loc-day-tag">{t.day1.badge}</span>}
                 <span className="loc-event-tag">{t.loc1Event}</span>
                 <h4 className="loc-name">{t.loc1Name}</h4>
                 <p className="loc-addr">{t.loc1Addr}</p>
@@ -2242,7 +2264,11 @@ export default function Home() {
               </div>
             </div>
 
-            <p className="cd-sub-caption">{t.countdownSub}</p>
+            <p className="cd-sub-caption">
+              {isSangeetOnly
+                ? `${sangeetDateLabel} • ${lang === "gu" ? "શામ શાનદાર આરંભ" : "Shaam Shaandar begins"}`
+                : t.countdownSub}
+            </p>
           </div>
         </section>
 
@@ -2357,7 +2383,9 @@ export default function Home() {
               {rsvpAttending === "yes" && (
                 <>
                   <div className="form-group">
-                    <label className="form-label">Which events will you be joining?</label>
+                    {!isSangeetOnly && (
+                      <label className="form-label">Which events will you be joining?</label>
+                    )}
                     <div className="rsvp-events-grid">
                       {rsvpEventOptions
                         .filter(({ eventId }) => isEventVisible(eventId))
@@ -2365,40 +2393,67 @@ export default function Home() {
                           const checked = selectedEvents.includes(evName);
                           return (
                             <div className="rsvp-event-option" key={eventId}>
-                              <label className={`rsvp-event-chip ${checked ? "selected" : ""}`}>
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={() => toggleRsvpEvent(evName)}
-                                />
-                                <span className="rsvp-event-check" aria-hidden="true">
-                                  {checked ? "✓" : ""}
-                                </span>
-                                <span>{evName}</span>
-                              </label>
-                              {checked && (
+                              {isSangeetOnly ? (
                                 <div className="rsvp-event-attendees">
-                                  <span>Guests attending {evName}</span>
+                                  <span>Number of guests</span>
                                   <div className="stepper-wrap">
                                     <button
                                       type="button"
                                       className="btn-step"
                                       onClick={() => adjustEventGuestCount(eventId, -1)}
-                                      aria-label={`Decrease guests for ${evName}`}
+                                      aria-label="Decrease guest count"
                                     >
                                       −
                                     </button>
-                                    <span className="guest-num">{guestCountsByEvent[eventId]}</span>
+                                    <span className="guest-num">{guestCountsByEvent[eventId] || 1}</span>
                                     <button
                                       type="button"
                                       className="btn-step"
                                       onClick={() => adjustEventGuestCount(eventId, 1)}
-                                      aria-label={`Increase guests for ${evName}`}
+                                      aria-label="Increase guest count"
                                     >
                                       +
                                     </button>
                                   </div>
                                 </div>
+                              ) : (
+                                <>
+                                  <label className={`rsvp-event-chip ${checked ? "selected" : ""}`}>
+                                    <input
+                                      type="checkbox"
+                                      checked={checked}
+                                      onChange={() => toggleRsvpEvent(evName)}
+                                    />
+                                    <span className="rsvp-event-check" aria-hidden="true">
+                                      {checked ? "✓" : ""}
+                                    </span>
+                                    <span>{evName}</span>
+                                  </label>
+                                  {checked && (
+                                    <div className="rsvp-event-attendees">
+                                      <span>Guests attending {evName}</span>
+                                      <div className="stepper-wrap">
+                                        <button
+                                          type="button"
+                                          className="btn-step"
+                                          onClick={() => adjustEventGuestCount(eventId, -1)}
+                                          aria-label={`Decrease guests for ${evName}`}
+                                        >
+                                          −
+                                        </button>
+                                        <span className="guest-num">{guestCountsByEvent[eventId]}</span>
+                                        <button
+                                          type="button"
+                                          className="btn-step"
+                                          onClick={() => adjustEventGuestCount(eventId, 1)}
+                                          aria-label={`Increase guests for ${evName}`}
+                                        >
+                                          +
+                                        </button>
+                                      </div>
+                                    </div>
+                                  )}
+                                </>
                               )}
                             </div>
                           );
@@ -2449,7 +2504,11 @@ export default function Home() {
 
           <div className="ty-couple-sig">{t.footNames}</div>
           <div className="foot-shloka">{t.footShloka}</div>
-          <p className="foot-copy">{t.footCopy}</p>
+          <p className="foot-copy">
+            {isSangeetOnly
+              ? `${sangeetDateLabel} • ${lang === "gu" ? "અમદાવાદ, ગુજરાત" : "Ahmedabad, Gujarat"}`
+              : t.footCopy}
+          </p>
 
           <div className="ty-divider" aria-hidden="true">
             <span></span>
@@ -2479,12 +2538,20 @@ export default function Home() {
             <a
               href={`https://wa.me/?text=${encodeURIComponent(
                 lang === "gu"
-                  ? `✨ દ્રષ્ટિ અને કેવલના શુભ લગ્નનું નિમંત્રણ (૨૬-૨૯ જાન્યુઆરી ૨૦૨૭) જોવા માટે લિંક ખોલો: ${
-                      typeof window !== "undefined" ? window.location.origin : ""
-                    }`
-                  : `✨ You're invited to the wedding of Drashti & Keval (Jan 26–29, 2027)! Open invitation: ${
-                      typeof window !== "undefined" ? window.location.origin : ""
-                    }`
+                  ? isSangeetOnly
+                    ? `✨ શામ શાનદાર માટેનું નિમંત્રણ (${sangeetDateLabel}) જોવા માટે લિંક ખોલો: ${
+                        typeof window !== "undefined" ? window.location.origin : ""
+                      }`
+                    : `✨ દ્રષ્ટિ અને કેવલના શુભ લગ્નનું નિમંત્રણ (૨૬-૨૯ જાન્યુઆરી ૨૦૨૭) જોવા માટે લિંક ખોલો: ${
+                        typeof window !== "undefined" ? window.location.origin : ""
+                      }`
+                  : isSangeetOnly
+                    ? `✨ You're invited to Shaam Shaandar on ${sangeetDateLabel}! Open invitation: ${
+                        typeof window !== "undefined" ? window.location.origin : ""
+                      }`
+                    : `✨ You're invited to the wedding of Drashti & Keval (Jan 26–29, 2027)! Open invitation: ${
+                        typeof window !== "undefined" ? window.location.origin : ""
+                      }`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -2496,11 +2563,17 @@ export default function Home() {
 
             <a
               href={`mailto:?subject=${encodeURIComponent(
-                "Wedding Invitation — Drashti & Keval"
+                isSangeetOnly
+                  ? "Sangeet Invitation — Drashti & Keval"
+                  : "Wedding Invitation — Drashti & Keval"
               )}&body=${encodeURIComponent(
-                `We warmly invite you to celebrate the wedding of Drashti & Keval (Jan 26–29, 2027, Ahmedabad).\n\nView invitation: ${
-                  typeof window !== "undefined" ? window.location.origin : ""
-                }`
+                isSangeetOnly
+                  ? `We warmly invite you to Shaam Shaandar on 26th of January in Ahmedabad.\n\nView invitation: ${
+                      typeof window !== "undefined" ? window.location.origin : ""
+                    }`
+                  : `We warmly invite you to celebrate the wedding of Drashti & Keval (Jan 26–29, 2027, Ahmedabad).\n\nView invitation: ${
+                      typeof window !== "undefined" ? window.location.origin : ""
+                    }`
               )}`}
               className="ty-share-pill"
             >
