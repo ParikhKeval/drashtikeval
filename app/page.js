@@ -8,7 +8,6 @@ import { eventPresets, invitationGroups, rsvpEventOptions } from "../lib/event-p
 const content = {
   gu: {
     langLabel: "ગુજરાતી",
-    skipIntro: "સ્કીપ ઇન્ટ્રો ✕",
     towerTheme: "A Tale Written in Golden Light",
     towerCouple: "Drashti & Keval",
     shloka: "॥ श्री गणेशाय नमः ॥  ✦  ॥ श्रीनाथजी बावा प्रसन्नोस्तु ॥",
@@ -184,7 +183,6 @@ const content = {
 
   en: {
     langLabel: "English",
-    skipIntro: "Skip Intro ✕",
     towerTheme: "A Tale Written in Golden Light",
     towerCouple: "Drashti & Keval",
     shloka: "॥ श्री गणेशाय नमः ॥  ✦  ॥ श्रीनाथजी बावा प्रसन्नोस्तु ॥",
@@ -1237,11 +1235,9 @@ export default function Home() {
         </button>
       </aside>
 
-      {!showEnvelopeModal && (
-        <div className="brand-logo-fixed" aria-hidden="true">
-          <img src="/assets/drashti-keval-logo.png" alt="" />
-        </div>
-      )}
+      <div className="brand-logo-fixed" aria-hidden="true">
+        <img src="/assets/drashti-keval-logo.png" alt="" />
+      </div>
 
       {/* =====================================================================
            1. RESPONSIVE ROYAL ENVELOPE ENTRANCE (Smooth Fade-out on Open)
@@ -1253,19 +1249,6 @@ export default function Home() {
           role="dialog"
           aria-label="Royal Wedding Envelope Entrance"
         >
-          {/* SKIP INTRO BUTTON */}
-          <button
-            type="button"
-            className="btn-skip-intro"
-            onClick={(e) => {
-              e.stopPropagation();
-              openFullInvitationDirect();
-            }}
-            aria-label="Skip directly to invitation"
-          >
-            {t.skipIntro}
-          </button>
-
           {/* VERTICAL POCKET-FOLD ENVELOPE */}
           <div
             className={`envelope-scene-wrap ${isZooming ? "opening" : ""}`}
@@ -1581,7 +1564,7 @@ export default function Home() {
             <p className="events-main-sub">
               {isSangeetOnly
                 ? lang === "gu"
-                  ? "સંગીત અને ગરબાની યાદગાર સાંજ"
+                  ? "લગ્નની પૂર્વ સંધ્યાએ યોજેલ સંગીતમય સાંજ"
                   : "A Night of Music, Garba & Celebration"
                 : t.eventsHeaderSub}
             </p>
@@ -2089,7 +2072,7 @@ export default function Home() {
             <div className="loc-card" style={{ display: isEventVisible("sangeet") ? undefined : "none" }}>
               <div>
                 {!isSangeetOnly && <span className="loc-day-tag">{t.day1.badge}</span>}
-                <span className="loc-event-tag">{t.loc1Event}</span>
+                {!isSangeetOnly && <span className="loc-event-tag">{t.loc1Event}</span>}
                 <h4 className="loc-name">{t.loc1Name}</h4>
                 <p className="loc-addr">{t.loc1Addr}</p>
               </div>
