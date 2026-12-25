@@ -30,7 +30,7 @@ const content = {
     brideName: "Drashti",
     brideBadge: "THE BRIDE • કન્યા 👑",
     brideRel: "",
-    brideParents: "અ.સૌ. પ્‍રાપ્તિ તથા ચિ. નિમિષ રજનિકાંત શાહની લાડકી દિકરી",
+    brideParents: "અ.સૌ. પ્રાપ્‍તિ તથા ચિ. નિમિષ રજનિકાંત શાહની લાડકી દિકરી",
     brideParentsSub: "(Mrs. Prapti & Mr. Nimish Rajnikant Shah)",
     brideQuote: "“સદા સ્મિત વેરતી, સંસ્કારોથી શોભતી • પ્રભુની પવિત્ર કૃપા”",
     groomName: "Keval",
@@ -1341,7 +1341,7 @@ export default function Home() {
                 <div className="env-pocket-script">together</div>
               </div>
 
-              {/* Sculpted Rose-Gold Wax Seal with D | K Monogram */}
+              {/* Sculpted Rose-Gold Wax Seal with the floral monogram */}
               <div className="env-wax-seal" aria-hidden="true">
                 <svg viewBox="0 0 100 100">
                   <defs>
@@ -1359,7 +1359,7 @@ export default function Home() {
                   />
                   <circle cx="50" cy="50" r="33" fill="none" stroke="rgba(255,244,246,0.45)" strokeWidth="1.4" />
                 </svg>
-                <span className="env-wax-monogram">D | K</span>
+                <img src="/assets/drashti-keval-logo.png" alt="" className="env-wax-logo" />
               </div>
             </div>
           </div>
@@ -2436,9 +2436,7 @@ export default function Home() {
 
         {/* THANK YOU & SHARE FOOTER (Dravida-Darshan inspired in Tangled Theme) */}
         <footer className="site-footer rv">
-          <div className="ty-monogram" aria-hidden="true">
-            <div className="ty-monogram-inner">DK</div>
-          </div>
+          <img src="/assets/drashti-keval-logo.png" alt="" className="ty-logo" />
 
           <h3 className="ty-heading">
             {lang === "gu" ? "હાર્દિક આભાર" : "Thank You"}
