@@ -3,6 +3,22 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
+import { invitationGroups, rsvpEventOptions } from "../../lib/event-presets";
+
+const rsvpEventColumns = rsvpEventOptions.map(({ eventId, label, reportLabel }) => ({
+  id: eventId,
+  label: reportLabel,
+  rsvpLabel: label,
+}));
+
+const getEventGuestCount = (rsvp, eventId) => {
+  const savedCount = rsvp.event_guest_counts?.[eventId];
+  if (savedCount !== undefined && savedCount !== null) return Number(savedCount) || 0;
+
+  const event = rsvpEventColumns.find(({ id }) => id === eventId);
+  const legacyEvents = rsvp.blessing_message?.match(/\[Events: ([^\]]*)\]/)?.[1]?.split(", ") || [];
+  return legacyEvents.includes(event?.rsvpLabel) ? Number(rsvp.guests_count) || 1 : 0;
+};
 
 export default function AdminPage() {
   const [session, setSession] = useState(null);
@@ -28,6 +44,7 @@ export default function AdminPage() {
   const [waName, setWaName] = useState("");
   const [waPhone, setWaPhone] = useState("");
   const [waLang, setWaLang] = useState("gu");
+  const [waEventGroup, setWaEventGroup] = useState("all");
   const [waSending, setWaSending] = useState(false);
   const [copiedMsg, setCopiedMsg] = useState(false);
   const [siteOrigin, setSiteOrigin] = useState("https://drashtikeval.vercel.app");
@@ -110,17 +127,18 @@ export default function AdminPage() {
     return digits;
   };
 
-  const buildPersonalizedUrl = (name, lang) => {
+  const buildPersonalizedUrl = (name, lang, eventGroup) => {
     const cleanName = (name || "").trim();
     const params = new URLSearchParams();
     if (cleanName) params.set("guest", cleanName);
     if (lang) params.set("lang", lang);
+    params.set("group", eventGroup);
     return `${siteOrigin}/?${params.toString()}`;
   };
 
-  const buildWhatsAppMessage = (name, lang) => {
+  const buildWhatsAppMessage = (name, lang, eventGroup) => {
     const guestTitle = (name || "").trim() || (lang === "gu" ? "સ્નેહીશ્રી" : "Dear Guest");
-    const inviteUrl = buildPersonalizedUrl(name, lang);
+    const inviteUrl = buildPersonalizedUrl(name, lang, eventGroup);
 
     if (lang === "gu") {
       return (
@@ -168,6 +186,7 @@ export default function AdminPage() {
             guest_name: waName.trim(),
             phone_number: formattedPhone,
             language: waLang,
+            event_group: waEventGroup,
           },
         ])
         .select();
@@ -181,7 +200,7 @@ export default function AdminPage() {
       setWaSending(false);
     }
 
-    const message = buildWhatsAppMessage(waName, waLang);
+    const message = buildWhatsAppMessage(waName, waLang, waEventGroup);
     const waUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
 
@@ -190,7 +209,7 @@ export default function AdminPage() {
   };
 
   const handleCopyMessage = async () => {
-    const msg = buildWhatsAppMessage(waName, waLang);
+    const msg = buildWhatsAppMessage(waName, waLang, waEventGroup);
     await navigator.clipboard.writeText(msg);
     setCopiedMsg(true);
     setTimeout(() => setCopiedMsg(false), 2000);
@@ -209,11 +228,17 @@ export default function AdminPage() {
   };
 
   const exportRsvpsCsv = () => {
-    const headers = ["Guest Name", "Attending", "Guests Count", "Blessing Message", "Submitted At"];
+    const headers = [
+      "Guest Name",
+      "Attending",
+      ...rsvpEventColumns.map(({ label }) => `${label} Guests`),
+      "Blessing Message",
+      "Submitted At",
+    ];
     const rows = rsvps.map((r) => [
       `"${(r.guest_name || "").replace(/"/g, '""')}"`,
       r.attending === "yes" ? "Yes" : "No",
-      r.guests_count,
+      ...rsvpEventColumns.map((event) => getEventGuestCount(r, event.id)),
       `"${(r.blessing_message || "").replace(/"/g, '""')}"`,
       new Date(r.created_at).toLocaleString(),
     ]);
@@ -231,6 +256,10 @@ export default function AdminPage() {
   const attendingRsvps = rsvps.filter((r) => r.attending === "yes");
   const declinedRsvps = rsvps.filter((r) => r.attending === "no");
   const totalHeadcount = attendingRsvps.reduce((sum, r) => sum + (Number(r.guests_count) || 1), 0);
+  const eventHeadcounts = rsvpEventColumns.map((event) => ({
+    ...event,
+    count: attendingRsvps.reduce((sum, r) => sum + getEventGuestCount(r, event.id), 0),
+  }));
 
   const filteredRsvps = rsvps.filter((r) => {
     const matchesStatus = rsvpFilter === "all" || r.attending === rsvpFilter;
@@ -388,7 +417,7 @@ export default function AdminPage() {
             <div className="adm-panel">
               <h2 className="adm-panel-title">📲 Send Personalized WhatsApp Invitation</h2>
               <p className="adm-panel-desc">
-                Enter the guest&apos;s name and WhatsApp number. Clicking send will record the invite and open WhatsApp with a personalized invitation link that greets them by name!
+                Enter the guest&apos;s name and WhatsApp number, then choose which event cards they should receive. The invitation link greets them by name and shows that event group.
               </p>
 
               <form onSubmit={handleSendWhatsApp} className="adm-form">
@@ -437,6 +466,19 @@ export default function AdminPage() {
                   </div>
                 </div>
 
+                <div className="adm-field">
+                  <label htmlFor="waEventGroup">Event Group</label>
+                  <select
+                    id="waEventGroup"
+                    value={waEventGroup}
+                    onChange={(e) => setWaEventGroup(e.target.value)}
+                  >
+                    {invitationGroups.map(({ id, label }) => (
+                      <option key={id} value={id}>{label}</option>
+                    ))}
+                  </select>
+                </div>
+
                 <div className="adm-wa-actions">
                   <button type="submit" className="adm-btn-whatsapp" disabled={waSending}>
                     {waSending ? "Preparing..." : "📲 Send on WhatsApp"}
@@ -451,11 +493,11 @@ export default function AdminPage() {
             <div className="adm-panel">
               <h2 className="adm-panel-title">💬 Live Message Preview</h2>
               <div className="adm-wa-preview">
-                <pre>{buildWhatsAppMessage(waName, waLang)}</pre>
+                <pre>{buildWhatsAppMessage(waName, waLang, waEventGroup)}</pre>
               </div>
               <div className="adm-url-preview">
                 <span>Personalized Link:</span>
-                <code>{buildPersonalizedUrl(waName, waLang)}</code>
+                <code>{buildPersonalizedUrl(waName, waLang, waEventGroup)}</code>
               </div>
             </div>
 
@@ -472,6 +514,7 @@ export default function AdminPage() {
                         <th>Guest Name</th>
                         <th>Phone Number</th>
                         <th>Language</th>
+                        <th>Event Group</th>
                         <th>Sent At</th>
                         <th>Actions</th>
                       </tr>
@@ -486,11 +529,15 @@ export default function AdminPage() {
                               {inv.language === "gu" ? "ગુજરાતી" : "English"}
                             </span>
                           </td>
+                          <td>
+                            {invitationGroups.find(({ id }) => id === (inv.event_group || "all"))?.label ||
+                              invitationGroups[0].label}
+                          </td>
                           <td>{new Date(inv.sent_at).toLocaleString()}</td>
                           <td className="adm-td-actions">
                             <a
                               href={`https://wa.me/${inv.phone_number}?text=${encodeURIComponent(
-                                buildWhatsAppMessage(inv.guest_name, inv.language)
+                                buildWhatsAppMessage(inv.guest_name, inv.language, inv.event_group || "all")
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -559,6 +606,15 @@ export default function AdminPage() {
               </div>
             </div>
 
+            <div className="adm-event-totals" aria-label="Confirmed guests by event">
+              {eventHeadcounts.map(({ id, label, count }) => (
+                <div className="adm-event-total" key={id}>
+                  <span>{label}</span>
+                  <strong>{count}</strong>
+                </div>
+              ))}
+            </div>
+
             {filteredRsvps.length === 0 ? (
               <p className="adm-empty">No RSVPs found matching your criteria.</p>
             ) : (
@@ -568,7 +624,7 @@ export default function AdminPage() {
                     <tr>
                       <th>Guest Name</th>
                       <th>Status</th>
-                      <th>Guests</th>
+                      <th>Guests by Event</th>
                       <th>Blessing / Message</th>
                       <th>Submitted</th>
                       <th>Action</th>
@@ -583,7 +639,21 @@ export default function AdminPage() {
                             {r.attending === "yes" ? "✓ Attending" : "✕ Declined"}
                           </span>
                         </td>
-                        <td>{r.attending === "yes" ? r.guests_count : "—"}</td>
+                        <td>
+                          {r.attending === "yes" ? (
+                            <div className="adm-event-count-list">
+                              {rsvpEventColumns
+                                .filter((event) => getEventGuestCount(r, event.id) > 0)
+                                .map((event) => (
+                                  <div key={event.id}>
+                                    {event.label}: {getEventGuestCount(r, event.id)}
+                                  </div>
+                                ))}
+                            </div>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
                         <td className="adm-msg-cell">{r.blessing_message || "—"}</td>
                         <td>{new Date(r.created_at).toLocaleString()}</td>
                         <td>
@@ -704,7 +774,8 @@ const styles = `
     font-weight: 600;
     color: #f8c96a;
   }
-  .adm-field input {
+  .adm-field input,
+  .adm-field select {
     background: rgba(20, 10, 32, 0.85);
     border: 1.2px solid rgba(217, 173, 98, 0.45);
     border-radius: 10px;
@@ -713,7 +784,12 @@ const styles = `
     font-size: 0.96rem;
     outline: none;
   }
-  .adm-field input:focus {
+  .adm-field select {
+    color-scheme: dark;
+    cursor: pointer;
+  }
+  .adm-field input:focus,
+  .adm-field select:focus {
     border-color: #f8c96a;
     box-shadow: 0 0 0 3px rgba(248, 201, 106, 0.18);
   }
@@ -1006,6 +1082,31 @@ const styles = `
     flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 16px;
+  }
+  .adm-event-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .adm-event-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(36, 21, 56, 0.65);
+    border: 1px solid rgba(217, 173, 98, 0.25);
+    border-radius: 10px;
+    color: #e5d5f0;
+    font-size: 0.85rem;
+  }
+  .adm-event-total strong {
+    color: #f8c96a;
+  }
+  .adm-event-count-list {
+    display: grid;
+    gap: 4px;
+    min-width: 140px;
   }
   .adm-search-input {
     flex: 1;

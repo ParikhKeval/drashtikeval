@@ -2723,6 +2723,27 @@ body.envelope-locked {
   gap: 8px;
 }
 
+.rsvp-event-option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rsvp-event-attendees {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 4px;
+  color: var(--twilight);
+  font-size: 0.88rem;
+}
+
+.rsvp-event-attendees .stepper-wrap {
+  flex: 0 0 128px;
+  padding: 4px 8px;
+}
+
 .rsvp-event-chip {
   position: relative;
   display: flex;

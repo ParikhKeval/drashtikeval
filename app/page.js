@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ScratchCard from "./components/ScratchCard";
 import { supabase } from "../lib/supabase";
+import { eventPresets, rsvpEventOptions } from "../lib/event-presets";
 
 const content = {
   gu: {
@@ -387,13 +388,16 @@ export default function Home() {
     mins: "00",
     secs: "00",
   });
-  const [guestCount, setGuestCount] = useState(1);
+  const [guestCountsByEvent, setGuestCountsByEvent] = useState(() =>
+    Object.fromEntries(rsvpEventOptions.map(({ eventId }) => [eventId, 1]))
+  );
   const [invitedGuestName, setInvitedGuestName] = useState("");
   const [rsvpName, setRsvpName] = useState("");
   const [rsvpSubmitting, setRsvpSubmitting] = useState(false);
   const [rsvpError, setRsvpError] = useState("");
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [eventGroup, setEventGroup] = useState("all");
   const [lanternCount, setLanternCount] = useState(142);
   const [lanternWish, setLanternWish] = useState("");
   const [lanternReleasedFeedback, setLanternReleasedFeedback] = useState(false);
@@ -757,19 +761,38 @@ export default function Home() {
     }));
   };
 
-  const rsvpEventOptions = [
-    "Shaam Shaandar - Sangeet",
-    "Phool, Fun and Festivities - Carnival",
-    "Blessings & Beginnings - Grahshanti",
-    "The Sacred Knot - Wedding",
-    "The Final Bow - Reception",
-  ];
   const [rsvpAttending, setRsvpAttending] = useState("yes");
-  const [selectedEvents, setSelectedEvents] = useState(rsvpEventOptions);
+  const [selectedEvents, setSelectedEvents] = useState(
+    rsvpEventOptions.map(({ label }) => label)
+  );
+  const visibleEventIds = eventPresets[eventGroup];
+  const isEventVisible = (eventId) => visibleEventIds.includes(eventId);
+
+  useEffect(() => {
+    const requestedGroup = new URLSearchParams(window.location.search).get("group");
+    if (!requestedGroup || !Object.prototype.hasOwnProperty.call(eventPresets, requestedGroup)) {
+      return;
+    }
+
+    setEventGroup(requestedGroup);
+    setSelectedEvents(
+      rsvpEventOptions
+        .filter(({ eventId }) => eventPresets[requestedGroup].includes(eventId))
+        .map(({ label }) => label)
+    );
+  }, []);
+
   const toggleRsvpEvent = (eventName) => {
     setSelectedEvents((prev) =>
       prev.includes(eventName) ? prev.filter((e) => e !== eventName) : [...prev, eventName]
     );
+  };
+
+  const adjustEventGuestCount = (eventId, adjustment) => {
+    setGuestCountsByEvent((prev) => ({
+      ...prev,
+      [eventId]: Math.min(10, Math.max(1, (prev[eventId] || 1) + adjustment)),
+    }));
   };
 
   // RSVP submit
@@ -790,6 +813,15 @@ export default function Home() {
         ? `[Events: ${selectedEvents.join(", ")}]`
         : "";
     const blessingVal = [eventsSummary, rawBlessing].filter(Boolean).join("\n");
+    const eventGuestCounts =
+      attendingVal === "yes"
+        ? Object.fromEntries(
+            rsvpEventOptions
+              .filter(({ label }) => selectedEvents.includes(label))
+              .map(({ eventId }) => [eventId, guestCountsByEvent[eventId] || 1])
+          )
+        : {};
+    const guestsCount = Math.max(0, ...Object.values(eventGuestCounts));
 
     setRsvpSubmitting(true);
     try {
@@ -797,7 +829,8 @@ export default function Home() {
         {
           guest_name: cleanName,
           attending: attendingVal,
-          guests_count: attendingVal === "yes" ? guestCount : 0,
+          guests_count: guestsCount,
+          event_guest_counts: eventGuestCounts,
           blessing_message: blessingVal,
         },
       ]);
@@ -1556,6 +1589,7 @@ export default function Home() {
             {/* DAY 1: SANGEET SANDHYA */}
             <article
               className={`flip-card day1-card rv d1 in ${flippedCards.day1 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-1" : ""}`}
+              style={{ display: isEventVisible("sangeet") ? undefined : "none" }}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("day1")}
@@ -1650,6 +1684,7 @@ export default function Home() {
             {/* CARD 2: PHOOL, FUN AND FESTIVITIES - CARNIVAL */}
             <article
               className={`flip-card carnival-card rv d2 in ${flippedCards.carnival ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-2" : ""}`}
+              style={{ display: isEventVisible("carnival") ? undefined : "none" }}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("carnival")}
@@ -1741,6 +1776,7 @@ export default function Home() {
             {/* CARD 3: BLESSINGS & BEGINNINGS - GRAHSHANTI */}
             <article
               className={`flip-card day2-card rv d1 in ${flippedCards.day2 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-2" : ""}`}
+              style={{ display: isEventVisible("ganesh") ? undefined : "none" }}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("day2")}
@@ -1834,6 +1870,7 @@ export default function Home() {
             {/* DAY 3: SHUBH LAGNA PRASANG */}
             <article
               className={`flip-card day3-card rv d3 in ${flippedCards.day3 ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-3" : ""}`}
+              style={{ display: isEventVisible("wedding") ? undefined : "none" }}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("day3")}
@@ -1927,6 +1964,7 @@ export default function Home() {
             {/* CARD 5: THE FINAL BOW - RECEPTION */}
             <article
               className={`flip-card reception-card rv d2 in ${flippedCards.reception ? "flipped" : ""} ${hasScrolledToEvents ? "peek-tease-3" : ""}`}
+              style={{ display: isEventVisible("reception") ? undefined : "none" }}
               tabIndex={0}
               role="button"
               onClick={() => toggleFlip("reception")}
@@ -2036,7 +2074,7 @@ export default function Home() {
 
           <div className="loc-grid rv d1">
             {/* Day 1 Venue */}
-            <div className="loc-card">
+            <div className="loc-card" style={{ display: isEventVisible("sangeet") ? undefined : "none" }}>
               <div>
                 <span className="loc-day-tag">{t.day1.badge}</span>
                 <span className="loc-event-tag">{t.loc1Event}</span>
@@ -2064,7 +2102,7 @@ export default function Home() {
             </div>
 
             {/* Day 2 Carnival Venue */}
-            <div className="loc-card">
+            <div className="loc-card" style={{ display: isEventVisible("carnival") ? undefined : "none" }}>
               <div>
                 <span className="loc-day-tag">{t.carnival.badge}</span>
                 <span className="loc-event-tag">{t.locCarnivalEvent}</span>
@@ -2092,7 +2130,7 @@ export default function Home() {
             </div>
 
             {/* Day 2 Venue */}
-            <div className="loc-card">
+            <div className="loc-card" style={{ display: isEventVisible("ganesh") ? undefined : "none" }}>
               <div>
                 <span className="loc-day-tag">{t.day2.badge}</span>
                 <span className="loc-event-tag">{t.loc2Event}</span>
@@ -2120,7 +2158,7 @@ export default function Home() {
             </div>
 
             {/* Day 3 Venue */}
-            <div className="loc-card">
+            <div className="loc-card" style={{ display: isEventVisible("wedding") ? undefined : "none" }}>
               <div>
                 <span className="loc-day-tag">{t.day3.badge}</span>
                 <span className="loc-event-tag">{t.loc3Event}</span>
@@ -2148,7 +2186,10 @@ export default function Home() {
             </div>
 
             {/* Day 4 Reception Venue */}
-            <div className="loc-card loc-card-reception">
+            <div
+              className="loc-card loc-card-reception"
+              style={{ display: isEventVisible("reception") ? undefined : "none" }}
+            >
               <div>
                 <span className="loc-day-tag">{t.reception.badge}</span>
                 <span className="loc-event-tag">{t.locReceptionEvent}</span>
@@ -2324,52 +2365,53 @@ export default function Home() {
                   <div className="form-group">
                     <label className="form-label">Which events will you be joining?</label>
                     <div className="rsvp-events-grid">
-                      {rsvpEventOptions.map((evName) => {
-                        const checked = selectedEvents.includes(evName);
-                        return (
-                          <label
-                            key={evName}
-                            className={`rsvp-event-chip ${checked ? "selected" : ""}`}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => toggleRsvpEvent(evName)}
-                            />
-                            <span className="rsvp-event-check" aria-hidden="true">
-                              {checked ? "✓" : ""}
-                            </span>
-                            <span>{evName}</span>
-                          </label>
-                        );
-                      })}
+                      {rsvpEventOptions
+                        .filter(({ eventId }) => isEventVisible(eventId))
+                        .map(({ eventId, label: evName }) => {
+                          const checked = selectedEvents.includes(evName);
+                          return (
+                            <div className="rsvp-event-option" key={eventId}>
+                              <label className={`rsvp-event-chip ${checked ? "selected" : ""}`}>
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleRsvpEvent(evName)}
+                                />
+                                <span className="rsvp-event-check" aria-hidden="true">
+                                  {checked ? "✓" : ""}
+                                </span>
+                                <span>{evName}</span>
+                              </label>
+                              {checked && (
+                                <div className="rsvp-event-attendees">
+                                  <span>Guests attending {evName}</span>
+                                  <div className="stepper-wrap">
+                                    <button
+                                      type="button"
+                                      className="btn-step"
+                                      onClick={() => adjustEventGuestCount(eventId, -1)}
+                                      aria-label={`Decrease guests for ${evName}`}
+                                    >
+                                      −
+                                    </button>
+                                    <span className="guest-num">{guestCountsByEvent[eventId]}</span>
+                                    <button
+                                      type="button"
+                                      className="btn-step"
+                                      onClick={() => adjustEventGuestCount(eventId, 1)}
+                                      aria-label={`Increase guests for ${evName}`}
+                                    >
+                                      +
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                     </div>
                   </div>
 
-                  <div className="form-group" id="guestCountGroup">
-                    <label className="form-label">{content.en.rsvpGuestsLabel}</label>
-                    <div className="stepper-wrap">
-                      <button
-                        type="button"
-                        className="btn-step"
-                        onClick={() => setGuestCount((c) => Math.max(1, c - 1))}
-                        aria-label="Decrease guests"
-                      >
-                        −
-                      </button>
-                      <span className="guest-num" id="guestCountDisplay">
-                        {guestCount}
-                      </span>
-                      <button
-                        type="button"
-                        className="btn-step"
-                        onClick={() => setGuestCount((c) => Math.min(10, c + 1))}
-                        aria-label="Increase guests"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
                 </>
               )}
 

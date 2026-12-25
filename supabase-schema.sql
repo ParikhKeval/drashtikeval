@@ -9,9 +9,13 @@ CREATE TABLE IF NOT EXISTS public.rsvps (
   guest_name TEXT NOT NULL,
   attending TEXT NOT NULL CHECK (attending IN ('yes', 'no')),
   guests_count INTEGER NOT NULL DEFAULT 1,
+  event_guest_counts JSONB NOT NULL DEFAULT '{}'::jsonb,
   blessing_message TEXT DEFAULT '',
   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
 );
+
+ALTER TABLE public.rsvps
+  ADD COLUMN IF NOT EXISTS event_guest_counts JSONB NOT NULL DEFAULT '{}'::jsonb;
 
 -- 2. Golden Lantern Wishes Table
 CREATE TABLE IF NOT EXISTS public.lantern_wishes (
@@ -27,8 +31,12 @@ CREATE TABLE IF NOT EXISTS public.sent_invitations (
   guest_name TEXT NOT NULL,
   phone_number TEXT NOT NULL,
   language TEXT NOT NULL DEFAULT 'gu',
+  event_group TEXT NOT NULL DEFAULT 'all',
   sent_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
 );
+
+ALTER TABLE public.sent_invitations
+  ADD COLUMN IF NOT EXISTS event_group TEXT NOT NULL DEFAULT 'all';
 
 -- =====================================================================
 -- TABLE PRIVILEGES (Required for Supabase Publishable Keys)
