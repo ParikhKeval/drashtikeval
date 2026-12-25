@@ -322,13 +322,11 @@ body.envelope-locked {
 }
 
 @media (max-width: 600px) {
-  .burst-lantern:nth-child(even) {
-    display: none;
-  }
   .burst-lantern {
     animation-duration: 2.6s !important;
     animation-timing-function: linear;
-    filter: drop-shadow(0 0 8px rgba(248, 201, 106, 0.55)) !important;
+    filter: none !important;
+    will-change: auto;
   }
 }
 
