@@ -30,7 +30,7 @@ const content = {
     brideName: "Drashti",
     brideBadge: "THE BRIDE • કન્યા 👑",
     brideRel: "",
-    brideParents: "અ.સૌ. પ્રાપ્તિ તથા ચિ. નિમિષ રજનિકાંત શાહની લાડકી દિકરી",
+    brideParents: "અ.સૌ. પ્‍રાપ્તિ તથા ચિ. નિમિષ રજનિકાંત શાહની લાડકી દિકરી",
     brideParentsSub: "(Mrs. Prapti & Mr. Nimish Rajnikant Shah)",
     brideQuote: "“સદા સ્મિત વેરતી, સંસ્કારોથી શોભતી • પ્રભુની પવિત્ર કૃપા”",
     groomName: "Keval",

@@ -322,6 +322,9 @@ body.envelope-locked {
 }
 
 @media (max-width: 600px) {
+  .entrance-modal.opened {
+    animation-duration: 2.8s;
+  }
   .burst-lantern {
     animation-duration: 2.6s !important;
     animation-timing-function: linear;
