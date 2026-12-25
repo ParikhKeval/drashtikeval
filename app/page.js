@@ -106,7 +106,7 @@ const content = {
       venueName: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
       mapUrl: "https://maps.google.com/?q=Viva+2+Party+Plot+Hathijan+Circle+Ahmedabad",
       timeline: [
-        { name: "જાન આગમન", time: "બપોરે ૩.૩૦ કલાકે", highlight: false },
+        { name: "જાન આગમન", time: "બપોરે ૩.૦૦ કલાકે", highlight: false },
         { name: "હસ્તમેળાપ", time: "સાંજે ૬.૦૦ કલાકે", highlight: true },
         { name: "ભોજન સમારંભ", time: "સાંજે ૭.૦૦ કલાકે", highlight: false },
       ],
@@ -253,7 +253,7 @@ const content = {
         { name: "Ganesh Sthapana", time: "3:45 PM", highlight: true },
         { name: "Mandap Muhurat", time: "4:15 PM", highlight: false },
         { name: "Ganesh Matli", time: "4:45 PM", highlight: false },
-        { name: "Dinner Reception", time: "7:00 PM", highlight: true },
+        { name: "Dinner", time: "7:00 PM", highlight: true },
       ],
       backTitle: "Blessings & Beginnings",
       backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
@@ -282,9 +282,9 @@ const content = {
       venueName: "Viva-2 Farm, Hathijan Circle, Ahmedabad",
       mapUrl: "https://maps.google.com/?q=Viva+2+Party+Plot+Hathijan+Circle+Ahmedabad",
       timeline: [
-        { name: "Jaan Aagaman (Baraat)", time: "3:30 PM", highlight: false },
+        { name: "Jaan Aagaman (Baraat)", time: "3:00 PM", highlight: false },
         { name: "Hastamelap (Sacred Knot)", time: "6:00 PM", highlight: true },
-        { name: "Dinner Reception", time: "7:00 PM", highlight: false },
+        { name: "Dinner", time: "7:00 PM", highlight: false },
       ],
       backTitle: "The Sacred Knot",
       backDesc: "Two souls united forever in a golden glow under a sky filled with thousands of floating lanterns.",
@@ -581,7 +581,7 @@ export default function Home() {
     setShowLanternBurst(true);
     setTimeout(() => {
       setShowLanternBurst(false);
-    }, 5200);
+    }, 4000);
   };
 
   // Preload critical envelope backdrop & lantern WebP images for instant smooth animations
@@ -1370,7 +1370,7 @@ export default function Home() {
       {showLanternBurst && (
         <div className="envelope-lantern-burst" aria-hidden="true">
           {[
-            // Cohesive rising wave synced with the 3.4s linear bottom-to-top hero reveal
+            // Rising wave tuned to the envelope reveal
             { left: "-2%", size: 54, delay: "0.06s", dur: "3.5s", dx1: "14px", dx2: "-18px", dx3: "22px", rot: "5deg", op: 0.92, blur: "0px" },
             { left: "3%", size: 32, delay: "0.28s", dur: "3.8s", dx1: "-10px", dx2: "16px", dx3: "-8px", rot: "-4deg", op: 0.72, blur: "1px" },
             { left: "7%", size: 78, delay: "0s", dur: "3.3s", dx1: "22px", dx2: "-12px", dx3: "28px", rot: "6deg", op: 1, blur: "0px" },
@@ -1416,8 +1416,8 @@ export default function Home() {
               style={{
                 left: l.left,
                 width: `${l.size}px`,
-                animationDelay: l.delay,
-                animationDuration: l.dur,
+                animationDelay: `${Number.parseFloat(l.delay) * 0.65}s`,
+                animationDuration: `${Number.parseFloat(l.dur) * 0.8}s`,
                 "--dx1": l.dx1,
                 "--dx2": l.dx2,
                 "--dx3": l.dx3,
