@@ -132,7 +132,9 @@ export default function AdminPage() {
     const params = new URLSearchParams();
     if (cleanName) params.set("guest", cleanName);
     if (lang) params.set("lang", lang);
-    params.set("group", eventGroup);
+    const inviteToken =
+      invitationGroups.find(({ id }) => id === eventGroup)?.token || invitationGroups[0].token;
+    params.set("invite", inviteToken);
     return `${siteOrigin}/?${params.toString()}`;
   };
 
@@ -232,7 +234,7 @@ export default function AdminPage() {
       "Guest Name",
       "Attending",
       ...rsvpEventColumns.map(({ label }) => `${label} Guests`),
-      "Blessing Message",
+      "Events",
       "Submitted At",
     ];
     const rows = rsvps.map((r) => [
@@ -400,7 +402,7 @@ export default function AdminPage() {
             className={`adm-tab ${activeTab === "rsvps" ? "active" : ""}`}
             onClick={() => setActiveTab("rsvps")}
           >
-            💌 RSVPs &amp; Blessings ({rsvps.length})
+            💌 RSVPs ({rsvps.length})
           </button>
           <button
             type="button"
@@ -567,7 +569,7 @@ export default function AdminPage() {
         {activeTab === "rsvps" && (
           <div className="adm-panel">
             <div className="adm-panel-bar">
-              <h2 className="adm-panel-title">💌 Guest RSVPs &amp; Blessings</h2>
+              <h2 className="adm-panel-title">💌 Guest RSVPs</h2>
               <button type="button" onClick={exportRsvpsCsv} className="adm-btn-primary-sm" disabled={rsvps.length === 0}>
                 ⬇ Export CSV / Excel
               </button>
@@ -577,7 +579,7 @@ export default function AdminPage() {
               <input
                 type="text"
                 className="adm-search-input"
-                placeholder="Search guest name or blessing..."
+                placeholder="Search guest name or events..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -625,7 +627,7 @@ export default function AdminPage() {
                       <th>Guest Name</th>
                       <th>Status</th>
                       <th>Guests by Event</th>
-                      <th>Blessing / Message</th>
+                      <th>Events</th>
                       <th>Submitted</th>
                       <th>Action</th>
                     </tr>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ScratchCard from "./components/ScratchCard";
 import { supabase } from "../lib/supabase";
-import { eventPresets, rsvpEventOptions } from "../lib/event-presets";
+import { eventPresets, invitationGroups, rsvpEventOptions } from "../lib/event-presets";
 
 const content = {
   gu: {
@@ -13,7 +13,7 @@ const content = {
     towerCouple: "Drashti & Keval",
     shloka: "॥ श्री गणेशाय नमः ॥  ✦  ॥ श्रीनाथजी बावा प्रसन्नोस्तु ॥",
     themeSubhead: "A Tale Written in Golden Light",
-    heroTitle: "શુભ લગ્ન પ્રસંગે આપને હાર્દિક આમંત્રણ છે",
+    heroTitle: "ના શુભ લગ્ન પ્રસંગે આપને હાર્દિક આમંત્રણ છે",
     couple: "Drashti & Keval",
     vishnuShloka: "मङ्गलम् भगवान् विष्णुः, मङ्गलम् गरुडध्वजः ।\nमङ्गलम् पुण्डरीकाक्षः, मङ्गलाय तनो हरिः ॥",
     vishnuMeaning: "ભગવાન વિષ્ણુ મંગલમય છે, ગરુડધ્વજ મંગલમય છે, કમળનયન શ્રીહરિ મંગલમય છે — તે સૌનું સર્વદા કલ્યાણ કરે.",
@@ -22,7 +22,7 @@ const content = {
     hoursLabel: "કલાક (Hours)",
     minsLabel: "મિનિટ (Mins)",
     secsLabel: "સેકન્ડ (Secs)",
-    countdownSub: "૨૬ જાન્યુઆરી ૨૦૨૭ • સંગીત સંધ્યા આરંભ",
+    countdownSub: "૨૬ જાન્યુઆરી ૨૦૨૭ • શામ શાનદાર આરંભ",
 
     // Families
     famKicker: "Two families, one sacred promise",
@@ -45,7 +45,7 @@ const content = {
 
     // Events
     eventsHeaderTitle: "માંગલિક પ્રસંગો",
-    eventsHeaderSub: "ચાર દિવસીય પવિત્ર મહોત્સવ • Four Days of Enchanted Celebrations",
+    eventsHeaderSub: "Four Days of Enchanted Celebrations",
     cardsHint: "વધુ વિગતો માટે કાર્ડ ખોલો • Tap card to open",
     tapToOpenDetails: "View Details",
     viewMapBtn: "Google Maps પર જુઓ",
@@ -62,7 +62,6 @@ const content = {
         { name: "પ્રસંગનો પ્રારંભ", time: "સાંજે ૬.૦૦ વાગ્યે", highlight: false },
         { name: "ભોજન સમારંભ", time: "રાત્રે ૮.૦૦ વાગ્યાથી", highlight: false },
       ],
-      quote: "આપ સૌને અમારી સાથે આ ઉજવણીમાં ગરબા અને નૃત્યમાં જોડાવા હાર્દિક આમંત્રણ છે!",
       backTitle: "શામ શાનદાર",
       backDesc: "A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.",
     },
@@ -72,7 +71,7 @@ const content = {
       title: "બ્લેસિંગ્સ & બિગિનિંગ્સ",
       date: "૨૭ જાન્યુઆરી ૨૦૨૭, બુધવાર",
       venueLabel: "શુભ સ્થળ",
-      venueName: "અમારા નિવાસસ્થાન: સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
+      venueName: "અમારા નિવાસસ્થાને: સરોવર લેન્ડમાર્ક, ગોરધનવાડી ચાર રસ્તા, કાંકરિયા",
       mapUrl: "https://maps.google.com/?q=Sarovar+Landmark+Gordhanwadi+Char+Rasta+Kankaria+Ahmedabad",
       timeline: [
         { name: "ગણેશ સ્થાપના", time: "બપોરે ૩.૪૫ કલાકે", highlight: true },
@@ -80,7 +79,6 @@ const content = {
         { name: "ગણેશ માટલી", time: "સાંજે ૪.૪૫ કલાકે", highlight: false },
         { name: "ભોજન સમારંભ", time: "સાંજે ૭.૦૦ કલાકે", highlight: true },
       ],
-      quote: "વિઘ્નહર્તા શ્રી ગણેશજીના સ્થાપન સાથે મંગલ કાર્યોનો પવિત્ર પ્રારંભ.",
       backTitle: "બ્લેસિંગ્સ & બિગિનિંગ્સ",
       backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
     },
@@ -96,7 +94,6 @@ const content = {
         { name: "પ્રસંગનો પ્રારંભ", time: "સવારે ૯.૩૦ વાગ્યે", highlight: false },
         { name: "ભોજન સમારંભ", time: "સવારે ૧૧.૩૦ વાગ્યાથી", highlight: false },
       ],
-      quote: "પરિવાર અને મિત્રો સાથે આનંદ, રમતો અને યાદગાર ક્ષણોનો ઉત્સવ!",
       backTitle: "ફૂલ, ફન અને ફેસ્ટિવિટીઝ",
       backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories.",
     },
@@ -106,14 +103,13 @@ const content = {
       title: "ધ સેક્રેડ નોટ",
       date: "૨૮ જાન્યુઆરી ૨૦૨૭, ગુરુવાર",
       venueLabel: "શુભ સ્થળ",
-      venueName: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ અમદાવાદ",
+      venueName: "વિવા-૨ ફાર્મ, હાથીજણ સર્કલ, અમદાવાદ",
       mapUrl: "https://maps.google.com/?q=Viva+2+Party+Plot+Hathijan+Circle+Ahmedabad",
       timeline: [
         { name: "જાન આગમન", time: "બપોરે ૩.૩૦ કલાકે", highlight: false },
         { name: "હસ્તમેળાપ", time: "સાંજે ૬.૦૦ કલાકે", highlight: true },
         { name: "ભોજન સમારંભ", time: "સાંજે ૭.૦૦ કલાકે", highlight: false },
       ],
-      quote: "બે આત્માઓનું પવિત્ર મિલન • અગ્નિદેવની સાક્ષીએ સપ્તપદીના સાત ફેરા",
       backTitle: "ધ સેક્રેડ નોટ",
       backDesc: "Two souls united forever in a golden glow under a sky filled with thousands of floating lanterns.",
     },
@@ -123,13 +119,12 @@ const content = {
       title: "ધ ફાઇનલ બો",
       date: "૨૯ જાન્યુઆરી ૨૦૨૭, શુક્રવાર",
       venueLabel: "શુભ સ્થળ",
-      venueName: "શ્રીકુંજ મંડપમ, ઇન્દ્રપ્રસ્થ-૨ ની સામે, શ્રેયસ ટેકરા, આંબાવાડી, અમદાવાદ-૩૮૦૦૧૫",
+      venueName: "શ્રીકુંજ મંડપમ, આંબાવાડી, અમદાવાદ",
       mapUrl: "https://maps.google.com/?q=Shreekunj+Mandapam+Shreyas+Tekra+Ambawadi+Ahmedabad",
       timeline: [
         { name: "પ્રસંગનો પ્રારંભ", time: "સાંજે ૭.૦૦ વાગ્યે", highlight: false },
         { name: "ભોજન સમારંભ", time: "સાંજે ૭.૩૦ વાગ્યાથી", highlight: false },
       ],
-      quote: "નવદંપતીને આપના આશીર્વાદ આપવા તથા પ્રેમ અને યાદગાર સાંજમાં સહભાગી થવા આપનું સ્વાગત છે.",
       backTitle: "ધ ફાઇનલ બો",
       backDesc: "An unforgettable evening of love, laughter, delicious food, and cherished memories as we celebrate the newlyweds.",
     },
@@ -156,7 +151,7 @@ const content = {
     // Lantern widget
     lwTitle: "આકાશદીપ પ્રગટાવો • Release Your Golden Lantern",
     lwDesc: "વર-વધુના સુખી દાંપત્યજીવન માટે આપનો શુભકામના સંદેશ લખીને આકાશમાં દિવ્ય ફાનસ પ્રગટાવો.",
-    lwPlaceholder: "તમારો શુભેચ્છા સંદેશ / Your warm wish...",
+    lwPlaceholder: "તમારો હાર્દિક શુભેચ્છા સંદેશ અહીં લખો...",
     lwBtn: "✨ આકાશદીપ પ્રગટાવો • Release Lantern ✨",
     lwBtnSuccess: "✨ આકાશદીપ પ્રગટાવવામાં આવ્યો! ✨",
     lwCounterSuffix: "આકાશદીપ પ્રગટાવાયા છે (Lanterns Released)",
@@ -170,12 +165,10 @@ const content = {
     rsvpAttendYes: "હર્ષપૂર્વક પધારીશું (Joyfully Accept)",
     rsvpAttendNo: "દિલગીરીપૂર્વક (Decline)",
     rsvpGuestsLabel: "આવનાર સભ્યોની સંખ્યા (Number of Guests)",
-    rsvpBlessingLabel: "નવદંપતી માટે શુભકામના સંદેશ (Your Blessing for the Couple)",
-    rsvpBlessingPlaceholder: "વર-વધુના સુખી લગ્નજીવન માટે આપના આશીર્વાદ અહીં લખો...",
-    rsvpSubmit: "શુભેચ્છા પાઠવો • Send RSVP & Blessing",
+    rsvpSubmit: "હાજરીનો જવાબ મોકલો • Submit RSVP",
     rsvpSubmitting: "સંદેશ મોકલી રહ્યા છીએ...",
     rsvpSuccessTitle: "હાર્દિક આભાર! Thank You!",
-    rsvpSuccessDesc: "આપનો સંદેશ સ્નેહપૂર્વક નોંધાઈ ગયો છે. આપના આગમનની રાહ જોઈશું.",
+    rsvpSuccessDesc: "આપની હાજરીનો જવાબ નોંધાઈ ગયો છે. આપના આગમનની રાહ જોઈશું.",
 
     // Footer
     footShloka: "॥ कुर्यात् सदा मङ्गलम् ॥",
@@ -205,7 +198,7 @@ const content = {
     hoursLabel: "Hours",
     minsLabel: "Mins",
     secsLabel: "Secs",
-    countdownSub: "January 26, 2027 • Sangeet Sandhya begins",
+    countdownSub: "January 26, 2027 • Shaam Shaandar begins",
 
     // Families
     famKicker: "Two families, one sacred promise",
@@ -245,7 +238,6 @@ const content = {
         { name: "Event Commences", time: "6:00 PM", highlight: false },
         { name: "Dinner", time: "8:00 PM onwards", highlight: false },
       ],
-      quote: "We warmly welcome all of you to join in Garba & dance as we celebrate together!",
       backTitle: "Shaam Shaandar",
       backDesc: "A night of swirling golden starlight, music, garba, and floating lanterns under the twilight sky.",
     },
@@ -263,7 +255,6 @@ const content = {
         { name: "Ganesh Matli", time: "4:45 PM", highlight: false },
         { name: "Dinner Reception", time: "7:00 PM", highlight: true },
       ],
-      quote: "Commencing the sacred wedding rituals with auspicious prayers and golden turmeric blessings.",
       backTitle: "Blessings & Beginnings",
       backDesc: "Auspicious beginnings blessed with golden turmeric glow, holy mantras, and heavenly lanterns.",
     },
@@ -279,7 +270,6 @@ const content = {
         { name: "Event Commences", time: "9:30 AM", highlight: false },
         { name: "Lunch", time: "11:30 AM onwards", highlight: false },
       ],
-      quote: "A joyful morning of laughter, playful games, and vibrant memories with family & friends!",
       backTitle: "Phool, Fun and Festivities",
       backDesc: "A vibrant morning of playful games, music, stalls, and joyful family memories.",
     },
@@ -296,7 +286,6 @@ const content = {
         { name: "Hastamelap (Sacred Knot)", time: "6:00 PM", highlight: true },
         { name: "Dinner Reception", time: "7:00 PM", highlight: false },
       ],
-      quote: "Sacred union of two souls • Seven sacred pheras in the presence of Agni Dev.",
       backTitle: "The Sacred Knot",
       backDesc: "Two souls united forever in a golden glow under a sky filled with thousands of floating lanterns.",
     },
@@ -306,13 +295,12 @@ const content = {
       title: "The Final Bow",
       date: "Friday, 29 January 2027",
       venueLabel: "Reception Venue",
-      venueName: "Shreekunj Mandapam, Opp. Indraprastha-2, Shreyas Tekra, Ambawadi, Ahmedabad-380015",
+      venueName: "Shreekunj Mandapam, Ambawadi, Ahmedabad",
       mapUrl: "https://maps.google.com/?q=Shreekunj+Mandapam+Shreyas+Tekra+Ambawadi+Ahmedabad",
       timeline: [
         { name: "Event Commences", time: "7:00 PM", highlight: false },
         { name: "Dinner", time: "7:30 PM onwards", highlight: false },
       ],
-      quote: "Join us for an unforgettable evening of love, laughter, delicious food, and cherished memories as we celebrate the newlyweds.",
       backTitle: "The Final Bow",
       backDesc: "An unforgettable evening of love, laughter, delicious food, and cherished memories as we celebrate the newlyweds.",
     },
@@ -346,19 +334,17 @@ const content = {
 
     // RSVP
     rsvpTitle: "R S V P",
-    rsvpSub: "Confirm Your Presence & Warm Wishes",
+    rsvpSub: "Confirm Your Presence",
     rsvpNameLabel: "Your Full Name *",
     rsvpNamePlaceholder: "e.g. Mr. Nimish Shah",
     rsvpAttendLabel: "Will you attend?",
     rsvpAttendYes: "Joyfully Accept",
     rsvpAttendNo: "Regretfully Decline",
     rsvpGuestsLabel: "Number of Guests",
-    rsvpBlessingLabel: "Your Warm Blessing for the Couple",
-    rsvpBlessingPlaceholder: "Write your heartfelt blessings & wishes for Drashti & Keval...",
-    rsvpSubmit: "Send RSVP & Blessing",
+    rsvpSubmit: "Submit RSVP",
     rsvpSubmitting: "Submitting RSVP...",
     rsvpSuccessTitle: "Thank You! Heartfelt Gratitude!",
-    rsvpSuccessDesc: "Your warm response has been lovingly recorded. We look forward to celebrating together!",
+    rsvpSuccessDesc: "Your RSVP has been recorded. We look forward to celebrating together!",
 
     // Footer
     footShloka: "॥ कुर्यात् सदा मङ्गलम् ॥",
@@ -397,7 +383,7 @@ export default function Home() {
   const [rsvpError, setRsvpError] = useState("");
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [eventGroup, setEventGroup] = useState("all");
+  const [eventGroup, setEventGroup] = useState(null);
   const [lanternCount, setLanternCount] = useState(142);
   const [lanternWish, setLanternWish] = useState("");
   const [lanternReleasedFeedback, setLanternReleasedFeedback] = useState(false);
@@ -765,14 +751,13 @@ export default function Home() {
   const [selectedEvents, setSelectedEvents] = useState(
     rsvpEventOptions.map(({ label }) => label)
   );
-  const visibleEventIds = eventPresets[eventGroup];
+  const visibleEventIds = eventGroup ? eventPresets[eventGroup] || [] : [];
   const isEventVisible = (eventId) => visibleEventIds.includes(eventId);
 
   useEffect(() => {
-    const requestedGroup = new URLSearchParams(window.location.search).get("group");
-    if (!requestedGroup || !Object.prototype.hasOwnProperty.call(eventPresets, requestedGroup)) {
-      return;
-    }
+    const requestedToken = new URLSearchParams(window.location.search).get("invite");
+    const requestedGroup = invitationGroups.find(({ token }) => token === requestedToken)?.id;
+    if (!requestedGroup) return;
 
     setEventGroup(requestedGroup);
     setSelectedEvents(
@@ -807,12 +792,10 @@ export default function Home() {
     }
 
     const attendingVal = rsvpAttending === "no" ? "no" : "yes";
-    const rawBlessing = e.target.elements.blessing?.value?.trim() || "";
     const eventsSummary =
       attendingVal === "yes" && selectedEvents.length > 0
         ? `[Events: ${selectedEvents.join(", ")}]`
         : "";
-    const blessingVal = [eventsSummary, rawBlessing].filter(Boolean).join("\n");
     const eventGuestCounts =
       attendingVal === "yes"
         ? Object.fromEntries(
@@ -831,7 +814,7 @@ export default function Home() {
           attending: attendingVal,
           guests_count: guestsCount,
           event_guest_counts: eventGuestCounts,
-          blessing_message: blessingVal,
+          blessing_message: eventsSummary,
         },
       ]);
 
@@ -1497,7 +1480,7 @@ export default function Home() {
             </div>
 
             <div className="inv-theme-script">{t.themeSubhead}</div>
-            <h2 className="inv-festivities-title">{t.heroTitle}</h2>
+            {lang === "en" && <h2 className="inv-festivities-title">{t.heroTitle}</h2>}
 
             <div className="inv-couple-block rv d1 in">
               <div className="inv-person-parents" style={{ marginBottom: "6px" }}>
@@ -1512,6 +1495,8 @@ export default function Home() {
               </div>
               <div className="inv-person-name">{t.groomName}</div>
             </div>
+
+            {lang === "gu" && <h2 className="inv-festivities-title">{t.heroTitle}</h2>}
 
             <div className="inv-blessing-box rv d2 in">
               <div className="inv-vishnu-shloka">
@@ -1585,6 +1570,12 @@ export default function Home() {
             </div>
           </div>
 
+          {!eventGroup && (
+            <p className="invite-required-message" role="alert">
+              This invitation link is missing or invalid. Please open the link sent to you or ask the host for a new one.
+            </p>
+          )}
+
           <div className="event-card-container">
             {/* DAY 1: SANGEET SANDHYA */}
             <article
@@ -1653,9 +1644,6 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-
-                  {/* Note / Quote */}
-                  <div className="ev-note-quote">{t.day1.quote}</div>
 
                   {/* Bottom Actions: Google Maps Button at bottom of card */}
                   <div className="ev-card-bottom-actions">
@@ -1748,8 +1736,6 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <div className="ev-note-quote">{t.carnival.quote}</div>
-
                   <div className="ev-card-bottom-actions">
                     <a
                       href={t.carnival.mapUrl}
@@ -1840,8 +1826,6 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-
-                  <div className="ev-note-quote">{t.day2.quote}</div>
 
                   {/* Bottom Actions: Google Maps Button at bottom of card */}
                   <div className="ev-card-bottom-actions">
@@ -1935,8 +1919,6 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <div className="ev-note-quote">{t.day3.quote}</div>
-
                   {/* Bottom Actions: Google Maps Button at bottom of card */}
                   <div className="ev-card-bottom-actions">
                     <a
@@ -2028,8 +2010,6 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <div className="ev-note-quote">{t.reception.quote}</div>
-
                   <div className="ev-card-bottom-actions">
                     <a
                       href={t.reception.mapUrl}
@@ -2058,7 +2038,11 @@ export default function Home() {
         {/* =====================================================================
              LOCATIONS & GOOGLE MAPS SECTION
              ===================================================================== */}
-        <section className="locations-section" id="locations">
+        <section
+          className="locations-section"
+          id="locations"
+          style={{ display: eventGroup ? undefined : "none" }}
+        >
           <div className="loc-header rv">
             <div className="sun-ornament">
               <i></i>
@@ -2279,7 +2263,7 @@ export default function Home() {
               className="lw-input"
               value={lanternWish}
               onChange={(e) => setLanternWish(e.target.value)}
-              placeholder={content.en.lwPlaceholder}
+              placeholder={t.lwPlaceholder}
               maxLength={80}
             />
             <button
@@ -2317,7 +2301,17 @@ export default function Home() {
               <p className="rsvp-sub">{content.en.rsvpSub}</p>
             </div>
 
-            <form id="rsvpForm" onSubmit={handleRsvpSubmit} noValidate>
+            {!eventGroup && (
+              <p className="invite-required-message" role="alert">
+                A valid invitation link is required to RSVP. Please ask the host for your link.
+              </p>
+            )}
+            <form
+              id="rsvpForm"
+              onSubmit={handleRsvpSubmit}
+              noValidate
+              style={{ display: eventGroup ? undefined : "none" }}
+            >
               <div className="form-group">
                 <label className="form-label" htmlFor="guestName">
                   {content.en.rsvpNameLabel}
@@ -2414,19 +2408,6 @@ export default function Home() {
 
                 </>
               )}
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="guestBlessing">
-                  {content.en.rsvpBlessingLabel}
-                </label>
-                <textarea
-                  id="guestBlessing"
-                  name="blessing"
-                  className="form-input"
-                  rows={3}
-                  placeholder={content.en.rsvpBlessingPlaceholder}
-                ></textarea>
-              </div>
 
               {rsvpError && (
                 <p style={{ color: "#b91c1c", fontSize: "0.9rem", marginBottom: "12px", textAlign: "center" }}>
