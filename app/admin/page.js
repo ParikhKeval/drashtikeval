@@ -11,6 +11,20 @@ const rsvpEventColumns = rsvpEventOptions.map(({ eventId, label, reportLabel }) 
   rsvpLabel: label,
 }));
 
+const legacyInvitationGroupIds = {
+  sangeet: "reception-only",
+  "wedding-ganesh-sangeet": "wedding-ganesh-reception",
+  "wedding-sangeet": "ganesh-reception",
+};
+
+const getInvitationGroup = (groupId) => {
+  const currentGroupId = legacyInvitationGroupIds[groupId] || groupId;
+  return (
+    invitationGroups.find(({ id }) => id === currentGroupId) ||
+    invitationGroups.find(({ id }) => id === "all")
+  );
+};
+
 const getEventGuestCount = (rsvp, eventId) => {
   const savedCount = rsvp.event_guest_counts?.[eventId];
   if (savedCount !== undefined && savedCount !== null) return Number(savedCount) || 0;
@@ -132,8 +146,7 @@ export default function AdminPage() {
     const params = new URLSearchParams();
     if (cleanName) params.set("guest", cleanName);
     if (lang) params.set("lang", lang);
-    const inviteToken =
-      invitationGroups.find(({ id }) => id === eventGroup)?.token || invitationGroups[0].token;
+    const inviteToken = getInvitationGroup(eventGroup).token;
     params.set("invite", inviteToken);
     return `${siteOrigin}/?${params.toString()}`;
   };
@@ -141,21 +154,16 @@ export default function AdminPage() {
   const buildWhatsAppMessage = (name, lang, eventGroup) => {
     const guestTitle = (name || "").trim() || (lang === "gu" ? "સ્નેહીશ્રી" : "Dear Guest");
     const inviteUrl = buildPersonalizedUrl(name, lang, eventGroup);
-    const isTwoOrThreeEventWeddingPreset =
-      eventGroup === "wedding-ganesh-sangeet" || eventGroup === "wedding-sangeet";
-    const dateRangeGu = isTwoOrThreeEventWeddingPreset
-      ? "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭"
-      : "૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭";
-    const dateRangeEn = isTwoOrThreeEventWeddingPreset
-      ? "January 26 – 28, 2027"
-      : "January 26 – 29, 2027";
+    const invitation = getInvitationGroup(eventGroup);
+    const dateRangeGu = invitation.dateRangeGu;
+    const dateRangeEn = invitation.dateRangeEn;
 
     if (lang === "gu") {
       return (
         `|| શ્રી ગણેશાય નમઃ ||\n\n` +
-        `✨ *સ્નેહભર્યું લગ્ન નિમંત્રણ* ✨\n\n` +
+        `✨ *સ્નેહભર્યું આમંત્રણ* ✨\n\n` +
         `આદરણીય *${guestTitle}*,\n\n` +
-        `દુબે અને શર્મા પરિવાર તરફથી *દ્રષ્ટિ અને કેવલ* ના શુભ લગ્ન પ્રસંગે પધારવા આપને હાર્દિક આમંત્રણ છે.\n\n` +
+        `દુબે અને શર્મા પરિવાર તરફથી *દ્રષ્ટિ અને કેવલ* ના શુભ પ્રસંગે પધારવા આપને હાર્દિક આમંત્રણ છે.\n\n` +
         `📅 *શુભ તારીખ:* ${dateRangeGu}\n` +
         `📍 *સ્થળ:* અમદાવાદ\n\n` +
         `👇 આપની ખાસ ડિજિટલ કંકોત્રી જોવા અને RSVP કરવા નીચેની લિંક ખોલો:\n` +
@@ -166,9 +174,9 @@ export default function AdminPage() {
 
     return (
       `|| Shree Ganeshay Namah ||\n\n` +
-      `✨ *Wedding Invitation — Drashti & Keval* ✨\n\n` +
+      `✨ *Invitation — Drashti & Keval* ✨\n\n` +
       `Dear *${guestTitle}*,\n\n` +
-      `With immense joy, the Dubey & Sharma families cordially invite you to grace the auspicious wedding celebrations of *Drashti & Keval*.\n\n` +
+      `With immense joy, the Dubey & Sharma families cordially invite you to celebrate with *Drashti & Keval*.\n\n` +
       `📅 *Dates:* ${dateRangeEn}\n` +
       `📍 *Location:* Ahmedabad, Gujarat\n\n` +
       `👇 Open your personalized fairytale invitation & RSVP here:\n` +
@@ -540,8 +548,7 @@ export default function AdminPage() {
                             </span>
                           </td>
                           <td>
-                            {invitationGroups.find(({ id }) => id === (inv.event_group || "all"))?.label ||
-                              invitationGroups[0].label}
+                            {getInvitationGroup(inv.event_group || "all").label}
                           </td>
                           <td>{new Date(inv.sent_at).toLocaleString()}</td>
                           <td className="adm-td-actions">

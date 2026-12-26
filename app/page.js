@@ -751,31 +751,11 @@ export default function Home() {
   );
   const visibleEventIds = eventGroup ? eventPresets[eventGroup] || [] : [];
   const isEventVisible = (eventId) => visibleEventIds.includes(eventId);
-  const isSangeetOnly = eventGroup === "sangeet";
-  const sangeetDateLabel = lang === "gu" ? "૨૬ જાન્યુઆરી" : "26th of January";
-  const isTwoOrThreeEventWeddingPreset =
-    eventGroup === "wedding-ganesh-sangeet" || eventGroup === "wedding-sangeet";
-  const weddingPresetDayCount = isTwoOrThreeEventWeddingPreset ? visibleEventIds.length : null;
-  const weddingPresetDayWord =
-    weddingPresetDayCount === 3
-      ? (lang === "gu" ? "ત્રણ" : "Three")
-      : (lang === "gu" ? "બે" : "Two");
-  const weddingPresetDateRange =
-    lang === "gu" ? "૨૬ – ૨૮ જાન્યુઆરી ૨૦૨૭" : "Jan 26 – 28, 2027";
-  const weddingPresetEquationTags =
-    lang === "gu" ? "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • Ahmedabad" : "26 to 28 January 2027 • Ahmedabad";
-  const weddingPresetEventsHeaderSub =
-    lang === "gu"
-      ? weddingPresetDayCount === 3
-        ? "ત્રણ દિવસના મનોહર લગ્ન પ્રસંગો"
-        : "બે દિવસના મનોહર લગ્ન પ્રસંગો"
-      : `${weddingPresetDayWord} Days of Enchanted Celebrations`;
-  const weddingPresetFootCopy =
-    lang === "gu"
-      ? "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • Ahmedabad, Gujarat"
-      : "26 to 28 January 2027 • Ahmedabad, Gujarat";
-  const weddingPresetBadge =
-    weddingPresetDayCount === 2 ? "DAY 2" : "DAY 3";
+  const isReceptionOnly = eventGroup === "reception-only";
+  const selectedInvitation =
+    invitationGroups.find(({ id }) => id === eventGroup) || invitationGroups[invitationGroups.length - 1];
+  const invitationDateRange =
+    lang === "gu" ? selectedInvitation.dateRangeGu : selectedInvitation.dateRangeEn;
 
   useEffect(() => {
     const requestedToken = new URLSearchParams(window.location.search).get("invite");
@@ -1519,7 +1499,7 @@ export default function Home() {
               <p className="inv-prose">{t.vishnuMeaning}</p>
             </div>
 
-            {eventGroup !== null && !isSangeetOnly && (
+            {eventGroup !== null && isEventVisible("wedding") && (
               <>
                 {/* Scratch-to-Reveal Wedding Date inside Opening Card */}
                 <div className="rv d3 in hero-scratch-wrap" style={{ marginTop: "22px" }}>
@@ -1538,8 +1518,8 @@ export default function Home() {
                       </div>
                       <div className="date-reveal-meta">
                         {lang === "gu"
-                           ? `${weddingPresetDateRange} • અમદાવાદ, ગુજરાત`
-                           : `${weddingPresetDayWord} Days of Celebrations: ${weddingPresetDateRange} • Ahmedabad`}
+                           ? `${invitationDateRange} • અમદાવાદ, ગુજરાત`
+                           : `Celebrations: ${invitationDateRange} • Ahmedabad`}
                       </div>
                     </div>
                   </ScratchCard>
@@ -1557,11 +1537,7 @@ export default function Home() {
               <div className="eq-title">{t.equationTitle}</div>
               <div className="eq-desc">{t.equationDesc}</div>
               <div className="eq-tags">
-                {isSangeetOnly
-                  ? `${sangeetDateLabel} • ${lang === "gu" ? "અમદાવાદ" : "Ahmedabad"}`
-                    : isTwoOrThreeEventWeddingPreset
-                      ? weddingPresetEquationTags
-                      : t.equationTags}
+                {`${invitationDateRange} • ${lang === "gu" ? "અમદાવાદ" : "Ahmedabad"}`}
               </div>
             </div>
             <div className="eq-symbol">⚜️</div>
@@ -1587,13 +1563,15 @@ export default function Home() {
             </div>
             <h3 className="events-main-title">{t.eventsHeaderTitle}</h3>
             <p className="events-main-sub">
-              {isSangeetOnly
+              {isReceptionOnly
                 ? lang === "gu"
-                  ? "લગ્નની પૂર્વ સંધ્યાએ યોજેલ સંગીતમય સાંજ"
-                  : "A Night of Music, Garba & Celebration"
-                : isTwoOrThreeEventWeddingPreset
-                  ? weddingPresetEventsHeaderSub
-                  : t.eventsHeaderSub}
+                  ? "રિસેપ્શનના મંગલ પ્રસંગની ઉજવણી"
+                  : "Celebrating the newlyweds at the reception"
+                : eventGroup === "all"
+                  ? t.eventsHeaderSub
+                  : lang === "gu"
+                    ? "આપના આમંત્રણના પ્રસંગોનું સમયપત્રક"
+                    : "Your invited celebration schedule"}
             </p>
             <div className="events-interactive-hint">
               <span>{t.cardsHint}</span>
@@ -1629,14 +1607,12 @@ export default function Home() {
                   style={{ backgroundImage: "url('/assets/card_day1_sangeet.webp')" }}
                 >
                   <div className="artwork-top-bar">
-                    {!isSangeetOnly && (
-                      <span className="ev-day-pill day1-badge">
-                        <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                        {t.day1.badge}
-                      </span>
-                    )}
+                    <span className="ev-day-pill day1-badge">
+                      <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
+                      {t.day1.badge}
+                    </span>
                     <span className="artwork-date-pill">
-                      {isSangeetOnly ? sangeetDateLabel : t.day1.date}
+                      {t.day1.date}
                     </span>
                   </div>
 
@@ -1656,15 +1632,13 @@ export default function Home() {
                 {/* BACK FACE: Ceremony & Event Details (Revealed on tap) */}
                 <div className="event-face details-face">
                   <div className="ev-header-wrap">
-                    {!isSangeetOnly && (
-                      <span className="ev-day-pill day1-badge">
-                        <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                        {t.day1.badge}
-                      </span>
-                    )}
+                    <span className="ev-day-pill day1-badge">
+                      <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
+                      {t.day1.badge}
+                    </span>
                     <h4 className="ev-title">{t.day1.title}</h4>
                     <div className="ev-date-line">
-                      {isSangeetOnly ? sangeetDateLabel : t.day1.date}
+                      {t.day1.date}
                     </div>
                   </div>
 
@@ -1913,7 +1887,7 @@ export default function Home() {
                   <div className="artwork-top-bar">
                     <span className="ev-day-pill day3-badge">
                       <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                      {isTwoOrThreeEventWeddingPreset ? weddingPresetBadge : t.day3.badge}
+                      {t.day3.badge}
                     </span>
                     <span className="artwork-date-pill">{t.day3.date}</span>
                   </div>
@@ -1936,7 +1910,7 @@ export default function Home() {
                   <div className="ev-header-wrap">
                     <span className="ev-day-pill day3-badge">
                       <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                      {isTwoOrThreeEventWeddingPreset ? weddingPresetBadge : t.day3.badge}
+                      {t.day3.badge}
                     </span>
                     <h4 className="ev-title">{t.day3.title}</h4>
                     <div className="ev-date-line">{t.day3.date}</div>
@@ -2091,17 +2065,17 @@ export default function Home() {
               <i></i>
             </div>
             <h3 className="loc-title">
-              {isSangeetOnly
+              {isReceptionOnly
                 ? lang === "gu"
-                  ? "સ્થળ"
-                  : "Venue"
+                  ? "રિસેપ્શનનું સ્થળ"
+                  : "Reception venue"
                 : t.locTitle}
             </h3>
             <p className="loc-sub">
-              {isSangeetOnly
+              {isReceptionOnly
                 ? lang === "gu"
-                  ? "આ કાર્યક્રમ માટે સરળ Google Maps Navigation"
-                  : "Easy Google Maps Navigation for the celebration"
+                  ? "રિસેપ્શન સુધી પહોંચવા માટે Google Maps"
+                  : "Easy Google Maps directions for the reception"
                 : t.locSub}
             </p>
           </div>
@@ -2110,8 +2084,8 @@ export default function Home() {
             {/* Day 1 Venue */}
             <div className="loc-card" style={{ display: isEventVisible("sangeet") ? undefined : "none" }}>
               <div>
-                {!isSangeetOnly && <span className="loc-day-tag">{t.day1.badge}</span>}
-                {!isSangeetOnly && <span className="loc-event-tag">{t.loc1Event}</span>}
+                <span className="loc-day-tag">{t.day1.badge}</span>
+                <span className="loc-event-tag">{t.loc1Event}</span>
                 <h4 className="loc-name">{t.loc1Name}</h4>
                 <p className="loc-addr">{t.loc1Addr}</p>
               </div>
@@ -2194,7 +2168,7 @@ export default function Home() {
             {/* Day 3 Venue */}
             <div className="loc-card" style={{ display: isEventVisible("wedding") ? undefined : "none" }}>
               <div>
-                <span className="loc-day-tag">{isTwoOrThreeEventWeddingPreset ? weddingPresetBadge : t.day3.badge}</span>
+                <span className="loc-day-tag">{t.day3.badge}</span>
                 <span className="loc-event-tag">{t.loc3Event}</span>
                 <h4 className="loc-name">{t.loc3Name}</h4>
                 <p className="loc-addr">{t.loc3Addr}</p>
@@ -2255,7 +2229,11 @@ export default function Home() {
         {/* =====================================================================
              DEDICATED FULL-WIDTH LIVE COUNTDOWN SECTION (Bas-Relief Editorial Style)
              ===================================================================== */}
-        <section className="countdown-section" id="countdown">
+        <section
+          className="countdown-section"
+          id="countdown"
+          style={{ display: isEventVisible("wedding") ? undefined : "none" }}
+        >
           <div className="cd-section-inner rv">
             <div className="cd-save-kicker">
               {lang === "gu" ? "શુભ ઘડીની પ્રતીક્ષા • SAVE THE DATE" : "SAVE THE DATE"}
@@ -2293,9 +2271,7 @@ export default function Home() {
             </div>
 
             <p className="cd-sub-caption">
-              {isSangeetOnly
-                ? `${sangeetDateLabel} • ${lang === "gu" ? "શામ શાનદાર આરંભ" : "Shaam Shaandar begins"}`
-                : t.countdownSub}
+              {t.countdownSub}
             </p>
           </div>
         </section>
@@ -2411,7 +2387,7 @@ export default function Home() {
               {rsvpAttending === "yes" && (
                 <>
                   <div className="form-group">
-                    {!isSangeetOnly && (
+                    {!isReceptionOnly && (
                       <label className="form-label">Which events will you be joining?</label>
                     )}
                     <div className="rsvp-events-grid">
@@ -2421,7 +2397,7 @@ export default function Home() {
                           const checked = selectedEvents.includes(evName);
                           return (
                             <div className="rsvp-event-option" key={eventId}>
-                              {isSangeetOnly ? (
+                              {isReceptionOnly ? (
                                 <div className="rsvp-event-attendees">
                                   <span>Number of guests</span>
                                   <div className="stepper-wrap">
@@ -2533,11 +2509,7 @@ export default function Home() {
           <div className="ty-couple-sig">{t.footNames}</div>
           <div className="foot-shloka">{t.footShloka}</div>
           <p className="foot-copy">
-            {isSangeetOnly
-              ? `${sangeetDateLabel} • ${lang === "gu" ? "અમદાવાદ, ગુજરાત" : "Ahmedabad, Gujarat"}`
-              : isTwoOrThreeEventWeddingPreset
-                ? weddingPresetFootCopy
-                : t.footCopy}
+            {`${invitationDateRange} • ${lang === "gu" ? "અમદાવાદ, ગુજરાત" : "Ahmedabad, Gujarat"}`}
           </p>
 
           <div className="ty-divider" aria-hidden="true">
@@ -2568,18 +2540,10 @@ export default function Home() {
             <a
               href={`https://wa.me/?text=${encodeURIComponent(
                 lang === "gu"
-                  ? isSangeetOnly
-                    ? `✨ શામ શાનદાર માટેનું નિમંત્રણ (${sangeetDateLabel}) જોવા માટે લિંક ખોલો: ${
+                  ? `✨ દ્રષ્ટિ અને કેવલના શુભ પ્રસંગનું નિમંત્રણ (${invitationDateRange}) જોવા માટે લિંક ખોલો: ${
                         typeof window !== "undefined" ? window.location.origin : ""
                       }`
-                    : `✨ દ્રષ્ટિ અને કેવલના શુભ લગ્નનું નિમંત્રણ (${isTwoOrThreeEventWeddingPreset ? "૨૬-૨૮ જાન્યુઆરી ૨૦૨૭" : "૨૬-૨૯ જાન્યુઆરી ૨૦૨૭"}) જોવા માટે લિંક ખોલો: ${
-                        typeof window !== "undefined" ? window.location.origin : ""
-                      }`
-                  : isSangeetOnly
-                    ? `✨ You're invited to Shaam Shaandar on ${sangeetDateLabel}! Open invitation: ${
-                        typeof window !== "undefined" ? window.location.origin : ""
-                      }`
-                    : `✨ You're invited to the wedding of Drashti & Keval (${isTwoOrThreeEventWeddingPreset ? "Jan 26–28, 2027" : "Jan 26–29, 2027"})! Open invitation: ${
+                  : `✨ You're invited to celebrate with Drashti & Keval (${invitationDateRange})! Open invitation: ${
                         typeof window !== "undefined" ? window.location.origin : ""
                       }`
               )}`}
@@ -2593,15 +2557,9 @@ export default function Home() {
 
             <a
               href={`mailto:?subject=${encodeURIComponent(
-                isSangeetOnly
-                  ? "Sangeet Invitation — Drashti & Keval"
-                  : "Wedding Invitation — Drashti & Keval"
+                "Invitation — Drashti & Keval"
               )}&body=${encodeURIComponent(
-                isSangeetOnly
-                  ? `We warmly invite you to Shaam Shaandar on 26th of January in Ahmedabad.\n\nView invitation: ${
-                      typeof window !== "undefined" ? window.location.origin : ""
-                    }`
-                  : `We warmly invite you to celebrate the wedding of Drashti & Keval (${isTwoOrThreeEventWeddingPreset ? "Jan 26–28, 2027" : "Jan 26–29, 2027"}, Ahmedabad).\n\nView invitation: ${
+                `We warmly invite you to celebrate with Drashti & Keval (${invitationDateRange}, Ahmedabad).\n\nView invitation: ${
                       typeof window !== "undefined" ? window.location.origin : ""
                     }`
               )}`}
