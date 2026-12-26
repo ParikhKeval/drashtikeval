@@ -220,7 +220,7 @@ const content = {
     // Events
     eventsHeaderTitle: "Wedding Events Schedule",
     eventsHeaderSub: "Four Days of Enchanted Celebrations",
-    cardsHint: "Tap any fairytale card to reveal ceremony details",
+    cardsHint: "Tap the fairytale card to reveal ceremony details",
     tapToOpenDetails: "View Details",
     viewMapBtn: "View on Google Maps",
     tapReturn: "Flip to View Artwork",
@@ -753,6 +753,29 @@ export default function Home() {
   const isEventVisible = (eventId) => visibleEventIds.includes(eventId);
   const isSangeetOnly = eventGroup === "sangeet";
   const sangeetDateLabel = lang === "gu" ? "૨૬ જાન્યુઆરી" : "26th of January";
+  const isTwoOrThreeEventWeddingPreset =
+    eventGroup === "wedding-ganesh-sangeet" || eventGroup === "wedding-sangeet";
+  const weddingPresetDayCount = isTwoOrThreeEventWeddingPreset ? visibleEventIds.length : null;
+  const weddingPresetDayWord =
+    weddingPresetDayCount === 3
+      ? (lang === "gu" ? "ત્રણ" : "Three")
+      : (lang === "gu" ? "બે" : "Two");
+  const weddingPresetDateRange =
+    lang === "gu" ? "૨૬ – ૨૮ જાન્યુઆરી ૨૦૨૭" : "Jan 26 – 28, 2027";
+  const weddingPresetEquationTags =
+    lang === "gu" ? "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • Ahmedabad" : "26 to 28 January 2027 • Ahmedabad";
+  const weddingPresetEventsHeaderSub =
+    lang === "gu"
+      ? weddingPresetDayCount === 3
+        ? "ત્રણ દિવસના મનોહર લગ્ન પ્રસંગો"
+        : "બે દિવસના મનોહર લગ્ન પ્રસંગો"
+      : `${weddingPresetDayWord} Days of Enchanted Celebrations`;
+  const weddingPresetFootCopy =
+    lang === "gu"
+      ? "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭ • Ahmedabad, Gujarat"
+      : "26 to 28 January 2027 • Ahmedabad, Gujarat";
+  const weddingPresetBadge =
+    weddingPresetDayCount === 2 ? "DAY 2" : "DAY 3";
 
   useEffect(() => {
     const requestedToken = new URLSearchParams(window.location.search).get("invite");
@@ -1515,8 +1538,8 @@ export default function Home() {
                       </div>
                       <div className="date-reveal-meta">
                         {lang === "gu"
-                          ? "૨૬ – ૨૯ જાન્યુઆરી ૨૦૨૭ • અમદાવાદ, ગુજરાત"
-                          : "Four Days of Celebrations: Jan 26 – 29, 2027 • Ahmedabad"}
+                           ? `${weddingPresetDateRange} • અમદાવાદ, ગુજરાત`
+                           : `${weddingPresetDayWord} Days of Celebrations: ${weddingPresetDateRange} • Ahmedabad`}
                       </div>
                     </div>
                   </ScratchCard>
@@ -1536,7 +1559,9 @@ export default function Home() {
               <div className="eq-tags">
                 {isSangeetOnly
                   ? `${sangeetDateLabel} • ${lang === "gu" ? "અમદાવાદ" : "Ahmedabad"}`
-                  : t.equationTags}
+                    : isTwoOrThreeEventWeddingPreset
+                      ? weddingPresetEquationTags
+                      : t.equationTags}
               </div>
             </div>
             <div className="eq-symbol">⚜️</div>
@@ -1566,7 +1591,9 @@ export default function Home() {
                 ? lang === "gu"
                   ? "લગ્નની પૂર્વ સંધ્યાએ યોજેલ સંગીતમય સાંજ"
                   : "A Night of Music, Garba & Celebration"
-                : t.eventsHeaderSub}
+                : isTwoOrThreeEventWeddingPreset
+                  ? weddingPresetEventsHeaderSub
+                  : t.eventsHeaderSub}
             </p>
             <div className="events-interactive-hint">
               <span>{t.cardsHint}</span>
@@ -1886,7 +1913,7 @@ export default function Home() {
                   <div className="artwork-top-bar">
                     <span className="ev-day-pill day3-badge">
                       <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                      {t.day3.badge}
+                      {isTwoOrThreeEventWeddingPreset ? weddingPresetBadge : t.day3.badge}
                     </span>
                     <span className="artwork-date-pill">{t.day3.date}</span>
                   </div>
@@ -1909,7 +1936,7 @@ export default function Home() {
                   <div className="ev-header-wrap">
                     <span className="ev-day-pill day3-badge">
                       <img src="/assets/tangled_lantern.webp" className="pill-lantern-icon" alt="" />
-                      {t.day3.badge}
+                      {isTwoOrThreeEventWeddingPreset ? weddingPresetBadge : t.day3.badge}
                     </span>
                     <h4 className="ev-title">{t.day3.title}</h4>
                     <div className="ev-date-line">{t.day3.date}</div>
@@ -2063,8 +2090,20 @@ export default function Home() {
               </svg>
               <i></i>
             </div>
-            <h3 className="loc-title">{t.locTitle}</h3>
-            <p className="loc-sub">{t.locSub}</p>
+            <h3 className="loc-title">
+              {isSangeetOnly
+                ? lang === "gu"
+                  ? "સ્થળ"
+                  : "Venue"
+                : t.locTitle}
+            </h3>
+            <p className="loc-sub">
+              {isSangeetOnly
+                ? lang === "gu"
+                  ? "આ કાર્યક્રમ માટે સરળ Google Maps Navigation"
+                  : "Easy Google Maps Navigation for the celebration"
+                : t.locSub}
+            </p>
           </div>
 
           <div className="loc-grid rv d1">
@@ -2155,7 +2194,7 @@ export default function Home() {
             {/* Day 3 Venue */}
             <div className="loc-card" style={{ display: isEventVisible("wedding") ? undefined : "none" }}>
               <div>
-                <span className="loc-day-tag">{t.day3.badge}</span>
+                <span className="loc-day-tag">{isTwoOrThreeEventWeddingPreset ? weddingPresetBadge : t.day3.badge}</span>
                 <span className="loc-event-tag">{t.loc3Event}</span>
                 <h4 className="loc-name">{t.loc3Name}</h4>
                 <p className="loc-addr">{t.loc3Addr}</p>
@@ -2496,7 +2535,9 @@ export default function Home() {
           <p className="foot-copy">
             {isSangeetOnly
               ? `${sangeetDateLabel} • ${lang === "gu" ? "અમદાવાદ, ગુજરાત" : "Ahmedabad, Gujarat"}`
-              : t.footCopy}
+              : isTwoOrThreeEventWeddingPreset
+                ? weddingPresetFootCopy
+                : t.footCopy}
           </p>
 
           <div className="ty-divider" aria-hidden="true">
@@ -2531,14 +2572,14 @@ export default function Home() {
                     ? `✨ શામ શાનદાર માટેનું નિમંત્રણ (${sangeetDateLabel}) જોવા માટે લિંક ખોલો: ${
                         typeof window !== "undefined" ? window.location.origin : ""
                       }`
-                    : `✨ દ્રષ્ટિ અને કેવલના શુભ લગ્નનું નિમંત્રણ (૨૬-૨૯ જાન્યુઆરી ૨૦૨૭) જોવા માટે લિંક ખોલો: ${
+                    : `✨ દ્રષ્ટિ અને કેવલના શુભ લગ્નનું નિમંત્રણ (${isTwoOrThreeEventWeddingPreset ? "૨૬-૨૮ જાન્યુઆરી ૨૦૨૭" : "૨૬-૨૯ જાન્યુઆરી ૨૦૨૭"}) જોવા માટે લિંક ખોલો: ${
                         typeof window !== "undefined" ? window.location.origin : ""
                       }`
                   : isSangeetOnly
                     ? `✨ You're invited to Shaam Shaandar on ${sangeetDateLabel}! Open invitation: ${
                         typeof window !== "undefined" ? window.location.origin : ""
                       }`
-                    : `✨ You're invited to the wedding of Drashti & Keval (Jan 26–29, 2027)! Open invitation: ${
+                    : `✨ You're invited to the wedding of Drashti & Keval (${isTwoOrThreeEventWeddingPreset ? "Jan 26–28, 2027" : "Jan 26–29, 2027"})! Open invitation: ${
                         typeof window !== "undefined" ? window.location.origin : ""
                       }`
               )}`}
@@ -2560,7 +2601,7 @@ export default function Home() {
                   ? `We warmly invite you to Shaam Shaandar on 26th of January in Ahmedabad.\n\nView invitation: ${
                       typeof window !== "undefined" ? window.location.origin : ""
                     }`
-                  : `We warmly invite you to celebrate the wedding of Drashti & Keval (Jan 26–29, 2027, Ahmedabad).\n\nView invitation: ${
+                  : `We warmly invite you to celebrate the wedding of Drashti & Keval (${isTwoOrThreeEventWeddingPreset ? "Jan 26–28, 2027" : "Jan 26–29, 2027"}, Ahmedabad).\n\nView invitation: ${
                       typeof window !== "undefined" ? window.location.origin : ""
                     }`
               )}`}

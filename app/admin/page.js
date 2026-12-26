@@ -141,6 +141,14 @@ export default function AdminPage() {
   const buildWhatsAppMessage = (name, lang, eventGroup) => {
     const guestTitle = (name || "").trim() || (lang === "gu" ? "સ્નેહીશ્રી" : "Dear Guest");
     const inviteUrl = buildPersonalizedUrl(name, lang, eventGroup);
+    const isTwoOrThreeEventWeddingPreset =
+      eventGroup === "wedding-ganesh-sangeet" || eventGroup === "wedding-sangeet";
+    const dateRangeGu = isTwoOrThreeEventWeddingPreset
+      ? "૨૬ થી ૨૮ જાન્યુઆરી ૨૦૨૭"
+      : "૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭";
+    const dateRangeEn = isTwoOrThreeEventWeddingPreset
+      ? "January 26 – 28, 2027"
+      : "January 26 – 29, 2027";
 
     if (lang === "gu") {
       return (
@@ -148,7 +156,7 @@ export default function AdminPage() {
         `✨ *સ્નેહભર્યું લગ્ન નિમંત્રણ* ✨\n\n` +
         `આદરણીય *${guestTitle}*,\n\n` +
         `દુબે અને શર્મા પરિવાર તરફથી *દ્રષ્ટિ અને કેવલ* ના શુભ લગ્ન પ્રસંગે પધારવા આપને હાર્દિક આમંત્રણ છે.\n\n` +
-        `📅 *શુભ તારીખ:* ૨૬ થી ૨૯ જાન્યુઆરી ૨૦૨૭\n` +
+        `📅 *શુભ તારીખ:* ${dateRangeGu}\n` +
         `📍 *સ્થળ:* અમદાવાદ\n\n` +
         `👇 આપની ખાસ ડિજિટલ કંકોત્રી જોવા અને RSVP કરવા નીચેની લિંક ખોલો:\n` +
         `${inviteUrl}\n\n` +
@@ -161,7 +169,7 @@ export default function AdminPage() {
       `✨ *Wedding Invitation — Drashti & Keval* ✨\n\n` +
       `Dear *${guestTitle}*,\n\n` +
       `With immense joy, the Dubey & Sharma families cordially invite you to grace the auspicious wedding celebrations of *Drashti & Keval*.\n\n` +
-      `📅 *Dates:* January 26 – 29, 2027\n` +
+      `📅 *Dates:* ${dateRangeEn}\n` +
       `📍 *Location:* Ahmedabad, Gujarat\n\n` +
       `👇 Open your personalized fairytale invitation & RSVP here:\n` +
       `${inviteUrl}\n\n` +
